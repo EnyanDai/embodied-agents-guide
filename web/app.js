@@ -439,6 +439,62 @@ if(deckRoot){
   for(const a of volumes)a.setAttribute('aria-expanded',open&&a.dataset.volume===key?'true':'false')
  }
  const pages=s=>'第 '+s.a+(s.a===s.b?'':'–'+s.b)+' 页'
+ function preview(d,text){
+  const out=$('.page-float',d)
+  out.hidden=!text
+  out.textContent=text||''
+  $('.lecture-note',d).style.visibility=text?'hidden':''
+ }
+ // Stagger close starts without changing the true width of a chapter.
+ const markSizer=new ResizeObserver(entries=>{
+  for(const {target:marks,contentRect:{width}} of entries){
+   if(!width)continue
+   const occupied=[],stops=Array.from(marks.children)
+   const total=stops.reduce((sum,bt)=>sum+Number(bt.style.flexGrow),0)
+   let at=0
+   for(const bt of stops){
+    const length=bt.dataset.begin.length*7.6
+    const x=Math.max(-4,Math.min(width-length+4,width*at/total-length/2))
+    let line=occupied.findIndex(right=>right+4<=x)
+    if(line<0)line=occupied.length
+    occupied[line]=x+length
+    bt.style.setProperty('--offset',x-width*at/total+'px')
+    bt.style.setProperty('--tier',line)
+    at+=Number(bt.style.flexGrow)
+   }
+   marks.style.setProperty('--rows',occupied.length)
+  }
+ })
+ function sectionRail(d,info,current){
+  const rail=$('.rail-sections',d),marks=$('.page-marks',d)
+  if(rail.dataset.key!==key){
+   rail.dataset.key=key
+   rail.replaceChildren()
+   marks.replaceChildren()
+   for(const s of info.sections){
+    const part=node('i'),bt=node('button')
+    const label=pages(s)+'　'+s.title
+    bt.type='button'
+    bt.dataset.begin=s.a
+    bt.setAttribute('aria-label',label)
+    bt.append(node('span',String(s.a)))
+    const width=s.b-s.a+1-(s.a===1 ? .5 : 0)-(s.b===info.count ? .5 : 0)
+    for(const el of [part,bt]){
+     el.style.flexGrow=Math.max(width,.5)
+     if(s.related.length)el.classList.add('relevant')
+    }
+    rail.append(part)
+    marks.append(bt)
+   }
+   markSizer.unobserve(marks)
+   markSizer.observe(marks)
+  }
+  for(let i=0;i<info.sections.length;i++){
+   const active=info.sections[i]===current
+   rail.children[i].classList.toggle('here',active)
+   marks.children[i].setAttribute('aria-current',active?'location':'false')
+  }
+ }
  function show(d){
   const info=catalog[key],url=info.source||d.dataset.dir+info.file
   const img=$('img',d),current=info.sections.find(s=>s.a<=pos&&pos<=s.b)
@@ -470,17 +526,12 @@ if(deckRoot){
   $('.deck-bar strong',d).textContent=title
   const r=$('.current-range',d)
   r.textContent=(info.author||'戴恩炎')+'　·　PDF 共 '+info.count+' 页，封面计为第 1 页'
-  const block=$('.page-track span',d)
-  block.style.left=100*(current.a-1)/info.count+'%'
-  block.style.width=100*(current.b-current.a+1)/info.count+'%'
+  sectionRail(d,info,current)
   const slider=$('.page-slider',d)
-  const ratio=(pos-1)/Math.max(1,info.count-1)
   slider.max=info.count
   slider.value=pos
-  slider.setAttribute('aria-valuetext','第 '+pos+' 页，共 '+info.count+' 页')
-  const bubble=$('.page-float',d)
-  bubble.value=pos+' / '+info.count
-  bubble.style.left='clamp(39px, calc('+100*ratio+'% + '+(8-16*ratio)+'px), 100% - 39px)'
+  slider.setAttribute('aria-valuetext','第 '+pos+' 页，共 '+info.count+' 页，'+current.title)
+  preview(d,'')
   const input=$('.page-counter input',d)
   input.max=info.count;input.value=pos
   $('.page-counter span',d).textContent=info.count
@@ -494,7 +545,7 @@ if(deckRoot){
   const printed=footer?'（原页脚 '+(footer[2]+pos-footer[0])+'）':''
   note.replaceChildren(node('span','PDF 第 '+pos+' 页'+printed))
   const hits=current.related.filter(c=>c.focus===pos)
-  if(!hits.length)note.append(node('span',current.title))
+  note.append(node('span',current.title))
   for(const t of hits){
    const a=node('a',t.number+' '+t.name)
    a.href=(t.path===page?'':root+t.path+'/'+(offline?'index.html':''))+'#concept-'+t.number.replace('.','-')
@@ -518,10 +569,32 @@ if(deckRoot){
   let finger
   $$('[data-turn]',d).forEach(b=>b.onclick=()=>go(pos+Number(b.dataset.turn)))
   const slider=$('.page-slider',d)
+  const marks=$('.page-marks',d)
+  markSizer.observe(marks)
+  const restore=()=>preview(d,'')
+  function hint(evt){
+   const trigger=evt.target.closest('button[data-begin]')
+   if(trigger)preview(d,trigger.getAttribute('aria-label'))
+  }
+  marks.onmouseover=marks.onfocusin=hint
+  marks.onmouseleave=marks.onfocusout=restore
+  marks.onclick=e=>{
+   const bt=e.target.closest('[data-begin]')
+   if(bt)go(Number(bt.dataset.begin))
+  }
+  slider.onpointermove=e=>{
+   if(e.pointerType!=='mouse'||e.buttons||slider.classList.contains('dragging'))return
+   const rect=marks.getBoundingClientRect()
+   const info=catalog[key]
+   const page=1+Math.round(Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))*(info.count-1))
+   const part=info.sections.find(s=>s.a<=page&&page<=s.b)
+   preview(d,'第 '+page+' 页　'+part.title+'（'+pages(part)+'）')
+  }
+  slider.onpointerleave=restore
   // Scrubbing can fire more history updates than mobile browsers permit.
   slider.oninput=()=>go(Number(slider.value),false)
   slider.onchange=rememberPage
-  slider.onpointerdown=()=>slider.classList.add('dragging')
+  slider.onpointerdown=()=>{restore();slider.classList.add('dragging')}
   const released=()=>slider.classList.remove('dragging')
   slider.addEventListener('pointerup',released)
   slider.addEventListener('pointercancel',released)
@@ -530,19 +603,23 @@ if(deckRoot){
   const input=$('.page-counter input',d)
   input.onchange=()=>go(input.value||pos)
   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}}
-  $('[data-cover]',d).onclick=()=>go(1)
-  $$('[data-part]',d).forEach(btn=>btn.onclick=()=>go(Number(btn.dataset.part)))
+  function revealPage(){
+   const pic=$('.deck-img',d)
+   if(d===deckRoot&&pic.getBoundingClientRect().top<40)d.closest(".lecture-reader").scrollIntoView({block:'start'})
+  }
+  $('[data-cover]',d).onclick=()=>{go(1);revealPage()}
+  $$('[data-part]',d).forEach(btn=>btn.onclick=()=>{go(Number(btn.dataset.part));revealPage()})
   $$('[data-for-concept]',d).forEach(btn=>btn.onclick=()=>{
    const n=btn.dataset.forConcept
-   selectLesson(n,true)
+   selectLesson(n,true);revealPage()
    if(!offline)history.replaceState(history.state,'','#lecture-'+n.replace('.','-')+'-focus')
   })
   const book=$('.book-choice',d)
   if(book)book.onchange=e=>{
    key=e.target.value
-   go(places.find(p=>p.key===key).a)
+   go(places.find(p=>p.key===key).a);revealPage()
   }
-  $('.part-choice',d).onchange=e=>go(Number(e.target.value))
+  $('.part-choice',d).onchange=e=>{go(Number(e.target.value));revealPage()}
   const pic=$('.deck-img',d)
   pic.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true})
   pic.addEventListener('touchend',e=>{
@@ -580,7 +657,7 @@ if(deckRoot){
   const page=location.hash.match(/^#slides-((?:cs)?\d+|T)-p(\d+)$/)
   if(page&&catalog[page[1]]){
    key=page[1];toggleShelf(true);go(Number(page[2]),false)
-   const top=shelf||$('.deck-directory',deckRoot)
+   const top=shelf||deckRoot.closest(".lecture-reader")
    requestAnimationFrame(()=>top.scrollIntoView({block:'start'}))
   }else if(shelf)toggleShelf(false)
  }
@@ -608,7 +685,11 @@ if(deckRoot){
   button.focus({preventScroll:true})
  }))
  $('.deck-img',deckRoot).onclick=enlarge
- viewer.addEventListener('close',()=>$('.view-content',viewer).replaceChildren())
+ viewer.addEventListener('close',()=>{
+  const marks=$('.page-marks',viewer)
+  if(marks)markSizer.unobserve(marks)
+  $('.view-content',viewer).replaceChildren()
+ })
  viewer.addEventListener('keydown',e=>{
    if(!$('.deck',viewer)||e.target.closest('select,input')||!['ArrowLeft','ArrowRight'].includes(e.key))return
    e.preventDefault();go(pos+(e.key==='ArrowLeft'?-1:1))

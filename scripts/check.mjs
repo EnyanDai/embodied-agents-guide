@@ -56,7 +56,7 @@ for(const file of files){
  for(const [,a] of s.matchAll(/(?:href|src|poster)="([^"]+)"/g)){
    if(a.startsWith('https:')){external.add(new URL(a.replaceAll('&amp;','&')).href);continue}
    assert(!/^[a-z]+:|^(?:\/|\\)/i.test(a),'Unexpected absolute link '+a)
-   const [raw,hash]=a.split('#')
+   const [raw,hash]=a.replace(/\?v=[a-f0-9]{10}$/,'').split('#')
    let loc=raw?path.normalize(path.join(path.dirname(file),decodeURIComponent(raw))):file
    if(loc.endsWith('/'))loc+='index.html'
    assert(!loc.startsWith('..')&&fs.existsSync('dist/'+loc),file+' missing '+a+' → '+loc)
@@ -101,6 +101,14 @@ for(const [location,items] of Object.entries(terms)){
  const parts=new Set(bookmarks.map(b=>b.key+':'+b.a))
  assert.equal((html.match(/class="section-line"/g)||[]).length,parts.size,location+' duplicate or missing sections')
  assert.equal((html.match(/class="deck"/g)||[]).length,Number(parts.size>0),location+' one reader per lesson')
+ if(parts.size){
+  const slide=html.indexOf('class="deck-img"'),track=html.indexOf('class="page-track"')
+  assert(slide>0&&track>slide,location+' show the slide before navigation')
+  for(const cls of ['page-marks','page-readout','deck-nav','deck-directory','section-map','book-choice']){
+   const spot=html.indexOf('class="'+cls+'"')
+   if(cls!=='book-choice'||spot>=0)assert(spot>track,location+' below slide: '+cls)
+  }
+ }
  if(!location.startsWith('agents/'))assert(!html.includes('class="book-choice"'),location+' should not change decks')
  assert(ids.get('guide/concepts/index.html').has('unit-'+page.number.replace('.','-')))
  assert.equal((html.match(/class="reading-pair/g)||[]).length,items.length,location)

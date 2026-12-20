@@ -5,6 +5,7 @@ import {concept,deck,library} from './lectures.mjs'
 import {dialogue,boundary} from './agent-lab.mjs'
 import {conceptMap,comparison,toolExperiment} from './learning.mjs'
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 import {posix as path} from 'node:path'
 import MarkdownIt from 'markdown-it'
 import katex from 'katex'
@@ -15,6 +16,7 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const read=p=>fs.readFileSync(p,'utf8')
 const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s)}
 const dest='dist'
+const stamp=file=>createHash('sha256').update(read('web/'+file)).digest('hex').slice(0,10)
 const groups=JSON.parse(read('book/contents.json'))
 const books=JSON.parse(read("book/study-books.json"))
 const readings=JSON.parse(read('book/agent-reading.json'))
@@ -268,7 +270,7 @@ for(const p of pages){
 <meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}media/frontispiece.png"><meta property="og:description" content="${esc(p.description)}">
 <link rel="icon" href="${u}assets/mark.svg" type="image/svg+xml">
 ${p.html.includes('katex')?`<link rel="stylesheet" href="${u}assets/katex.min.css">`:''}
-<link rel="stylesheet" href="${u}assets/style.css"><link rel="stylesheet" href="${u}assets/reader.css"><script type="module" src="${u}assets/app.js"></script>
+<link rel="stylesheet" href="${u}assets/style.css?v=${stamp('style.css')}"><link rel="stylesheet" href="${u}assets/reader.css?v=${stamp('reader.css')}"><script type="module" src="${u}assets/app.js?v=${stamp('app.js')}"></script>
 </head>
 <body class="${isHome?'home':'lesson'}">${header(u)}
 <div class="frame">${sidebar(u,p,groups)}

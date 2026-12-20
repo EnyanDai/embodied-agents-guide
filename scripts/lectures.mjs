@@ -60,16 +60,19 @@ export function deck(items,env){
  ${targets}
  <div class="reading-title"><h2>${collection?'分节预览':'本节课件'}</h2>${heading}</div>
  <div class="deck" data-initial="${start.key}" data-dir="${folder}" data-catalog="${esc(JSON.stringify(catalog))}" data-ranges="${esc(JSON.stringify(places))}">
- ${books}
  <div class="deck-bar"><strong>${esc(ptitle)}</strong><span class="current-range">PDF 共 ${initial.count} 页，封面计为第 1 页</span></div>
- ${sections}
- <div class="deck-directory"><label>整讲目录<select class="part-choice" data-key="${start.key}">${options}</select></label><button type="button" data-cover>从头看</button></div>
  <a class="deck-img" aria-label="放大翻阅课件" aria-haspopup="dialog" href="${first}#page=${start.a}"${external}><img loading="lazy" width="1600" height="900" src="${thumb}" style="aspect-ratio:${initial.ratio||16/9}" alt="${esc(ptitle)} · 第 ${start.a} 页"></a>
- <div class="page-track"><span aria-hidden="true"></span><input class="page-slider" type="range" min="1" max="${initial.count}" step="1" value="${start.a}" aria-label="拖动选择课件页码"><output class="page-float" aria-hidden="true"></output></div>
+ <div class="section-scrubber">
+ <div class="page-track"><div class="rail-sections" aria-hidden="true"></div><input class="page-slider" type="range" min="1" max="${initial.count}" step="1" value="${start.a}" aria-label="拖动选择课件页码"></div>
+ <div class="page-marks" role="group" aria-label="按起始页跳到各节"></div>
+ <div class="page-readout"><div class="lecture-note" aria-live="polite">拖动滑块或按 ← → 翻阅整份课件。</div><output class="page-float" hidden aria-hidden="true"></output></div>
+ </div>
  <div class="deck-nav">
  <div class="deck-actions"><button type="button" data-turn="-1" aria-label="上一页课件"${start.a===1?' disabled':''}>${icon('back',18)}</button><label class="page-counter"><input aria-label="跳到 PDF 页码" type="number" min="1" max="${initial.count}" value="${start.a}"> / <span>${initial.count}</span></label><button type="button" data-turn="1" aria-label="下一页课件">${icon('arrow',18)}</button></div>
  <a class="open-pdf" href="${first}#page=${start.a}"${external}>打开当前页 ${icon('out',13)}</a>
  <a class="get-pdf" href="${first}"${initial.source?external:' download'}>${initial.source?'整讲 PDF':'下载完整 PDF'} <span>（${initial.count} 页）</span></a></div>
- <div class="lecture-note" aria-live="polite">拖动滑块或按 ← → 翻阅整份课件。</div>
+ <div class="deck-directory"><label>整讲目录<select class="part-choice" data-key="${start.key}">${options}</select></label><button type="button" data-cover>从头看</button></div>
+ ${books}
+ ${sections}
  </div></section>`
 }

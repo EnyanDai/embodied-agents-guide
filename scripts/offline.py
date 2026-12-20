@@ -24,6 +24,7 @@ def local_link(match):
 
 def page(source):
     text = source.read_text("utf-8")
+    text = re.sub(r'(assets/(?:app\.js|(?:style|reader)\.css))\?v=[a-f0-9]{10}"', r'\1"', text)
     text = re.sub(r'<a class="offline-book".+?</a>', "", text)
     text = re.sub(r'href="([^"]+)"', local_link, text)
     # Old shared chapter addresses must also redirect without an HTTP server.
