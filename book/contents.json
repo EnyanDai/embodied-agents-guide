@@ -57,70 +57,70 @@
         "title": "强化学习智能体",
         "number": "2.1",
         "week": "4",
-        "question": "抓瓶时，手腕偏了一厘米，策略怎样根据新观测调整动作？"
+        "question": "一个控制器怎样让同一台人形机器人完成跳跃、侧滚和翻转？"
       },
       {
         "path": "rl/mdp",
         "title": "马尔可夫决策过程",
         "number": "2.2",
         "week": "4",
-        "question": "夹爪打湿后更容易打滑，只用一张照片能描述状态吗？"
+        "question": "QT-Opt 加入夹爪开合与高度后，为什么比只看相机更容易抓成功？"
       },
       {
         "path": "rl/planning",
         "title": "回报与价值函数",
         "number": "2.3",
         "week": "4",
-        "question": "每次抓稳的概率不变，允许重试能增加多少价值？"
+        "question": "同一张网格上，一次走出的 0.729、平均能得的 0.509 和最优的 0.645 各指什么？"
       },
       {
         "path": "rl/learning",
         "title": "强化学习的基本方法",
         "number": "2.4",
         "week": "4",
-        "question": "手腕刚对准，抓取还没结束，能更新上一步的价值吗？"
+        "question": "机器人只在抓取结束时知道成败，怎样判断中途的一次调整有没有用？"
       },
       {
         "path": "rl/decisions",
         "title": "动作价值与 Q 学习",
         "number": "2.5",
         "week": "5",
-        "question": "机器人尝试了微调手腕，Q 表里应该更新哪一项？"
+        "question": "智能体一直选向东，究竟是因为它最好，还是因为其他方向从没试过？"
       },
       {
         "path": "rl/control",
         "title": "策略梯度与 Actor–Critic",
         "number": "2.6",
         "week": "5",
-        "question": "两种抓法的预计回报都为正，为什么一种的优势为负？"
+        "question": "机器人要同时控制十个关节，怎样知道某一步值得重复？"
       },
       {
         "path": "rl/ppo",
         "title": "近端策略优化（PPO）",
         "number": "2.7",
         "week": "5",
-        "question": "抓取动作的优势为正，概率翻倍会让目标值也翻倍吗？"
+        "question": "PPO 为什么能把同一批经验用上几遍，又不让一次好结果左右整套策略？"
       },
       {
         "path": "rl/sac",
         "title": "最大熵强化学习与 SAC",
         "number": "2.8",
         "week": "6",
-        "question": "两种抓法的估值不变，调高温度会怎样改变选择概率？"
+        "question": "真实机器人采集经验很慢，怎样反复利用旧动作，又给新走法留出机会？"
       },
       {
         "path": "rl/grpo",
         "title": "组相对策略优化（GRPO）",
         "number": "2.9",
         "week": "7",
-        "question": "同一道题的四个回答都得满分，还能比较出优劣吗？"
+        "question": "同一道题生成多份回答，怎样用组内比较代替一个单独的价值模型？"
       },
       {
         "path": "rl/models",
-        "title": "选读　世界模型与 SuperMimic",
+        "title": "世界模型与 SuperMimic",
         "number": "2.10",
         "week": "7",
-        "question": "机器人急停时脚底打滑，怎样用预测结果改进控制策略？"
+        "question": "读懂 SuperMimic 的训练图，机器人到底在哪个环节学会了动作？"
       }
     ],
     "number": "2"
@@ -134,49 +134,49 @@
         "title": "注意力机制",
         "number": "3.1",
         "week": "4",
-        "question": "从两只杯子里找蓝杯时，哪些向量决定权重，哪个提供内容？"
+        "question": "给一张照片写说明，模型生成“鸟”和“水面”时分别从哪里取信息？"
       },
       {
         "path": "generative/transformer",
         "title": "Transformer",
         "number": "3.2",
         "week": "4",
-        "question": "预测“盒子”时，模型怎样读到“杯子”又看不到答案？"
+        "question": "翻译模型能读完整句原文，生成译文时为什么还得挡住后半句？"
       },
       {
         "path": "generative/language",
         "title": "自回归生成",
         "number": "3.3",
         "week": "5",
-        "question": "在“玻璃”后接出“杯”，下一次预测的上文怎样变化？"
+        "question": "一个单词可以拆成三个词元，模型怎样一步步给整句话打分？"
       },
       {
         "path": "generative/training",
         "title": "模型的预训练与后训练",
         "number": "3.4",
         "week": "6",
-        "question": "把同一条示范放进提示和用于训练，哪种做法会改变模型参数？"
+        "question": "从预测下一个词元，到按指令回答问题，训练数据和反馈怎样改变？"
       },
       {
         "path": "generative/diffusion",
         "title": "扩散模型",
         "number": "3.5",
         "week": "6",
-        "question": "生成一张飞机图时，没有原图，模型从哪里开始去噪？"
+        "question": "学着生成图片，为什么要先往清晰的图片里加噪声？"
       },
       {
         "path": "generative/vla",
         "title": "从视觉语言模型到 OpenVLA",
         "number": "3.6",
         "week": "7",
-        "question": "理解“蓝杯在右边”之后，机器人还缺少哪些信息才能抓住它？"
+        "question": "同一张桌子，把“拿粉杯”换成“拿蓝杯”，变化如何传到机械臂的动作里？"
       },
       {
         "path": "generative/policy",
         "title": "扩散策略（Diffusion Policy）",
         "number": "3.7",
         "week": "7",
-        "question": "推块时只执行了四步，下一段动作怎样利用物块的新朝向？"
+        "question": "推到一半，T 形块被人碰歪了，机器人还要继续走完原来的路线吗？"
       }
     ],
     "number": "3"

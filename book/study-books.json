@@ -633,7 +633,7 @@
       "2.54": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 算法 1",
+          "title": "Haarnoja et al., 2018b · 算法 1",
           "url": "https://arxiv.org/pdf/1812.05905#page=8",
           "note": "在算法 1 中找到采集经验、更新两个价值网络、更新策略和温度系数四个步骤。"
         }
@@ -641,7 +641,7 @@
       "2.55": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 第 8 页",
+          "title": "Haarnoja et al., 2018b · 第 8 页",
           "url": "https://arxiv.org/pdf/1812.05905#page=8",
           "note": "读算法 1 下方关于回放池的说明，找出旧策略采集的经验怎样用于当前更新。"
         }
@@ -649,7 +649,7 @@
       "2.57": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 式 (1)",
+          "title": "Haarnoja et al., 2018b · 式 (1)",
           "url": "https://arxiv.org/pdf/1812.05905#page=4",
           "note": "在同一状态下比较两种动作分布，哪种分布对应的熵更高？"
         }
@@ -657,7 +657,7 @@
       "2.58": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 第 8 页",
+          "title": "Haarnoja et al., 2018b · 第 8 页",
           "url": "https://arxiv.org/pdf/1812.05905#page=8",
           "note": "读算法 1 下方对两个 Q 函数的说明，找出取较小估计值的原因。"
         }
@@ -665,7 +665,7 @@
       "2.59": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 式 (1)",
+          "title": "Haarnoja et al., 2018b · 式 (1)",
           "url": "https://arxiv.org/pdf/1812.05905#page=4",
           "note": "比较两个回报相近的策略，温度系数增大后，哪种策略的目标值更高？"
         }
@@ -673,7 +673,7 @@
       "2.60": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 第 7–8 页",
+          "title": "Haarnoja et al., 2018b · 第 7–8 页",
           "url": "https://arxiv.org/pdf/1812.05905#page=7",
           "note": "从最小期望熵约束读到下一页的温度更新，找出目标熵怎样影响 α。"
         }
@@ -1030,7 +1030,7 @@
       "3.34": [
         {
           "type": "论文",
-          "title": "Kim et al., 2024 · 第 4 页图 2",
+          "title": "M. J. Kim et al., 2024 · 第 4 页图 2",
           "url": "https://arxiv.org/pdf/2406.09246#page=4",
           "note": "从相机图像和指令两路读到输出端，找出三维平移、三维旋转和夹爪控制量。"
         }
@@ -1054,9 +1054,9 @@
       "3.38": [
         {
           "type": "代码",
-          "title": "OpenVLA · action_tokenizer.py 第 49–68 行",
-          "url": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/prismatic/vla/action_tokenizer.py#L49-L68",
-          "note": "看函数末尾三行，词元编号如何还原成区间索引，再取对应的中心值。"
+          "title": "OpenVLA · action_tokenizer.py 第 35–68 行",
+          "url": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/prismatic/vla/action_tokenizer.py#L35-L68",
+          "note": "先找 bins 和 bin_centers，再读最后三行。理解区间边界、中心值和词元编号的关系。"
         }
       ],
       "3.39": [
@@ -1070,17 +1070,17 @@
       "3.40": [
         {
           "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "顺着图 2 中预测动作的时间轴，辨认一次采样输出了哪些连续的动作。"
+          "title": "Chi et al., 2024 · 第 10 页图 7",
+          "url": "https://arxiv.org/pdf/2303.04137#page=10",
+          "note": "跟着轨迹从接近读到退出，比较物块已经推到位时，各方法如何处理最后的离开动作。"
         }
       ],
       "3.41": [
         {
           "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "看图 2 下方的滚动控制说明。执行一段后，新观测怎样改变下一次规划？"
+          "title": "Chi et al., 2024 · 第 10 页图 8",
+          "url": "https://arxiv.org/pdf/2303.04137#page=10",
+          "note": "比较第二、三列中的两次扰动。沿着轨迹看，物块被挪开后，机器人怎样改动原来的路线？"
         }
       ],
       "3.42": [
@@ -1094,25 +1094,25 @@
       "3.43": [
         {
           "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "沿图 2 的观测时间轴读 Tₒ，数清当前帧和历史帧各占几个位置。"
+          "title": "Chi et al., 2024 · 第 16 页图 14",
+          "url": "https://arxiv.org/pdf/2303.04137#page=16",
+          "note": "横轴每向右一格，策略多看到一步历史。比较两种任务在 1、2 步和更长历史下的表现。"
         }
       ],
       "3.44": [
         {
           "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "沿图 2 找到预测时域 Tₚ 的终点，比较一次预测的长度与实际执行的长度。"
+          "title": "Chi et al., 2024 · 第 17 页表 7",
+          "url": "https://arxiv.org/pdf/2303.04137#page=17",
+          "note": "对比 Push-T 和 Real Push-T。先读观测、执行、预测三列，再读最右侧的推理去噪次数。"
         }
       ],
       "3.45": [
         {
           "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "在图 2 中标出执行时域 Tₐ 的终点。机器人什么时候重新观测并规划？"
+          "title": "Chi et al., 2024 · 第 5 页图 5",
+          "url": "https://arxiv.org/pdf/2303.04137#page=5",
+          "note": "左图改变执行时域，右图改变系统延迟。分别看横轴的单位和得分的变化。"
         }
       ]
     }

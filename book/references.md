@@ -1280,3 +1280,264 @@ Lewis 等 · NeurIPS 2020\
 第 2 页图 1，第 2–4 页方法
 
 看图中的检索器怎样选取候选文段，再看生成器如何利用这些文段。对照斯坦福 CS329Z 的检索增强生成讲义第 14–21 页。
+
+<a name="r138"></a>
+
+## 138 · 论文 · [Deep Reinforcement Learning in a Handful of Trials Using Probabilistic Dynamics Models](https://arxiv.org/pdf/1805.12114#page=2)
+
+Chua 等 · NeurIPS 2018\
+图 1 与算法 1
+
+对照动态模型、轨迹采样和在线规划，留意系统每轮真正执行多少步。
+
+<a name="r139"></a>
+
+## 139 · 论文 · [Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning](https://arxiv.org/pdf/2109.11978#page=5)
+
+Rudin 等 · CoRL 2021，PMLR 2022\
+图 1–7 与附录 A
+
+比较并行仿真的地形课程与实机测试，再到附录核对训练批次与奖励项。
+
+<a name="r140"></a>
+
+## 140 · 论文 · [Playing Atari with Deep Reinforcement Learning](https://arxiv.org/pdf/1312.5602#page=4)
+
+Mnih 等 · 2013\
+第 2–4 节、算法 1
+
+从连续四帧构造输入，区分从回放池抽样和选择下一步动作。
+
+<a name="r141"></a>
+
+## 141 · 论文 · [Deep Reinforcement Learning with Double Q-Learning](https://arxiv.org/pdf/1509.06461#page=2)
+
+van Hasselt 等 · AAAI 2016\
+第 2 页与图 3
+
+对照两个网络在选择动作和评估动作时各自使用的参数。
+
+<a name="r142"></a>
+
+## 142 · 论文 · [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/pdf/1506.02438#page=10)
+
+Schulman 等 · ICLR 2016\
+第 3 节与图 2–4
+
+横向比较不同轨迹长度的估计，再看不同任务对参数的敏感程度。
+
+<a name="r143"></a>
+
+## 143 · 论文 · [Asynchronous Methods for Deep Reinforcement Learning](https://arxiv.org/pdf/1602.01783#page=4)
+
+Mnih 等 · ICML 2016\
+第 4 节与算法 3
+
+看并行工作进程怎样分别收集经验、计算策略和价值的更新。
+
+<a name="r144"></a>
+
+## 144 · 论文 · [Offline Reinforcement Learning · Tutorial, Review, and Perspectives on Open Problems](https://arxiv.org/pdf/2005.01643#page=2)
+
+Levine 等 · 2020\
+图 1 与第 2 节
+
+对照三种数据来源，观察学习中的策略能否继续改变数据集。
+
+<a name="r145"></a>
+
+## 145 · 论文 · [Soft Actor-Critic · Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor](https://arxiv.org/pdf/1801.01290#page=3)
+
+Haarnoja 等 · ICML 2018\
+第 3–5 节与第 6 节实验
+
+读最大熵目标和软策略改进。与后续带温度调节的实现区分。
+
+<a name="r146"></a>
+
+## 146 · 论文 · [Addressing Function Approximation Error in Actor-Critic Methods](https://arxiv.org/pdf/1802.09477#page=4)
+
+Fujimoto 等 · ICML 2018\
+第 4 节与图 1
+
+比较估计价值和实际回报之间的偏差，再看取两个估计中较小值的动机。
+
+<a name="r147"></a>
+
+## 147 · 论文 · [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/pdf/1409.0473#page=6)
+
+Bahdanau 等 · ICLR 2015\
+第 3 节与图 3
+
+按一个目标词读一行，观察模型在源句上分配的权重。
+
+<a name="r148"></a>
+
+## 148 · 论文 · [BERT · Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/pdf/1810.04805#page=4)
+
+Devlin 等 · NAACL 2019\
+图 1、3 与第 3 节
+
+对照双向编码器与从左到右的语言模型，注意同一位置能看到哪些词。
+
+<a name="r149"></a>
+
+## 149 · 论文 · [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/pdf/1508.07909#page=4)
+
+Sennrich 等 · ACL 2016\
+第 3 节、算法 1 和表 1
+
+从示例词表跟踪相邻符号合并，区分训练词表与使用词表。
+
+<a name="r150"></a>
+
+## 150 · 论文 · [SentencePiece · A simple and language independent subword tokenizer and detokenizer for Neural Text Processing](https://arxiv.org/pdf/1808.06226#page=2)
+
+Kudo 与 Richardson · EMNLP 2018\
+图 1 和第 2–3 节
+
+从原始字符串追到子词与编号，再看如何把空格还原。
+
+<a name="r151"></a>
+
+## 151 · 论文 · [The Llama 3 Herd of Models](https://arxiv.org/pdf/2407.21783#page=6)
+
+Llama Team · 2024\
+第 3、4 节
+
+读分词器、预训练数据组合和后训练流程。
+
+<a name="r152"></a>
+
+## 152 · 论文 · [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf#page=3)
+
+Radford 等 · OpenAI 2019\
+第 2、3 节
+
+从序列概率的分解出发，比较不同模型在预测下一个词时的差异。
+
+<a name="r153"></a>
+
+## 153 · 论文 · [Transformer Feed-Forward Layers Are Key-Value Memories](https://arxiv.org/pdf/2012.14913#page=2)
+
+Geva 等 · EMNLP 2021\
+第 2–4 节
+
+结合论文的触发样本检查前馈层中单元响应的规律和限度。
+
+<a name="r154"></a>
+
+## 154 · 论文 · [On Layer Normalization in the Transformer Architecture](https://arxiv.org/pdf/2002.04745#page=2)
+
+Xiong 等 · ICML 2020\
+图 1、2
+
+沿残差通路辨别层归一化在分支内部还是两条通路汇合之后。
+
+<a name="r155"></a>
+
+## 155 · 论文 · [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/pdf/2112.10752#page=5)
+
+Rombach 等 · CVPR 2022\
+图 3、5 和第 3.3 节
+
+阅读图中的条件分支和去噪网络之间的交叉注意力路径。
+
+<a name="r156"></a>
+
+## 156 · 论文 · [Direct Preference Optimization · Your Language Model is Secretly a Reward Model](https://arxiv.org/pdf/2305.18290#page=2)
+
+Rafailov 等 · NeurIPS 2023\
+图 1 与第 4 节
+
+对照偏好数据直接更新策略与先拟合奖励模型的两条路线。
+
+<a name="r157"></a>
+
+## 157 · 论文 · [DAPO · An Open-Source LLM Reinforcement Learning System at Scale](https://arxiv.org/pdf/2503.14476#page=5)
+
+Yu 等 · 2025\
+第 3 节
+
+比较组内得分完全一致和存在差异时，采样能提供的学习信号。
+
+<a name="r158"></a>
+
+## 158 · 论文 · [RoFormer · Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/pdf/2104.09864#page=5)
+
+Su 等 · 2021\
+第 3 节与图 1
+
+跟随成对坐标的旋转，区分位置对查询、键和点积的影响。
+
+<a name="r159"></a>
+
+## 159 · 论文 · [Exploration by Random Network Distillation](https://arxiv.org/pdf/1810.12894#page=1)
+
+Burda 等 · ICLR 2019\
+图 1 与第 2 节
+
+把游戏截图上的编号与下方的奖励曲线对应起来，区分环境得分与新奇程度。
+
+<a name="r160"></a>
+
+## 160 · 论文 · [Emergence of Locomotion Behaviours in Rich Environments](https://arxiv.org/pdf/1707.02286#page=5)
+
+Heess 等 · 2017\
+图 2 与图 3
+
+跟踪本体感觉与地形信息的两条路径，再看动作分布如何产生。
+
+<a name="r161"></a>
+
+## 161 · 论文 · [Trust Region Policy Optimization](https://arxiv.org/pdf/1502.05477#page=6)
+
+Schulman 等 · ICML 2015\
+图 1 与图 3
+
+对照连续控制和离散动作的两种输出形式，理解策略如何生成动作。
+
+<a name="r162"></a>
+
+## 162 · 论文 · [Show, Attend and Tell · Neural Image Caption Generation with Visual Attention](https://arxiv.org/pdf/1502.03044#page=2)
+
+Xu 等 · ICML 2015\
+图 2、图 3 与图 5
+
+在同一张图像上，观察生成不同词时哪些区域获得较高权重。
+
+<a name="r163"></a>
+
+## 163 · 论文 · [Improved Denoising Diffusion Probabilistic Models](https://arxiv.org/pdf/2102.09672#page=4)
+
+Nichol 与 Dhariwal · ICML 2021\
+第 3.2 节与图 3、5
+
+沿两行相同的时间点，比较不同噪声日程保留了多少原图信息。
+
+<a name="r164"></a>
+
+## 164 · 论文 · [RT-1 · Robotics Transformer for Real-World Control at Scale](https://arxiv.org/pdf/2212.06817#page=6)
+
+Brohan 等 · RSS 2023\
+第 6 页图 3 与动作的词元化
+
+对照机械臂、底盘和模式三组输出，找出离散编号分别控制什么。
+
+<a name="r165"></a>
+
+## 165 · 论文 · [RT-2 · Vision-Language-Action Models Transfer Web Knowledge to Robotic Control](https://arxiv.org/pdf/2307.15818#page=2)
+
+Brohan 等 · CoRL 2023\
+第 2 页图 1 与第 3 节
+
+追踪图中的整数序列如何解码为手腕位移和转角，再与 OpenVLA 的动作表示比较。
+
+<a name="r166"></a>
+
+## 166 · 论文 · [FAST · Efficient Action Tokenization for Vision-Language-Action Models](https://arxiv.org/pdf/2501.09747#page=3)
+
+Pertsch 等 · RSS 2025\
+第 3 页图 3 与第 5 页图 4
+
+比较动作逐点离散化和整段压缩的区别，注意图 3 是插值算例。

@@ -1,23 +1,7 @@
-import {lessonId,resourceLinks} from './study.mjs'
-import {esc,icon,external,repo} from './ui.mjs'
-import {recap,termId} from './learning.mjs'
-
+import {lessonId} from './study.mjs'
+import {esc,icon,external} from './ui.mjs'
 import {pageLabel} from './lecture-index.mjs'
 
-export function concept(t,body,caption,env,inline,first){
- const id=termId(t), title='概念 '+t.number+'　'+t.name
- const en=(t.en===t.name||t.name.includes('（'+t.en+'）'))?'':`<span lang="en" class="term-en">${esc(t.en)}</span>`
- env.term=t.number;env.occurrence={}
- const diagram=env.u+'media/concepts/'+t.number+'.svg'
- const html=`${first?'<span class="concepts-start" id="concepts"></span>':''}<section class="term-row" id="${id}" aria-labelledby="${id}-name">
- <div class="term-top"><a class="term-no" href="#${id}">概念 ${t.number}</a><strong id="${id}-name">${esc(t.name)}</strong>${en}${t.extra?'<small class="optional-term">选读</small>':''}${recap(t)}</div>
- <div class="term-main"><p>${inline(body)}</p>
- ${caption?`<figure class="concept-art"><button type="button" class="image-open" aria-label="放大图解　${esc(title)}"><img width="400" height="216" alt="${esc(caption)}" loading="lazy" src="${diagram}"></button><figcaption>${esc(caption)} <a class="art-src" href="${repo}/blob/main/scripts/fig-${t.number[0]==='2'?'rl':'gen'}.mjs"${external} aria-label="查看图解源文件">图源 ${icon('out',11)}</a></figcaption></figure>`:''} </div>
- ${resourceLinks(t,env)}
- </section>`
- delete env.term;delete env.occurrence
- return html
-}
 // Keep the download links available without JavaScript. Only one viewer is
 // mounted on the index, regardless of how many lectures it contains.
 export function library(env){
@@ -43,7 +27,7 @@ export function deck(items,env){
  const ptitle=initial.label+' · '+initial.zh
  const targets=collection?keys.map(key=>catalog[key].sections.map(s=>`<span id="slides-${key}-p${s.a}" class="lesson-target"></span>`).join('')).join(''):places.map(t=>`<span id="${lessonId(t.number)}" class="lesson-target"></span><span id="${lessonId(t.number)}-focus" class="lesson-target"></span>`).join('')
  const books=collection||keys.length===1?'':`<label class="deck-book">选择讲次<select class="book-choice">${keys.map(key=>`<option value="${key}">${esc(catalog[key].label+' · '+catalog[key].zh)}</option>`).join('')}</select></label>`
- const sections=collection?'':[...keys].sort((a,b)=>catalog[a].no-catalog[b].no).map(key=>{
+ const sections=collection?'':[...keys].sort((a,b)=>(catalog[a].no??0)-(catalog[b].no??0)).map(key=>{
   const file=catalog[key],local=places.filter(p=>p.key===key)
   const rows=file.sections.map(({a})=>{
    const bookmarks=local.filter(p=>p.a===a).sort((x,y)=>x.focus-y.focus)
@@ -51,7 +35,7 @@ export function deck(items,env){
    const links=bookmarks.map(q=>`<button type="button" data-for-concept="${q.number}" aria-label="${esc(file.label)} · ${esc(q.name)} 第 ${q.focus} 页" title="${esc(q.note)}"><span>${q.number}</span> ${esc(q.name)} <small>${q.focus} 页</small></button>`).join('')
    return `<div class="section-line" data-at="${a}">${links}</div>`
   }).join('')
-  const label=keys.length===1?'':`<button type="button" class="jump-lecture" data-jump-lecture="${key}" aria-label="${esc(file.label+' · '+file.zh)}">第 ${file.no} 讲</button>`
+  const label=keys.length===1?'':`<button type="button" class="jump-lecture" data-jump-lecture="${key}" aria-label="${esc(file.label+' · '+file.zh)}">${esc(file.school?`第 ${file.no} 讲`:file.label.replace(/^AIAA5032 /,''))}</button>`
   return `<div class="section-map" role="group" aria-label="${esc(file.label)}，按概念跳到对应页" data-book="${key}" data-current="${key===start.key}">${label}<div class="concept-jumps">${rows}</div></div>`
  }).join('')
  const options=initial.sections.map(({a,b,title})=>`<option value="${a}"${start.a===a?' selected':''}>${pageLabel(a,b)}　${esc(title)}</option>`).join('')

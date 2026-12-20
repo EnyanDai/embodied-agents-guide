@@ -9,7 +9,10 @@ const named={
  24:'M. J. Kim et al., 2024',127:'S. Kim et al., 2024',
  101:'Agent Skills 规范',107:'DeepSeek-AI, 2025',109:'动手学深度学习，softmax',119:'AIAA5032，工具与技能',
  120:'Anthropic，Claude Code',121:'Anthropic，Skills',124:'OpenAI，Codex Cloud',125:'OpenAI，Codex 执行循环',
- 133:'Yang et al., 2023',134:'AMAP CV Lab, 2026'
+ 133:'Yang et al., 2023',134:'AMAP CV Lab, 2026',
+ 139:'Rudin et al., 2022',150:'Kudo & Richardson, 2018',151:'Llama Team, 2024',
+ 163:'Nichol & Dhariwal, 2021',164:'Brohan et al., 2023a',165:'Brohan et al., 2023b',
+ 97:'Haarnoja et al., 2018b',145:'Haarnoja et al., 2018a'
 }
 export function citeLabel(r){
  if(named[r.n])return named[r.n]

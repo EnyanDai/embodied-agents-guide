@@ -13,7 +13,7 @@ import {lessonId,studyItems} from './study.mjs'
 const load=file=>JSON.parse(fs.readFileSync('book/'+file+'.json','utf8'))
 const books=load('study-books'),readings=load('agent-reading'),catalog=load('public-lectures')
 const groups=load('contents'),concepts=load('concepts'),slides=load('slides')
-const index=lectureIndex(load('lecture-ranges'),slides,catalog,concepts),ranges=index.ranges
+const index=lectureIndex(load('lecture-ranges'),slides,catalog,concepts)
 const checked=process.argv.includes('--check')
 function save(file,data){
  if(fs.readFileSync(file,'utf8')===data)return
@@ -37,13 +37,9 @@ function asMarkdown(t){
  return (list.some(x=>x.count)?anchors(n):'')+'<!-- study '+n+' -->\n'+lines.join('\n\n')+'\n<!-- /study -->'
 }
 for(const [key,terms] of Object.entries(concepts)){
- const file='book/'+key+'.md',isFirst=key.startsWith('agents/')
+ const file='book/'+key+'.md'
  let s=fs.readFileSync(file,'utf8').replace(/^<a name="lecture-[^"]+"><\/a>\n\n/gm,'').replace(/\n\n<!-- study [\d.]+ -->[\s\S]*?<!-- \/study -->/g,'')
- if(s.includes('<!-- /concept -->'))s=s.replace(/^(\*\*概念 ([123]\.\d+)　[\s\S]*?)(?=\n\n<!-- \/concept -->)/gm,(_,body,n)=>body+'\n\n'+asMarkdown(terms.find(t=>t.number===n)))
- else{
-  s=s.split('<a name="slides">')[0].trim().replace(/^(\*\*概念 ([23]\.\d+)　.*)$/gm,(_,body,n)=>body+'\n\n'+asMarkdown(terms.find(t=>t.number===n)))+'\n'
-  if(terms.some(t=>ranges[t.number]))s+='\n<a name="slides"></a>\n\n<!-- slides -->\n[完整课件下载](../appendix/slides.md)\n'
- }
+ s=s.replace(/^(\*\*概念 ([123]\.\d+)　[\s\S]*?)(?=\n\n<!-- \/concept -->)/gm,(_,body,n)=>body+'\n\n'+asMarkdown(terms.find(t=>t.number===n)))
  if((s.match(/<!-- study /g)||[]).length!==terms.length)throw Error(file)
  save(file,labelSources(s))
 }

@@ -1,7 +1,7 @@
 import {lectureIndex,pageLabel} from './lecture-index.mjs'
 import {citeText,citeLabel} from './citations.mjs'
 import {caseConcept} from './agent-reader.mjs'
-import {concept,deck,library} from './lectures.mjs'
+import {deck,library} from './lectures.mjs'
 import {dialogue,boundary} from './agent-lab.mjs'
 import {conceptMap,comparison,toolExperiment} from './learning.mjs'
 import fs from 'node:fs'
@@ -23,7 +23,6 @@ const readings=JSON.parse(read('book/agent-reading.json'))
 const publicCatalog=JSON.parse(read('book/public-lectures.json'))
 const films=JSON.parse(read('book/videos.json'))
 const sections=JSON.parse(read('book/lecture-ranges.json'))
-const pictures=JSON.parse(read('book/figure-captions.json'))
 const courseVideo=JSON.parse(read("book/course-video.json"))
 const slides=JSON.parse(read('book/slides.json'))
 const concepts=JSON.parse(read('book/concepts.json'))
@@ -35,14 +34,15 @@ const refsText=read('book/references.md')
 const refs=readRefs(refsText)
 const pages=[{path:'index',title:'学习首页'},...groups.flatMap(g=>g.pages.map(p=>({...p,group:g})))]
 const search=[]
-const markers={'推理和思维链':'reasoning','六个选题':'topics','大模型与强化学习怎样协作？':'collaboration','第 8 周　写出能被推翻的猜想':'proposal','第 9 周　建立基准':'baseline','第 10–11 周　对照与独立测试':'compare','第 12 周　展示与复现':'report','本节自检':'review','章末练习':'practice','案例录像':'videos','图版与数据':'plates'}
+const markers={'PPO、SAC 与 GRPO 怎样利用经验？':'methods','推理和思维链':'reasoning','六个选题':'topics','大模型与强化学习怎样协作？':'collaboration','第 8 周　写出能被推翻的猜想':'proposal','第 9 周　建立基准':'baseline','第 10–11 周　对照与独立测试':'compare','第 12 周　展示与复现':'report','本节自检':'review','章末练习':'practice','案例录像':'videos','图版与数据':'plates'}
 const formatId=(s,n)=>markers[s]||(/^[ABC][12]　/.test(s)?s.slice(0,2).toLowerCase():/^第 \d+ 周　/.test(s)?'week-'+s.match(/\d+/)[0]:'part-'+n)
 const textOnly=s=>s.replace(/!\[[^\]]*\]\([^)]+\)/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,(_,t)=>/^\d+$/.test(t)?'':t).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*?\$/g,' ').replace(/(^|\n)::: .*/g,' ').replace(/[`*|>#]+/g,' ').replace(/\s+/g,' ').trim()
 const fast=process.env.BOOK_PREVIEW==='1' && fs.existsSync(dest+'/media')
 if(!fast)fs.rmSync(dest,{force:true,recursive:true})
 fs.mkdirSync(dest,{recursive:true})
 fs.cpSync('web',dest+'/assets',{recursive:true})
-if(!fast)fs.cpSync('book/media',dest+'/media',{recursive:true})
+// The retired concept sketches are preserved in Git, not shipped to students.
+if(!fast)fs.cpSync('book/media',dest+'/media',{recursive:true,filter:src=>path.basename(src)!=='concepts'})
 else if(fs.existsSync('book/media/studies'))fs.cpSync('book/media/studies',dest+'/media/studies',{recursive:true})
 fs.copyFileSync('node_modules/katex/dist/katex.min.css',dest+'/assets/katex.min.css')
 fs.cpSync('node_modules/katex/dist/fonts',dest+'/assets/fonts',{recursive:true})
@@ -51,11 +51,25 @@ write('dist/.nojekyll','')
 const md=MarkdownIt({html:false,linkify:false,breaks:false,typographer:false})
 md.renderer.rules.table_open=()=>'<div class="table-wrap" tabindex="0" role="region" aria-label="数据表格"><table>\n'
 md.renderer.rules.table_close=()=>'</table></div>\n'
+// Reserve the original aspect ratio before lazy loads so deep links stay in place.
+function figureSize(src){
+ if(!src.endsWith('.webp'))return ''
+ const b=fs.readFileSync('book/'+src.slice(3))
+ const format=b.toString('ascii',12,16)
+ let w,h
+ if(format==='VP8 '){w=b.readUInt16LE(26)&0x3fff;h=b.readUInt16LE(28)&0x3fff}
+ else if(format==='VP8X'){w=b.readUIntLE(24,3)+1;h=b.readUIntLE(27,3)+1}
+ else if(format==='VP8L'){w=(b.readUInt16LE(21)&0x3fff)+1;h=(b.readUInt32LE(21)>>>14&0x3fff)+1}
+ else throw Error('Unknown study image format '+src)
+ // A two-column paper's small tables should not grow to the width of a spread.
+ const cap=src.startsWith('../media/studies/')?` style="--plate-width:${Math.round(Math.min(Math.max(390,w/2),550*w/h))}px"`:''
+ return ` width="${w}" height="${h}"${cap}`
+}
 md.renderer.rules.image=(ts,i,opts,env,self)=>{
  const t=ts[i],src=t.attrGet('src')
  if(!src.startsWith('../media/'))throw Error("Figures must be in book/media: "+src)
  const alt=self.renderInlineAsText(t.children,opts,env)
- return `<button class="image-open" type="button" aria-label="放大查看　${esc(alt)}"><img loading="lazy" src="${env.u+src.slice(3)}" alt="${esc(alt)}"></button>`
+ return `<button class="image-open" type="button" aria-label="放大查看　${esc(alt)}"><img${figureSize(src)} loading="lazy" src="${env.u+src.slice(3)}" alt="${esc(alt)}"></button>`
 }
 md.renderer.rules.link_open=(ts,i,opts,env,self)=>{
  const t=ts[i]
@@ -134,15 +148,10 @@ function render(s,env){
     const plan=week&&p.path==='guide/schedule'
     const label=plan?+week<4?'agents':+week<8?'foundation':'project':''
     if(concepts[p.path]){
-     if(chunk.includes('<!-- /concept -->'))chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+?)\n\n([\s\S]*?)\n\n<!-- \/concept -->/gm,(_,no,name,definition,examples)=>{
+     chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+?)\n\n([\s\S]*?)\n\n<!-- \/concept -->/gm,(_,no,name,definition,examples)=>{
        const t=concepts[p.path].find(v=>v.number===no)
        if(!t||t.name!==name)throw Error('Check '+no+' '+name)
        return keep(caseConcept(t,definition,examples,env,x=>md.renderInline(x,env),t===concepts[p.path][0]))
-     })
-     else chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+)$/gm,(_,no,name,body)=>{
-       const t=concepts[p.path].find(v=>v.number===no)
-       if(!t||t.name!==name)throw Error('Check concept '+no+' '+name)
-       return keep(concept(t,body,pictures[no],env,s=>md.renderInline(s,env),t===concepts[p.path][0]))
      })
     }
     if(index===0&&p.focus){

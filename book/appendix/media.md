@@ -47,11 +47,10 @@
 
 [AIAA5032 课件索引](./slides.md)提供戴恩炎老师的整份课件，正文按概念标出阅读页段。原页中的引图和数据归各自作者所有。
 
-| 图表 | 来源 |
+正文图号沿用概念编号。点击图片可放大，点图注中的文献名可查原图和上下文。同一概念下的两幅图用 a、b 区分。互动算例中的数值是教学设定。
+
+| 章节 | 案例与图源 |
 | --- | --- |
-| 封面、图 2.1 与互动算例 | 指南配图。算例中的概率、奖励、定位结果和工具回执为教学设定。 |
-| [反馈评测表](../agents/evaluation.md#table-1-1) | Huang 等，Inner Monologue[(Huang et al., 2022)](../references.md#r37)，表 3 移动操作部分。 |
-| 图 2.2 | Kalashnikov 等，QT-Opt[(Kalashnikov et al., 2018)](../references.md#r11)，图 4 节选。 |
-| 图 3.1 | OpenVLA[(M. J. Kim et al., 2024)](../references.md#r24) 项目的两次取杯演示。 |
-| 图 3.2 | Ho 等，DDPM[(Ho et al., 2020)](../references.md#r27)，图 6。 |
-| 图 3.3 | Chi 等，Diffusion Policy[(Chi et al., 2024)](../references.md#r28)，图 2a。 |
+| 智能体系统 | [AutoGen 的两种分工](../agents/intro.md#concept-1-1)与[Inner Monologue 的反馈评测](../agents/evaluation.md#table-1-1) |
+| 强化学习 | [QT-Opt 的观测对照](../rl/mdp.md#concept-2-10)、[PPO 的截断曲线](../rl/ppo.md#concept-2-50)与[SuperMimic 的训练流程](../rl/models.md#concept-2-73) |
+| 大模型与生成式模型 | [图像描述中的注意力](../generative/attention.md#concept-3-1)、[OpenVLA 架构](../generative/vla.md#concept-3-34)与[Diffusion Policy 的实机实验](../generative/policy.md#concept-3-40) |

@@ -303,530 +303,887 @@
   "rl/return": [
     {
       "name": "强化学习智能体",
-      "meaning": "从交互经验和奖励中学习如何选择动作，使长期回报更高。",
-      "refs": [],
+      "meaning": "强化学习智能体是交互中负责选择动作、并借助经验改善长期表现的决策者。",
+      "refs": [
+        112,
+        12
+      ],
       "en": "RL Agent",
-      "number": "2.1"
+      "number": "2.1",
+      "citations": {
+        "112": 14,
+        "12": [
+          4,
+          9
+        ]
+      }
     },
     {
       "name": "环境",
-      "meaning": "接收智能体的动作，产生新的观测和奖励。",
-      "refs": [],
+      "meaning": "环境是智能体以外、与它发生交互的系统。",
+      "refs": [
+        112,
+        139
+      ],
       "en": "Environment",
-      "number": "2.2"
+      "number": "2.2",
+      "citations": {
+        "112": 14,
+        "139": 4
+      }
     },
     {
       "name": "策略 π",
-      "meaning": "规定智能体根据已有信息如何选择动作。",
-      "refs": [],
+      "meaning": "策略是从决策时可用的信息到动作的映射，通常记作 π。",
+      "refs": [
+        12,
+        11
+      ],
       "en": "Policy",
       "number": "2.3",
-      "citations": {}
+      "citations": {
+        "12": 4,
+        "11": 8
+      }
     },
     {
       "name": "即时奖励",
-      "meaning": "执行一步动作后环境给出的评分。即使最后抓取成功，先前的对准动作也可能只得 0 分。",
-      "refs": [],
+      "meaning": "即时奖励是环境对一次状态转移给出的标量反馈。",
+      "refs": [
+        112,
+        11
+      ],
       "en": "Reward",
-      "number": "2.4"
+      "number": "2.4",
+      "citations": {
+        "112": 15,
+        "11": 19
+      }
     },
     {
       "name": "观测",
-      "meaning": "智能体此刻能获得的信息，如相机画面或夹爪开度。",
-      "refs": [],
+      "meaning": "观测是智能体在某个时刻能获得的信息。",
+      "refs": [
+        12,
+        139
+      ],
       "en": "Observation",
       "number": "2.5",
-      "citations": {}
+      "citations": {
+        "12": 4,
+        "139": 14
+      }
     },
     {
       "name": "动作",
-      "meaning": "智能体在一步中做出的选择，如将手腕左移一厘米。",
-      "refs": [],
+      "meaning": "动作是智能体在一次决策中发给环境的控制量。",
+      "refs": [
+        112,
+        11
+      ],
       "en": "Action",
-      "number": "2.6"
+      "number": "2.6",
+      "citations": {
+        "112": 13,
+        "11": 19
+      }
     },
     {
       "name": "轨迹",
-      "meaning": "按时间顺序记录的一串观测、动作和奖励。",
-      "refs": [],
+      "meaning": "轨迹是智能体与环境按时间顺序交互留下的记录。",
+      "refs": [
+        112,
+        11
+      ],
       "en": "Trajectory",
       "extra": true,
       "number": "2.7",
-      "citations": {}
+      "citations": {
+        "112": 15,
+        "11": 19
+      }
     },
     {
       "name": "序贯决策",
-      "meaning": "当前动作会影响后续处境和选择的一连串决策。",
-      "refs": [],
+      "meaning": "序贯决策研究一连串相互影响的选择。",
+      "refs": [
+        111,
+        11
+      ],
       "en": "Sequential Decision Making",
       "extra": true,
       "number": "2.8",
-      "citations": {}
+      "citations": {
+        "111": 14,
+        "11": 7
+      }
     }
   ],
   "rl/mdp": [
     {
       "name": "马尔可夫决策过程（MDP）",
-      "meaning": "用状态、动作、转移和奖励等要素描述序贯决策的模型。",
-      "refs": [],
+      "meaning": "马尔可夫决策过程（MDP）是描述序贯决策的概率模型。",
+      "refs": [
+        111
+      ],
       "en": "Markov Decision Process",
-      "number": "2.9"
+      "number": "2.9",
+      "citations": {
+        "111": [
+          14,
+          54
+        ]
+      }
     },
     {
       "name": "状态",
-      "meaning": "概括当前处境，保留预测下一步所需的信息。",
-      "refs": [],
+      "meaning": "状态是对当前处境的描述，理想情况下保留了预测下一步所需的全部信息。",
+      "refs": [
+        11
+      ],
       "en": "State",
       "number": "2.10",
-      "citations": {}
+      "citations": {
+        "11": [
+          12,
+          12
+        ]
+      }
     },
     {
       "name": "马尔可夫性",
-      "meaning": "给定当前状态和动作，更早的历史不再改变下一步的概率分布。",
-      "refs": [],
+      "meaning": "马尔可夫性指给定当前状态和动作后，额外知道更早的历史也不会改变下一状态与奖励的条件分布。",
+      "refs": [
+        111,
+        140
+      ],
       "en": "Markov Property",
       "number": "2.11",
-      "citations": {}
+      "citations": {
+        "111": 15,
+        "140": 5
+      }
     },
     {
       "name": "状态转移概率",
-      "meaning": "在给定状态执行某个动作后，到达各个下一状态的概率。",
-      "refs": [],
+      "meaning": "状态转移概率给出在状态 s 执行动作 a 后，到达各个下一状态 s' 的概率。",
+      "refs": [
+        111
+      ],
       "en": "Transition Probability",
-      "number": "2.12"
+      "number": "2.12",
+      "citations": {
+        "111": [
+          25,
+          26
+        ]
+      }
     },
     {
       "name": "折扣因子 γ",
-      "meaning": "奖励每推迟一步，计算回报时的权重就再乘一次 γ。",
-      "refs": [],
+      "meaning": "折扣因子 γ 决定未来奖励在当前决策中占多大权重。",
+      "refs": [
+        111,
+        11
+      ],
       "en": "Discount Factor",
       "number": "2.13",
-      "citations": {}
+      "citations": {
+        "111": 34,
+        "11": 12
+      }
     },
     {
       "name": "动作空间",
-      "meaning": "智能体可以选择的所有动作组成的集合。",
-      "refs": [],
+      "meaning": "动作空间规定每一步能向环境发出哪些命令。",
+      "refs": [
+        111,
+        11
+      ],
       "en": "Action Space",
       "extra": true,
-      "number": "2.14"
+      "number": "2.14",
+      "citations": {
+        "111": 24,
+        "11": [
+          5,
+          17
+        ]
+      }
     },
     {
       "name": "奖励函数",
-      "meaning": "规定一次状态转移能带来多少即时奖励。",
-      "refs": [],
+      "meaning": "奖励函数规定一次状态转移如何计分。",
+      "refs": [
+        111
+      ],
       "en": "Reward Function",
       "extra": true,
-      "number": "2.15"
+      "number": "2.15",
+      "citations": {
+        "111": [
+          17,
+          18,
+          21
+        ]
+      }
     },
     {
       "name": "马尔可夫奖励过程（MRP）",
-      "meaning": "描述状态转移和奖励的随机过程，可由固定策略的 MDP 得到。",
-      "refs": [],
+      "meaning": "马尔可夫奖励过程（MRP）描述状态如何随机变化并产生奖励。",
+      "refs": [
+        4,
+        111
+      ],
       "en": "Markov Reward Process",
       "extra": true,
       "number": "2.16",
-      "citations": {}
+      "citations": {
+        "111": 64
+      }
     }
   ],
   "rl/planning": [
     {
       "name": "折扣回报",
-      "meaning": "从某一时刻起，沿一条轨迹把之后的奖励按时间折扣后相加。",
-      "refs": [],
+      "meaning": "折扣回报是从某一时刻开始，把此后的奖励按时间先后加权求和得到的量。",
+      "refs": [
+        111
+      ],
       "en": "Discounted Return",
-      "number": "2.17"
+      "number": "2.17",
+      "citations": {
+        "111": 36
+      }
     },
     {
       "name": "状态价值 V",
-      "meaning": "从指定状态出发，一直按给定策略行动的期望回报。",
-      "refs": [],
+      "meaning": "状态价值 V(s) 是从状态 s 出发，此后按策略 π 行动所能得到的期望回报。",
+      "refs": [
+        4,
+        111
+      ],
       "en": "State Value",
       "number": "2.18",
-      "citations": {}
+      "citations": {
+        "111": 63
+      }
     },
     {
       "name": "动作价值 Q",
-      "meaning": "在指定状态先做某个动作，再按给定策略行动的期望回报。",
-      "refs": [],
+      "meaning": "动作价值 Q(s,a) 是在状态 s 先采取指定动作 a，随后遵循策略 π 的期望回报。",
+      "refs": [
+        111
+      ],
       "en": "Action Value",
       "number": "2.19",
-      "citations": {}
+      "citations": {
+        "111": 42
+      }
     },
     {
       "name": "贝尔曼方程",
-      "meaning": "把当前价值写成即时奖励与下一状态折扣价值之和的期望。",
-      "refs": [],
+      "meaning": "贝尔曼方程把长期价值分解成两部分，一部分是下一步得到的奖励，另一部分是到达新状态后仍可获得的折扣价值。",
+      "refs": [
+        111
+      ],
       "en": "Bellman Equation",
       "number": "2.20",
-      "citations": {}
+      "citations": {
+        "111": [
+          65,
+          66
+        ]
+      }
     },
     {
       "name": "动态规划",
-      "meaning": "利用已知的转移和奖励，反复用后续状态的价值更新当前价值。",
-      "refs": [],
+      "meaning": "动态规划把长时决策拆成一系列彼此关联的小问题。",
+      "refs": [
+        111
+      ],
       "en": "Dynamic Programming",
       "extra": true,
       "number": "2.21",
-      "citations": {}
+      "citations": {
+        "111": [
+          57,
+          58
+        ]
+      }
     },
     {
       "name": "策略迭代",
-      "meaning": "先评价当前策略，再按动作价值改进策略，反复交替进行。",
-      "refs": [],
+      "meaning": "策略迭代交替做策略评估和策略改进。",
+      "refs": [
+        111
+      ],
       "en": "Policy Iteration",
       "extra": true,
       "number": "2.22",
-      "citations": {}
+      "citations": {
+        "111": [
+          68,
+          69
+        ]
+      }
     },
     {
       "name": "价值迭代",
-      "meaning": "反复用最高动作估值更新各状态价值，最后据此选出策略。",
-      "refs": [],
+      "meaning": "价值迭代在每轮更新时直接比较所有可选动作，把最高的预期收益写入新表。",
+      "refs": [
+        111
+      ],
       "en": "Value Iteration",
       "extra": true,
       "number": "2.23",
-      "citations": {}
+      "citations": {
+        "111": [
+          59,
+          61
+        ]
+      }
     }
   ],
   "rl/learning": [
     {
       "name": "强化学习",
-      "meaning": "利用交互经验中的奖励学习策略，目标是提高期望回报。",
-      "refs": [],
+      "meaning": "强化学习研究智能体怎样利用与环境交互产生的经验，学到能提高长期期望回报的策略。",
+      "refs": [
+        112,
+        11
+      ],
       "en": "Reinforcement Learning",
       "number": "2.24",
-      "citations": {}
+      "citations": {
+        "112": 18,
+        "11": 8
+      }
     },
     {
       "name": "蒙特卡洛（MC）",
-      "meaning": "等一回合结束，用实际得到的回报估计价值。",
-      "refs": [],
+      "meaning": "蒙特卡洛方法用一段经历中实际获得的后续回报来估计价值。",
+      "refs": [
+        112
+      ],
       "en": "Monte Carlo",
-      "number": "2.25"
+      "number": "2.25",
+      "citations": {
+        "112": [
+          33,
+          35
+        ]
+      }
     },
     {
       "name": "时序差分（TD）",
-      "meaning": "用即时奖励和后续状态的价值估计来更新当前价值。",
-      "refs": [],
+      "meaning": "时序差分学习（TD）用刚收到的奖励和下一状态的价值估计，修正当前状态的价值估计。",
+      "refs": [
+        112
+      ],
       "en": "Temporal Difference",
       "number": "2.26",
-      "citations": {}
+      "citations": {
+        "112": [
+          46,
+          53
+        ]
+      }
     },
     {
       "name": "在线强化学习",
-      "meaning": "训练中可以继续与环境交互，采集新经验。",
-      "refs": [],
+      "meaning": "在线强化学习允许智能体在训练期间继续与环境交互。",
+      "refs": [
+        144,
+        11
+      ],
       "en": "Online RL",
       "number": "2.27",
-      "citations": {}
+      "citations": {
+        "144": 2,
+        "11": 7
+      }
     },
     {
       "name": "离线强化学习",
-      "meaning": "训练时只用已有的数据集，不能再向环境采样。",
-      "refs": [],
+      "meaning": "离线强化学习只用已有的交互数据学习策略，训练时无法再请环境验证新动作的结果。",
+      "refs": [
+        144,
+        11
+      ],
       "en": "Offline RL",
       "number": "2.28",
-      "citations": {}
+      "citations": {
+        "144": 2,
+        "11": 14
+      }
     },
     {
       "name": "基于模型的强化学习",
-      "meaning": "利用环境模型预测动作后果，用预测来规划或改进策略。",
-      "refs": [],
+      "meaning": "基于模型的强化学习利用环境模型预测动作的后果，再据此规划动作或训练策略。",
+      "refs": [
+        138
+      ],
       "en": "Model-based RL",
       "extra": true,
       "number": "2.29",
-      "citations": {}
+      "citations": {
+        "138": [
+          2,
+          6
+        ]
+      }
     },
     {
       "name": "无模型强化学习",
-      "meaning": "直接从经验学习价值或策略，无需预测环境怎样转移。",
-      "refs": [],
+      "meaning": "无模型强化学习直接从经验学习价值函数或策略，更新时不需要用环境模型向前模拟未来状态。",
+      "refs": [
+        112,
+        11
+      ],
       "en": "Model-free RL",
       "extra": true,
       "number": "2.30",
-      "citations": {}
+      "citations": {
+        "112": 22,
+        "11": 20
+      }
     }
   ],
   "rl/decisions": [
     {
       "name": "探索",
-      "meaning": "尝试尚不熟悉的动作，收集更多关于动作后果的信息。",
-      "refs": [],
+      "meaning": "探索是智能体为了获得新信息，尝试当前还不熟悉的动作或到达较少见的状态。",
+      "refs": [
+        159
+      ],
       "en": "Exploration",
       "number": "2.31",
-      "citations": {}
+      "citations": {
+        "159": [
+          1,
+          3
+        ]
+      }
     },
     {
       "name": "利用",
-      "meaning": "依据当前估计选择价值最高的动作，争取更高回报。",
-      "refs": [],
+      "meaning": "利用指依据目前掌握的知识，选择估计表现较好的行动。",
+      "refs": [
+        112
+      ],
       "en": "Exploitation",
       "number": "2.32",
-      "citations": {}
+      "citations": {
+        "112": 76
+      }
     },
     {
       "name": "Q 学习",
-      "meaning": "用即时奖励和下一状态的最高动作估值，学习最优动作价值。",
-      "refs": [],
+      "meaning": "Q 学习根据一次状态转移更新所选动作的价值。",
+      "refs": [
+        112
+      ],
       "en": "Q-learning",
-      "number": "2.33"
+      "number": "2.33",
+      "citations": {
+        "112": [
+          64,
+          69,
+          71
+        ]
+      }
     },
     {
       "name": "经验回放",
-      "meaning": "把过去的交互记录存起来，训练时重新抽样，让一次尝试能用于多次更新。",
-      "refs": [],
+      "meaning": "经验回放把交互时得到的状态、动作、奖励、下一状态和结束标记保存下来，训练时再抽取其中一批。",
+      "refs": [
+        140,
+        11
+      ],
       "en": "Experience Replay",
       "number": "2.34",
-      "citations": {}
+      "citations": {
+        "140": 5,
+        "11": 3
+      }
     },
     {
       "name": "Q 表",
-      "meaning": "按状态和动作查找对应动作价值估计的表。",
-      "refs": [],
+      "meaning": "Q 表为每个离散的状态和动作组合各留一个位置，用来保存目前的动作价值估计。",
+      "refs": [
+        112
+      ],
       "en": "Q-table",
       "extra": true,
-      "number": "2.35"
+      "number": "2.35",
+      "citations": {
+        "112": 74
+      }
     },
     {
       "name": "ε 贪心策略",
-      "meaning": "以概率 ε 随机选动作，其余时候选当前估值最高的动作。",
-      "refs": [],
+      "meaning": "ε 贪心策略用一个明确的概率在探索和利用之间分配机会。",
+      "refs": [
+        112
+      ],
       "en": "ε-greedy",
       "extra": true,
       "number": "2.36",
-      "citations": {}
+      "citations": {
+        "112": [
+          77,
+          78
+        ]
+      }
     },
     {
       "name": "深度 Q 网络（DQN）",
-      "meaning": "用神经网络估计每个离散动作的价值，替代逐项查表。",
-      "refs": [],
+      "meaning": "深度 Q 网络（DQN）用神经网络近似动作价值函数。",
+      "refs": [
+        140
+      ],
       "en": "Deep Q-Network",
       "extra": true,
       "number": "2.37",
-      "citations": {}
+      "citations": {
+        "140": [
+          5,
+          7
+        ]
+      }
     },
     {
       "name": "目标网络",
-      "meaning": "用更新较慢的网络计算学习目标，减轻目标频繁变化带来的波动。",
-      "refs": [],
+      "meaning": "目标网络是一个更新较慢的价值网络副本，用于计算训练目标中的后续价值。",
+      "refs": [
+        141,
+        11
+      ],
       "en": "Target Network",
       "extra": true,
       "number": "2.38",
-      "citations": {}
+      "citations": {
+        "141": 2,
+        "11": 15
+      }
     }
   ],
   "rl/control": [
     {
       "name": "演员–评论家",
-      "meaning": "策略负责选择动作，价值估计给出反馈，两者在训练中相互配合。",
-      "refs": [],
+      "meaning": "演员–评论家（Actor–Critic）是把策略学习和价值估计结合起来的一类方法。",
+      "refs": [
+        143,
+        142
+      ],
       "en": "Actor–Critic",
       "number": "2.39",
-      "citations": {}
+      "citations": {
+        "143": 4,
+        "142": 9
+      }
     },
     {
       "name": "策略梯度",
-      "meaning": "描述策略参数往哪个方向微调，能使期望回报上升。",
-      "refs": [],
+      "meaning": "策略梯度描述策略参数向哪个方向小幅改变时，期望回报会增加。",
+      "refs": [
+        112,
+        161
+      ],
       "en": "Policy Gradient",
-      "number": "2.40"
+      "number": "2.40",
+      "citations": {
+        "112": 108,
+        "161": 4
+      }
     },
     {
       "name": "优势函数",
-      "meaning": "同一策略下，一个动作的价值与当前状态价值之差。",
-      "refs": [],
+      "meaning": "优势函数 A(s,a)=Q(s,a)-V(s) 衡量指定动作比当前策略在同一状态的通常表现好多少。",
+      "refs": [
+        142,
+        112
+      ],
       "en": "Advantage",
-      "number": "2.41"
+      "number": "2.41",
+      "citations": {
+        "142": 3,
+        "112": 117
+      }
     },
     {
       "name": "演员（Actor）",
-      "meaning": "根据当前信息给出动作或动作分布，负责做决策。",
-      "refs": [],
+      "meaning": "演员（Actor）是承担动作选择的策略模型。",
+      "refs": [
+        160
+      ],
       "en": "Actor",
       "number": "2.42",
-      "citations": {}
+      "citations": {
+        "160": 5
+      }
     },
     {
       "name": "评论家（Critic）",
-      "meaning": "估计状态或动作的价值，为策略更新提供依据。",
-      "refs": [],
+      "meaning": "评论家（Critic）是估计状态价值或动作价值的模型。",
+      "refs": [
+        112
+      ],
       "en": "Critic",
       "number": "2.43",
-      "citations": {}
+      "citations": {
+        "112": [
+          125,
+          126,
+          127
+        ]
+      }
     },
     {
       "name": "随机策略",
-      "meaning": "给出当前状态下的动作分布，按这个分布抽取动作。",
-      "refs": [],
+      "meaning": "随机策略给定状态后返回一个动作的概率分布。",
+      "refs": [
+        161
+      ],
       "en": "Stochastic Policy",
       "extra": true,
       "number": "2.44",
-      "citations": {}
+      "citations": {
+        "161": 6
+      }
     },
     {
       "name": "REINFORCE",
-      "meaning": "采集完整轨迹，按回报估计策略梯度并更新策略。",
-      "refs": [],
+      "meaning": "REINFORCE 是用完整回合估计策略梯度的蒙特卡洛方法。",
+      "refs": [
+        112
+      ],
       "en": "REINFORCE",
       "extra": true,
       "number": "2.45",
-      "citations": {}
+      "citations": {
+        "112": [
+          109,
+          111,
+          112
+        ]
+      }
     },
     {
       "name": "基线",
-      "meaning": "衡量动作表现的参考值，选得合适能减小梯度估计的波动。",
+      "meaning": "基线是从采样回报中减去的参照值。",
       "refs": [
-        67
+        142,
+        112
       ],
       "en": "Baseline",
       "extra": true,
       "number": "2.46",
-      "citations": {}
+      "citations": {
+        "142": 3,
+        "112": 118
+      }
     }
   ],
   "rl/ppo": [
     {
       "name": "近端策略优化（PPO）",
-      "meaning": "用近期采集的轨迹多次更新策略，并抑制过大的策略变化。",
+      "meaning": "近端策略优化（PPO）是一类控制策略更新幅度的策略梯度方法。",
       "refs": [
         67
       ],
       "en": "Proximal Policy Optimization",
       "number": "2.47",
       "citations": {
-        "67": 5
+        "67": [
+          3,
+          7
+        ]
       }
     },
     {
       "name": "同策略学习",
-      "meaning": "用要评价或改进的策略自身采集的数据来学习。",
-      "refs": [],
-      "en": "On-policy",
-      "number": "2.48",
-      "citations": {}
-    },
-    {
-      "name": "新旧策略概率比",
-      "meaning": "同一状态下，新策略选中该动作的概率除以旧策略的对应概率。",
+      "meaning": "同策略学习指利用待改进策略自身产生的经验估计更新方向。",
       "refs": [
         67
       ],
+      "en": "On-policy",
+      "number": "2.48",
+      "citations": {
+        "67": 5
+      }
+    },
+    {
+      "name": "新旧策略概率比",
+      "meaning": "新旧策略概率比比较两个策略在同一状态下对同一个已采样动作赋予的概率。",
+      "refs": [
+        67,
+        112
+      ],
       "en": "Probability Ratio",
-      "number": "2.49"
+      "number": "2.49",
+      "citations": {
+        "67": 3,
+        "112": 135
+      }
     },
     {
       "name": "截断目标",
-      "meaning": "当概率比沿有利方向越过阈值时，该样本的目标值停止增长。",
+      "meaning": "截断目标在原始代理目标和截断后的目标之间取较小值。",
       "refs": [
         67
       ],
       "en": "Clipped Objective",
-      "number": "2.50"
+      "number": "2.50",
+      "citations": {
+        "67": 3
+      }
     },
     {
       "name": "旧策略",
-      "meaning": "采集这批轨迹时使用的策略版本，批内更新时保持不变。",
+      "meaning": "旧策略是生成当前这批轨迹时的策略快照。",
       "refs": [
-        67
+        112
       ],
       "en": "Old Policy",
       "extra": true,
       "number": "2.51",
       "citations": {
-        "67": 5
+        "112": [
+          145,
+          147
+        ]
       }
     },
     {
       "name": "广义优势估计（GAE）",
-      "meaning": "把多个时间步的时序差分误差加权相加，估计动作的优势。",
+      "meaning": "广义优势估计（GAE）将当前和未来多步的时序差分误差按由折扣因子和 λ 决定的权重相加，用来估计一个动作的优势。",
       "refs": [
-        67
+        142,
+        112
       ],
       "en": "Generalized Advantage Estimation",
       "extra": true,
       "number": "2.52",
-      "citations": {}
+      "citations": {
+        "142": [
+          4,
+          10
+        ],
+        "112": 132
+      }
     },
     {
       "name": "小批量更新",
-      "meaning": "把一批轨迹拆成若干小批，每次用其中一小批调整参数。",
+      "meaning": "小批量更新把一轮采集的样本打乱、分组，每次用其中一组估计梯度并更新参数。",
       "refs": [
-        67
+        67,
+        139
       ],
       "en": "Minibatch Update",
       "extra": true,
       "number": "2.53",
       "citations": {
-        "67": 5
+        "67": 5,
+        "139": [
+          13,
+          6
+        ]
       }
     }
   ],
   "rl/sac": [
     {
       "name": "软演员–评论家算法（SAC）",
-      "meaning": "用回放数据学习动作价值，同时优化策略的回报和熵。",
+      "meaning": "软演员–评论家算法（SAC）是一种异策略的演员–评论家方法。",
       "refs": [
         97
       ],
       "en": "Soft Actor-Critic",
       "number": "2.54",
       "citations": {
-        "97": 8
+        "97": [
+          3,
+          10
+        ]
       }
     },
     {
       "name": "异策略学习",
-      "meaning": "采集经验的策略可以不同于正在评价或改进的策略。",
-      "refs": [],
+      "meaning": "异策略学习允许产生数据的行为策略与当前要评价或改进的目标策略不同。",
+      "refs": [
+        97
+      ],
       "en": "Off-policy",
       "number": "2.55",
-      "citations": {}
+      "citations": {
+        "97": [
+          5,
+          8
+        ]
+      }
     },
     {
       "name": "经验回放池",
-      "meaning": "保存不同时期的状态、动作、奖励和下一状态，供反复取样。",
+      "meaning": "经验回放池是训练系统保存历史转移的数据结构。",
       "refs": [
         97
       ],
       "en": "Replay Buffer",
-      "number": "2.56"
+      "number": "2.56",
+      "citations": {
+        "97": 17
+      }
     },
     {
       "name": "策略熵",
-      "meaning": "衡量动作选择有多随机。两种抓法越接近等可能，策略熵就越大。",
-      "refs": [],
+      "meaning": "策略熵度量给定状态下动作分布的不确定性。",
+      "refs": [
+        145
+      ],
       "en": "Policy Entropy",
-      "number": "2.57"
+      "number": "2.57",
+      "citations": {
+        "145": [
+          2,
+          7
+        ]
+      }
     },
     {
       "name": "双 Q 网络",
-      "meaning": "分别训练两个动作价值网络，在 SAC 中取较小的估值来缓解高估。",
+      "meaning": "双 Q 网络用两套参数分别估计同一个状态和动作的价值。",
       "refs": [
-        97
+        97,
+        146
       ],
       "en": "Twin Q-functions",
       "number": "2.58",
       "citations": {
-        "97": 8
+        "97": 7,
+        "146": 3
       }
     },
     {
       "name": "最大熵目标",
-      "meaning": "计算长期收益时，把每一步的奖励和加权策略熵一起计入。",
+      "meaning": "最大熵目标要求策略在累积任务奖励的同时，考虑每一步动作分布的熵。",
       "refs": [
-        97
+        145
       ],
       "en": "Maximum Entropy Objective",
       "extra": true,
       "number": "2.59",
       "citations": {
-        "97": 3
+        "145": [
+          3,
+          8
+        ]
       }
     },
     {
       "name": "温度系数 α",
-      "meaning": "调节熵在目标中的权重，数值越大就越重视动作的多样性。",
+      "meaning": "温度系数 α 是熵项的权重。",
       "refs": [
         97
       ],
@@ -834,14 +1191,17 @@
       "extra": true,
       "number": "2.60",
       "citations": {
-        "97": 6
+        "97": [
+          6,
+          9
+        ]
       }
     }
   ],
   "rl/grpo": [
     {
       "name": "组相对策略优化（GRPO）",
-      "meaning": "比较同一提示下多个回答的得分来更新策略，省去独立的价值网络。",
+      "meaning": "组相对策略优化（GRPO）是一种借助同一问题下多份回答的相对得分来估计优势的策略优化方法。",
       "refs": [
         100
       ],
@@ -853,69 +1213,81 @@
     },
     {
       "name": "组内采样",
-      "meaning": "让同一版策略针对同一条提示生成多个回答，组成一组。",
+      "meaning": "组内采样指固定同一个问题，让采样策略多次生成完整回答，组成一组候选。",
       "refs": [
         100
       ],
       "en": "Group Sampling",
       "number": "2.62",
       "citations": {
-        "100": 13
+        "100": [
+          14,
+          21
+        ]
       }
     },
     {
       "name": "相对优势",
-      "meaning": "用组内标准化后的得分衡量一个回答比同组平均表现好多少。",
+      "meaning": "相对优势描述一个回答的得分比同组通常水平高还是低。",
       "refs": [
-        100
+        100,
+        112
       ],
       "en": "Relative Advantage",
       "number": "2.63",
       "citations": {
-        "100": 13
+        "100": 14,
+        "112": 157
       }
     },
     {
       "name": "KL 散度惩罚",
-      "meaning": "在优化目标中惩罚当前策略的词元分布偏离参考策略的程度。",
+      "meaning": "KL 散度惩罚把当前策略相对于参考策略的分布偏移计入优化代价。",
       "refs": [
-        100
+        100,
+        129
       ],
       "en": "KL Penalty",
       "number": "2.64",
       "citations": {
-        "100": 13
+        "100": 13,
+        "129": 57
       }
     },
     {
       "name": "结果监督",
-      "meaning": "根据最终结果给整个回答打分，用这份反馈指导每个生成词元。",
+      "meaning": "结果监督只在整份回答生成完毕后评价最终结果。",
       "refs": [
-        100
+        100,
+        112
       ],
       "en": "Outcome Supervision",
       "extra": true,
       "number": "2.65",
       "citations": {
-        "100": 14
+        "100": [
+          14,
+          19
+        ],
+        "112": 158
       }
     },
     {
       "name": "组内标准化",
-      "meaning": "各分数减去组内均值，再除以非零的组内标准差。",
+      "meaning": "组内标准化把每个奖励减去同组均值，再除以组内标准差，使不同组的相对偏差有可比的尺度。",
       "refs": [
-        100
+        157
       ],
       "en": "Within-group Standardization",
       "extra": true,
       "number": "2.66",
       "citations": {
-        "100": 14
+        "157": 5
       }
     },
     {
       "name": "参考策略",
-      "meaning": "用来衡量当前模型的输出分布发生了多大变化的基准策略。",
+      "meaning": "参考策略是用来衡量当前策略偏移的对照模型，通常在一段训练期间保持固定。",
       "refs": [
         100
       ],
@@ -923,41 +1295,45 @@
       "extra": true,
       "number": "2.67",
       "citations": {
-        "100": 13
+        "100": 14
       }
     }
   ],
   "rl/models": [
     {
       "name": "动作跟踪",
-      "meaning": "控制机器人的身体，使实际运动尽量贴近给定的参考动作。",
+      "meaning": "动作跟踪要求控制器根据当前身体状态和参考运动，持续生成控制量，使机器人在各个时刻尽量接近目标姿态与速度。",
       "refs": [
-        12,
-        71
+        12
       ],
       "en": "Motion Tracking",
-      "extra": true,
       "number": "2.68",
       "citations": {
-        "12": 3
+        "12": [
+          5,
+          13,
+          17
+        ]
       }
     },
     {
       "name": "可微世界模型",
-      "meaning": "预测动作怎样改变状态，并允许计算预测结果对动作的梯度。",
+      "meaning": "可微世界模型根据状态和动作预测下一状态等量，并允许计算这些预测对输入动作的导数。",
       "refs": [
         12
       ],
       "en": "Differentiable World Model",
-      "extra": true,
       "number": "2.69",
       "citations": {
-        "12": 3
+        "12": [
+          5,
+          4
+        ]
       }
     },
     {
       "name": "多步预测",
-      "meaning": "把上一步预测的状态作为下一步的输入，推演一段运动。",
+      "meaning": "多步预测把上一步预测得到的状态作为下一步的起点，连续推演一段未来。",
       "refs": [
         12
       ],
@@ -965,12 +1341,16 @@
       "extra": true,
       "number": "2.70",
       "citations": {
-        "12": 4
+        "12": [
+          5,
+          16,
+          7
+        ]
       }
     },
     {
       "name": "跟踪奖励",
-      "meaning": "根据机器人运动与参考动作的接近程度给出反馈。",
+      "meaning": "跟踪奖励把实际运动和参考运动之间的误差转换成标量反馈。",
       "refs": [
         12
       ],
@@ -983,393 +1363,512 @@
     },
     {
       "name": "反向传播",
-      "meaning": "从预测回报出发，逐步计算它对动作和策略参数的梯度。",
+      "meaning": "反向传播利用链式法则，沿计算图从最终目标向前面的变量逐步求导。",
       "refs": [
+        115,
         12
       ],
       "en": "Backpropagation",
       "extra": true,
       "number": "2.72",
       "citations": {
-        "12": 6
+        "115": 84,
+        "12": [
+          5,
+          8
+        ]
       }
     },
     {
       "name": "SuperMimic",
-      "meaning": "交替训练世界模型和控制策略，让人形机器人跟踪多种参考动作。",
+      "meaning": "SuperMimic 是一种借助可微世界模型学习人形机器人全身控制的方法。",
       "refs": [
-        12,
-        71
+        12
       ],
       "en": "SuperMimic",
-      "extra": true,
       "number": "2.73",
       "citations": {
-        "12": 4
+        "12": [
+          15,
+          7
+        ]
       }
     }
   ],
   "generative/attention": [
     {
       "name": "注意力",
-      "meaning": "让模型根据当前问题给不同信息分配权重，再汇集需要的内容。",
+      "meaning": "注意力（Attention）是一种按当前需要分配权重、再汇总信息的机制。",
       "refs": [
-        22
+        162
       ],
       "en": "Attention",
       "number": "3.1",
       "citations": {
-        "22": 3
+        "162": 2
       }
     },
     {
       "name": "查询（Q）",
-      "meaning": "由当前位置的特征生成，表示要寻找什么信息。",
-      "refs": [],
+      "meaning": "查询（Query，Q）是从当前要更新的位置计算出的向量。",
+      "refs": [
+        22,
+        116
+      ],
       "en": "Query",
-      "number": "3.2"
+      "number": "3.2",
+      "citations": {
+        "22": 4,
+        "116": 88
+      }
     },
     {
       "name": "键（K）",
-      "meaning": "每个候选位置用来与查询匹配的向量。",
-      "refs": [],
+      "meaning": "键（Key，K）是候选位置用于和查询进行匹配的向量。",
+      "refs": [
+        22,
+        116
+      ],
       "en": "Key",
-      "number": "3.3"
+      "number": "3.3",
+      "citations": {
+        "22": 4,
+        "116": 92
+      }
     },
     {
       "name": "值（V）",
-      "meaning": "每个候选位置提供的内容，按注意力权重汇总。",
-      "refs": [],
+      "meaning": "值（Value，V）是一个位置实际提供给加权汇总的内容向量。",
+      "refs": [
+        22,
+        116
+      ],
       "en": "Value",
-      "number": "3.4"
+      "number": "3.4",
+      "citations": {
+        "22": 4,
+        "116": 95
+      }
     },
     {
       "name": "自注意力",
-      "meaning": "查询、键和值来自同一序列，让不同位置交换信息。",
+      "meaning": "自注意力指查询、键和值来自同一列输入表示。",
       "refs": [
         22
       ],
       "en": "Self-Attention",
-      "number": "3.5"
+      "number": "3.5",
+      "citations": {
+        "22": [
+          4,
+          13
+        ]
+      }
     },
     {
       "name": "缩放点积注意力",
-      "meaning": "将查询与键的点积缩放并归一化，再对值加权求和。",
+      "meaning": "缩放点积注意力先计算查询与键的点积，再除以键维数的平方根，用 softmax 将每一行分数变成权重，最后对值加权求和。",
       "refs": [
-        22
+        22,
+        116
       ],
       "en": "Scaled Dot-Product Attention",
       "extra": true,
       "number": "3.6",
       "citations": {
-        "22": 4
+        "22": 4,
+        "116": 96
       }
     },
     {
       "name": "交叉注意力",
-      "meaning": "用一个序列的查询，从另一个序列的键和值中读取信息。",
+      "meaning": "交叉注意力让查询来自一组表示，键和值来自另一组表示。",
       "refs": [
-        22
+        116,
+        147
       ],
       "en": "Cross-Attention",
       "extra": true,
       "number": "3.7",
       "citations": {
-        "22": 5
+        "116": 110,
+        "147": [
+          6,
+          7
+        ]
       }
     }
   ],
   "generative/transformer": [
     {
       "name": "Transformer",
-      "meaning": "用注意力汇集上下文，再逐个位置加工信息的神经网络架构。",
+      "meaning": "Transformer 是一类用注意力机制组织序列信息的神经网络。",
       "refs": [
-        22
+        22,
+        19
       ],
       "en": "Transformer",
       "number": "3.8",
       "citations": {
-        "22": 3
+        "22": [
+          3,
+          3
+        ],
+        "19": 3
       }
     },
     {
       "name": "位置编码",
-      "meaning": "为词元提供位置信息，让模型区分不同的排列顺序。",
+      "meaning": "位置编码把顺序或距离的信息交给网络。",
       "refs": [
-        22
+        22,
+        158
       ],
       "en": "Positional Encoding",
       "number": "3.9",
       "citations": {
-        "22": 6
+        "22": 6,
+        "158": [
+          5,
+          5
+        ]
       }
     },
     {
       "name": "多头自注意力",
-      "meaning": "多个头分别生成查询、键和值，并行计算自注意力后合并结果。",
+      "meaning": "多头自注意力让同一组输入经过多套独立的投影，得到多组查询、键和值。",
       "refs": [
         22
       ],
       "en": "Multi-Head Self-Attention",
-      "number": "3.10"
+      "number": "3.10",
+      "citations": {
+        "22": [
+          5,
+          14
+        ]
+      }
     },
     {
       "name": "因果掩码",
-      "meaning": "限制自注意力，让每个位置只能读取当前位置和上文。",
+      "meaning": "因果掩码规定预测下一个词元时，每个位置只能访问自己和前面的位置。",
       "refs": [
-        22
+        22,
+        116
       ],
       "en": "Causal Mask",
       "number": "3.11",
       "citations": {
-        "22": 5
+        "22": 3,
+        "116": 108
       }
     },
     {
       "name": "前馈网络",
-      "meaning": "用同一组参数分别对各位置的特征做非线性变换。",
+      "meaning": "前馈网络（FFN）在每个位置上独立地做非线性变换。",
       "refs": [
-        22
+        22,
+        153
       ],
       "en": "Feed-Forward Network",
       "extra": true,
       "number": "3.12",
       "citations": {
-        "22": 5
+        "22": 5,
+        "153": 3
       }
     },
     {
       "name": "残差连接",
-      "meaning": "把子层的输入加回输出，保留信息直接传递的通路。",
+      "meaning": "残差连接把一个模块的输入直接加到该模块的输出上。",
       "refs": [
+        116,
         22
       ],
       "en": "Residual Connection",
       "extra": true,
       "number": "3.13",
       "citations": {
+        "116": 6,
         "22": 3
       }
     },
     {
       "name": "层归一化",
-      "meaning": "按每个位置自身的特征均值和方差调整数值尺度。",
-      "refs": [],
+      "meaning": "层归一化（LayerNorm）对单个词元内部的各项特征计算均值和方差，调整它们的数值尺度，再施加可学习的逐维缩放与平移。",
+      "refs": [
+        154
+      ],
       "en": "Layer Normalization",
       "extra": true,
       "number": "3.14",
-      "citations": {}
+      "citations": {
+        "154": [
+          2,
+          2
+        ]
+      }
     }
   ],
   "generative/language": [
     {
       "name": "词元（Token）",
-      "meaning": "分词器把文本切成的基本单位，每个单位有一个词表编号。",
-      "refs": [],
+      "meaning": "词元（Token）是模型处理序列时使用的基本单位。",
+      "refs": [
+        118,
+        150
+      ],
       "en": "Token",
-      "number": "3.15"
+      "number": "3.15",
+      "citations": {
+        "118": 7,
+        "150": 2
+      }
     },
     {
       "name": "分词器（Tokenizer）",
-      "meaning": "按既定规则在文本和词元编号序列之间进行编码与解码的程序。",
+      "meaning": "分词器（Tokenizer）是把原始文本转换为词元编号序列，并按相应规则将编号还原为文本的程序。",
       "refs": [
-        128
+        149
       ],
       "en": "Tokenizer",
       "number": "3.16",
       "citations": {
-        "128": 11
+        "149": 4
       }
     },
     {
       "name": "下一词元预测",
-      "meaning": "给定已有的词元序列，预测下一个词元的概率分布。",
-      "refs": [],
+      "meaning": "下一词元预测给定已有前缀，输出词表中每个候选词元出现在下一位置的概率。",
+      "refs": [
+        19,
+        118,
+        152
+      ],
       "en": "Next-Token Prediction",
       "number": "3.17",
-      "citations": {}
+      "citations": {
+        "19": 3,
+        "118": 8,
+        "152": 5
+      }
     },
     {
       "name": "自回归生成",
-      "meaning": "把刚选出的词元接到上文末尾，再预测下一个词元。",
-      "refs": [],
+      "meaning": "自回归生成把已经生成的内容接回前缀，再预测下一个位置。",
+      "refs": [
+        152,
+        118
+      ],
       "en": "Autoregressive Generation",
       "number": "3.18",
-      "citations": {}
+      "citations": {
+        "152": 2,
+        "118": [
+          13,
+          14
+        ]
+      }
     },
     {
       "name": "softmax",
-      "meaning": "将各项分数取指数再归一化，得到总和为一的概率或权重。",
+      "meaning": "softmax 把一组任意实数分数转换成总和为 1 的概率。",
       "refs": [
-        22
+        114
       ],
       "en": "Softmax",
       "extra": true,
-      "number": "3.19"
+      "number": "3.19",
+      "citations": {
+        "114": 69
+      }
     },
     {
       "name": "概率链式法则",
-      "meaning": "把整段序列的概率写成各词元在给定上文时的条件概率之积。",
-      "refs": [],
+      "meaning": "概率链式法则把整个序列的联合概率写成一串条件概率的乘积。",
+      "refs": [
+        118
+      ],
       "en": "Chain Rule",
       "extra": true,
       "number": "3.20",
-      "citations": {}
+      "citations": {
+        "118": 6
+      }
     },
     {
       "name": "交叉熵损失",
-      "meaning": "当目标是单个词元时，损失等于该词元预测概率的负对数。",
+      "meaning": "交叉熵损失衡量预测分布与目标分布的差异。",
       "refs": [
+        114,
         19
       ],
       "en": "Cross-Entropy Loss",
       "extra": true,
-      "number": "3.21"
+      "number": "3.21",
+      "citations": {
+        "114": 70,
+        "19": 3
+      }
     }
   ],
   "generative/training": [
     {
       "name": "预训练",
-      "meaning": "先用大规模数据学习可复用的参数，为后续任务提供基础模型。",
+      "meaning": "预训练是利用大规模数据中自然存在的预测目标，学习能迁移到多种任务的模型参数。",
       "refs": [
-        19,
-        106
+        118,
+        148,
+        151
       ],
       "en": "Pretraining",
       "number": "3.22",
       "citations": {
-        "19": 3,
-        "106": 3
+        "118": 28,
+        "148": 4,
+        "151": 8
       }
     },
     {
       "name": "后训练",
-      "meaning": "以预训练模型为起点，用示范或反馈继续更新参数，改善任务表现。",
+      "meaning": "后训练是在预训练模型基础上，继续利用示范、偏好或任务结果调整模型行为的阶段。",
       "refs": [
-        129,
-        106
+        151
       ],
       "en": "Post-training",
       "number": "3.23",
       "citations": {
-        "129": 3,
-        "106": 7
+        "151": 15
       }
     },
     {
       "name": "监督微调（SFT）",
-      "meaning": "用输入和目标输出组成的示范对，训练已有模型模仿目标输出。",
+      "meaning": "监督微调（SFT）利用输入与目标回答组成的示范来继续训练模型。",
       "refs": [
-        130,
-        24
+        151
       ],
       "en": "Supervised Fine-Tuning",
       "number": "3.24",
       "citations": {
-        "130": 7,
-        "24": 5
+        "151": 18
       }
     },
     {
       "name": "偏好对齐",
-      "meaning": "利用同一输入下多个回答的偏好比较，调整模型生成回答的倾向。",
+      "meaning": "偏好对齐使用对同一输入下不同回答的相对评价，调整模型倾向。",
       "refs": [
-        129
+        156
       ],
       "en": "Preference Alignment",
       "number": "3.25",
       "citations": {
-        "129": 8
+        "156": 2
       }
     },
     {
       "name": "强化学习后训练",
-      "meaning": "让模型生成回答并获得奖励，再根据这些反馈优化生成策略。",
+      "meaning": "强化学习后训练让模型根据当前策略生成候选，再用奖励评价这些候选并调整生成概率。",
       "refs": [
-        130,
-        129,
-        100
+        107
       ],
       "en": "Reinforcement Learning for Post-training",
       "number": "3.26",
       "citations": {
-        "130": 21,
-        "129": 9,
-        "100": 13
+        "107": [
+          3,
+          4
+        ]
       }
     }
   ],
   "generative/diffusion": [
     {
       "name": "扩散模型",
-      "meaning": "学习怎样逐步去除噪声，让随机起点变成图像或动作序列。",
+      "meaning": "扩散模型是一类通过逐步去噪来生成样本的概率模型。",
       "refs": [
-        27
+        27,
+        117
       ],
       "en": "Diffusion Model",
       "number": "3.27",
       "citations": {
-        "27": 3
+        "27": 2,
+        "117": 128
       }
     },
     {
       "name": "前向加噪",
-      "meaning": "按预设规则逐步减弱原始信号、加入高斯噪声。",
+      "meaning": "前向加噪按预定的噪声日程逐步减弱原始信号、混入随机噪声。",
       "refs": [
-        27
+        27,
+        117
       ],
       "en": "Forward Diffusion",
       "number": "3.28",
       "citations": {
-        "27": 3
+        "27": 2,
+        "117": 133
       }
     },
     {
       "name": "噪声预测",
-      "meaning": "根据带噪样本和噪声等级，估计加到样本里的噪声。",
+      "meaning": "噪声预测是训练扩散模型的一种常用目标。",
       "refs": [
-        27
+        27,
+        117
       ],
       "en": "Noise Prediction",
       "number": "3.29",
       "citations": {
-        "27": 4
+        "27": 4,
+        "117": 135
       }
     },
     {
       "name": "反向采样",
-      "meaning": "从随机噪声出发，反复用模型的预测生成噪声更少的样本。",
+      "meaning": "反向采样从噪声端出发，在每个时间步根据当前样本和模型预测计算下一步的分布，再从中得到噪声较少的新样本。",
       "refs": [
-        27
+        27,
+        117
       ],
       "en": "Reverse Sampling",
       "number": "3.30",
       "citations": {
-        "27": 4
+        "27": [
+          4,
+          7
+        ],
+        "117": 148
       }
     },
     {
       "name": "噪声等级",
-      "meaning": "描述原始信号和噪声的相对强弱，通常用扩散步数标记。",
+      "meaning": "噪声等级描述当前样本中信号与噪声的相对强弱。",
       "refs": [
-        27
+        163
       ],
       "en": "Noise Level",
       "extra": true,
       "number": "3.31",
       "citations": {
-        "27": 3
+        "163": 4
       }
     },
     {
       "name": "条件扩散",
-      "meaning": "把指令或观测等信息提供给去噪网络，引导样本生成。",
+      "meaning": "条件扩散在每次去噪时额外提供条件，让模型从满足这些条件的样本分布中生成结果。",
       "refs": [
-        28
+        155
       ],
       "en": "Conditional Diffusion",
       "extra": true,
-      "number": "3.32"
+      "number": "3.32",
+      "citations": {
+        "155": [
+          4,
+          7
+        ]
+      }
     }
   ],
   "generative/vla": [
@@ -1377,7 +1876,7 @@
       "number": "3.33",
       "name": "视觉语言模型（VLM）",
       "en": "Vision-Language Model",
-      "meaning": "联合处理视觉信息与文本的模型，能够对齐图文、回答与画面有关的问题或定位指令描述的物体。",
+      "meaning": "视觉语言模型（VLM）把图像和语言放到同一个学习问题中，使文字能指向图像中的内容。",
       "refs": [
         131,
         132
@@ -1389,68 +1888,85 @@
     },
     {
       "name": "视觉语言动作模型（VLA）",
-      "meaning": "以视觉观测和语言指令为输入，预测机器人动作。",
+      "meaning": "视觉语言动作模型（VLA）根据视觉观测和语言指令预测机器人动作。",
       "refs": [
         24
       ],
       "en": "Vision-Language-Action Model",
       "number": "3.34",
       "citations": {
-        "24": 4
+        "24": [
+          4,
+          7
+        ]
       }
     },
     {
       "name": "动作离散化",
-      "meaning": "把连续的动作数值分到有限个区间。OpenVLA 为每个动作维度划分 256 档。",
+      "meaning": "动作离散化把连续控制量的取值范围分成有限档位，再用编号表示每个值所在的档位。",
       "refs": [
-        24
+        24,
+        164,
+        166
       ],
       "en": "Action Discretization",
       "number": "3.35",
       "citations": {
-        "24": 5
+        "24": 5,
+        "164": 6,
+        "166": 3
       }
     },
     {
       "name": "动作词元",
-      "meaning": "在原版 OpenVLA 中，一个词元表示一个动作分量的区间编号。",
+      "meaning": "动作词元是模型词表中约定用于表示动作信息的符号。",
       "refs": [
-        24
+        24,
+        165
       ],
       "en": "Action Token",
       "number": "3.36",
       "citations": {
-        "24": 5
+        "24": [
+          5,
+          5
+        ],
+        "165": 2
       }
     },
     {
       "name": "视觉特征投影",
-      "meaning": "把图像编码器的输出映射到语言模型的词向量空间。",
+      "meaning": "视觉特征投影是把视觉编码器输出的特征转换成语言模型可以接收的向量。",
       "refs": [
-        24
+        132
       ],
       "en": "Visual Projection",
       "extra": true,
-      "number": "3.37"
+      "number": "3.37",
+      "citations": {
+        "132": 4
+      }
     },
     {
       "name": "动作解码",
-      "meaning": "把预测出的动作词元转换为机器人控制器使用的数值。",
+      "meaning": "动作解码是把模型生成的动作表示还原为控制器能接收的量。",
       "refs": [
-        24
+        24,
+        165
       ],
       "en": "Action Decoding",
       "extra": true,
       "number": "3.38",
       "citations": {
-        "24": 5
+        "24": 5,
+        "165": 2
       }
     }
   ],
   "generative/policy": [
     {
       "name": "扩散策略",
-      "meaning": "把未来一段动作当作生成目标，根据观测对噪声逐步去噪，得到一条可尝试的动作序列。",
+      "meaning": "扩散策略（Diffusion Policy）是一种用条件扩散学习机器人动作分布的模仿学习方法。",
       "refs": [
         28
       ],
@@ -1462,31 +1978,37 @@
     },
     {
       "name": "动作序列",
-      "meaning": "把连续多个控制时刻的动作按执行先后排成一段。",
+      "meaning": "动作序列是一组按控制时间排列的动作。",
       "refs": [
         28
       ],
       "en": "Action Sequence",
       "number": "3.40",
       "citations": {
-        "28": 3
+        "28": [
+          3,
+          10
+        ]
       }
     },
     {
       "name": "滚动时域控制",
-      "meaning": "每轮只执行部分计划，再根据最新观测规划下一段动作。",
+      "meaning": "滚动时域控制指每次根据最新观测规划一段未来，只执行其中靠近当前时刻的一部分，然后将时间窗口向前移动，重新观测、规划并执行。",
       "refs": [
         28
       ],
       "en": "Receding Horizon Control",
       "number": "3.41",
       "citations": {
-        "28": 3
+        "28": [
+          3,
+          10
+        ]
       }
     },
     {
       "name": "多峰动作分布",
-      "meaning": "同一观测下，几种不同的动作方案各自有较高的概率密度。",
+      "meaning": "多峰动作分布表示给定同一观测，仍有几组彼此分开的动作序列都很可能出现。",
       "refs": [
         28
       ],
@@ -1498,7 +2020,7 @@
     },
     {
       "name": "观测时域",
-      "meaning": "策略做一次预测所用的近期观测覆盖的时间范围。",
+      "meaning": "观测时域 Tₒ 是一次决策读取的连续观测步数，包含当前这一步。",
       "refs": [
         28
       ],
@@ -1506,12 +2028,12 @@
       "extra": true,
       "number": "3.43",
       "citations": {
-        "28": 3
+        "28": 16
       }
     },
     {
       "name": "预测时域",
-      "meaning": "模型一次生成的整段动作所覆盖的时间范围。",
+      "meaning": "预测时域 Tₚ 是一次推理生成的动作序列长度。",
       "refs": [
         28
       ],
@@ -1519,12 +2041,12 @@
       "extra": true,
       "number": "3.44",
       "citations": {
-        "28": 3
+        "28": 17
       }
     },
     {
       "name": "执行时域",
-      "meaning": "机器人在下一次重新规划前实际执行动作的时间范围。",
+      "meaning": "执行时域 Tₐ 是两次重新规划之间实际下发的动作步数。",
       "refs": [
         28
       ],
@@ -1532,7 +2054,7 @@
       "extra": true,
       "number": "3.45",
       "citations": {
-        "28": 3
+        "28": 5
       }
     }
   ]

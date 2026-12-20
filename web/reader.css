@@ -16,15 +16,7 @@
 .term-en{font:italic 17px/1.4 Georgia,var(--serif)}
 .optional-term{font-size:13px;color:var(--muted)}
 .term-top .master{font-size:12.5px;color:#565e68;font-weight:400;align-self:center}
-.term-main{display:flex;flex-direction:column;gap:10px;margin-bottom:.85em}.term-main figure{width:min(90%,420px)}
-.prose .term-main p{margin:0;line-height:1.95;text-align:justify;overflow-wrap:anywhere}
-.prose .term-main figure{margin:0;align-self:center}
-.concept-art img{display:block;width:100%;height:auto}
-.concept-art button{width:100%}
-.prose .concept-art figcaption{margin:8px 0 0;text-align:center;font-size:13px;line-height:1.55;color:#213e66}
 @container (max-width:635px){
- .term-main{display:flex;flex-direction:column;gap:18px}
- .term-main figure{width:min(100%,335px)}
  .term-top{gap:4px 9px}
  .term-top strong{font-size:19px}
  .term-en{font-size:15px}
@@ -110,7 +102,7 @@
 .page-slider:active,.page-slider:active::-webkit-slider-thumb{cursor:grabbing}
 
 .section-scrubber+.deck-nav{margin:9px 0 12px}
-.view-content .enlargeable{cursor:zoom-in;max-width:100%}
+.view-content .enlargeable{cursor:zoom-in;max-width:100%;height:auto}
 .view-content .enlargeable.full-resolution{max-height:none;max-width:none;width:auto;cursor:zoom-out}
 .view-content .figure-link{display:inline-block;margin-left:12px;text-decoration:underline}
 @media(pointer:coarse){.section-scrubber{--thumb-r:11px;--rail-h:42px}.page-marks button{min-height:33px}.page-slider::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px}}
@@ -141,7 +133,7 @@ section.bibsection{border:none;padding:0;display:block;margin-top:1.8rem}
 .bibsection .goto-ref{display:inline-block;font-size:13px;color:#213e66;margin:2px 0 0}
 @media(max-width:700px){
  .prose{font-size:16px}.prose h2{font-size:22px}.prose h3{font-size:19px}
- .prose .term-main p{line-height:1.9}.prose .term-top .master span{display:none}
+ .prose .term-top .master span{display:none}
  .term-top{gap:4px 8px}.term-top .term-en{font-size:14px}
  .deck-actions{width:auto}.deck-nav{gap:6px 10px}.deck-nav .get-pdf span{display:none}
  .deck-nav a{font-size:13px}.deck-nav .get-pdf{margin-left:auto}
@@ -154,7 +146,7 @@ section.bibsection{border:none;padding:0;display:block;margin-top:1.8rem}
  .bibsection .entry{grid-template-columns:38px minmax(0,1fr)}
  .loc-row{grid-template-columns:100%;gap:4px}
 }
-@media print{.term-row,.sequence,.boundary,.entry{break-inside:avoid}.study-trail,.term-main figcaption{font-size:10pt}.get-pdf,.deck-directory,.deck-book,.section-scrubber,.lecture-note,.goto-ref{display:none!important}.term-main{display:grid;grid-template-columns:60% 36%}}
+@media print{.term-row,.sequence,.boundary,.entry{break-inside:avoid}.study-trail{font-size:10pt}.get-pdf,.deck-directory,.deck-book,.section-scrubber,.lecture-note,.goto-ref{display:none!important}.term-main{display:grid;grid-template-columns:60% 36%}}
 .bibsection .compact-refs .ref-text>p{display:block;margin:4px 0 5px}
 .prose .cite,.study-trail .cite{position:static;vertical-align:super;line-height:1.1}
 .study-trail .cite{vertical-align:baseline}
@@ -170,6 +162,7 @@ section.bibsection{border:none;padding:0;display:block;margin-top:1.8rem}
 .source-plate{display:flex;align-items:center;justify-content:center;gap:10px}
 .source-plate .image-open{max-width:100%;margin:0;background:#fff}
 .source-plate .image-open img{max-height:455px;width:100%;height:auto;margin:auto;object-fit:contain}
+.source-plate .image-open img[src*="/media/studies/"]{max-height:550px;max-width:var(--plate-width)}
 :is(#fig-1-4,#fig-1-11,#fig-1-7b,#fig-1-20) .image-open{max-width:460px}
 :is(#fig-1-5,#fig-1-8,#fig-1-10) .image-open{max-width:545px}
 :is(#fig-1-2,#fig-1-9) .image-open{max-width:645px}
@@ -212,7 +205,7 @@ body{color:var(--ink)}
 .prose .term-top strong,.prose .article-entry .term-top strong{font:700 23px/1.55 var(--serif)}
 .prose .term-en{color:#575e67}
 .prose,.prose .handheld+p,.prose .article-entry .definition strong,.prose .term-main p,.prose .article-entry p{color:#202225}
-.prose .case-explanation h3{font:700 18px/1.7 var(--serif)}
+.prose .case-explanation h3{font:700 18px/1.7 var(--serif);text-wrap:balance}
 .prose .case-explanation h3 span{color:#434c5a}
 .prose .study-figure figcaption,.prose .study-figure figcaption b,.prose .case-explanation h3 span,.prose .reading-title span{color:#515964}
 .prose a:not(.cite):hover{text-decoration:underline;text-underline-offset:.23em;text-decoration-color:#7b8ca1}

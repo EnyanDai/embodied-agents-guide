@@ -43,7 +43,7 @@ let examples=0,equations=0
 for(const file of files){
  const s=read('dist/'+file)
  assert.equal((s.match(/<h1>/g)||[]).length,1,file)
- assert(!/ZZZBOOK|::: lab|::: video|::: calendar|::: comparison|::: conceptlist|::: slides|\*\*|<span class="katex-error"|\]\(\.\.\/|\]\(https:|\\(?:bookfigure|nextleaf|newcommand|phantomsection|resource|Cross)\b/.test(s),'Unrendered markup '+file)
+ assert(!/\bundefined\b|\bNaN\b|\[object Object\]|ZZZBOOK|::: lab|::: video|::: calendar|::: comparison|::: conceptlist|::: slides|\*\*|<span class="katex-error"|\]\(\.\.\/|\]\(https:|\\(?:bookfigure|nextleaf|newcommand|phantomsection|resource|Cross)\b/.test(s),'Unrendered markup '+file)
  assert(!/\/Users\/|\/private\/tmp\/|127\.0\.0\.1|localhost:|file:\/\/|\/OneDrive-/.test(s),'Local path '+file)
  equations+=(s.match(/class="katex"/g)||[]).length
  if(s.includes('class="tool-demo"'))examples++
@@ -89,7 +89,7 @@ assert.deepEqual(Object.keys(terms).sort(),pages.filter(p=>p.number).map(p=>p.pa
 assert(!home.includes('guide/preface/')&&!home.includes('前言'))
 assert(!pages.some(p=>p.path==='guide/preface'))
 for(const b of Object.values(env.books))assert(index.includes(b.url),'Missing main book '+b.title)
-const allIllustrations=get('figure-captions')
+const loadedFigures=new Set()
 for(const [location,items] of Object.entries(terms)){
  const page=pages.find(p=>p.path===location)
  assert(page?.question&&items.length,location)
@@ -103,7 +103,6 @@ for(const [location,items] of Object.entries(terms)){
  assert.equal((html.match(/class="deck"/g)||[]).length,Number(parts.size>0),location+' one reader per lesson')
  if(parts.size){
   assert(!html.match(/class="section-map"[^>]+hidden/),location+' show all lecture jumps')
-  for(const k of new Set(bookmarks.map(q=>q.key)))assert(html.includes('data-book="'+k+'"'),location+' missing '+k)
   const slide=html.indexOf('class="deck-img"'),track=html.indexOf('class="page-track"')
   assert(slide>0&&track>slide,location+' show the slide before navigation')
   for(const cls of ['page-marks','page-readout','deck-nav','deck-directory','section-map','book-choice']){
@@ -111,7 +110,17 @@ for(const [location,items] of Object.entries(terms)){
    if(cls!=='book-choice'||spot>=0)assert(spot>track,location+' below slide: '+cls)
   }
  }
- if(!location.startsWith('agents/'))assert(!html.includes('class="book-choice"'),location+' should not change decks')
+ const currentDecks=new Set(bookmarks.map(b=>b.key))
+ assert.equal(html.includes('class="book-choice"'),currentDecks.size>1,location+' one selector only for multi-lecture lessons')
+ assert.equal((html.match(/class="section-map"/g)||[]).length,currentDecks.size,location+' lecture navigation')
+ for(const k of currentDecks){
+   if(currentDecks.size>1){
+    const tag=html.split('data-jump-lecture="'+k+'"')[1]?.split('</button>')[0].split('>').at(-1)
+    const file=env.catalog[k]
+    assert.equal(tag,file.school?'第 '+file.no+' 讲':k==='T'?'补充讲义':'第 '+k+' 周',location+' lecture label')
+   }
+   assert.equal(html.split('data-book="'+k+'"').length-1,1,location+' duplicate or missing lecture '+k)
+ }
  assert(ids.get('guide/concepts/index.html').has('unit-'+page.number.replace('.','-')))
  assert.equal((html.match(/class="reading-pair/g)||[]).length,items.length,location)
  for(const t of items){
@@ -124,13 +133,24 @@ for(const [location,items] of Object.entries(terms)){
   assert(map.includes(location+'/#'+key+'"')&&glossary.includes(location+'/#'+key+'"'),key)
   if(!t.extra)required++
   const body=html.split('id="'+key+'"')[1].split('<section class="term-row')[0].split('<div class="reading-pair')[0]
-  if(n[0]!=='1'&&body.includes('class="definition"')){
+  if(n[0]!=='1'){
    const pieces=['definition','case-explanation','study-figure','read-figure'].map(cl=>body.indexOf('class="'+cl+'"'))
    assert(pieces.every((j,i)=>j>=0&&(!i||j>pieces[i-1])),n+' definition, case, source figure, explanation')
    assert(body.includes('class="figure-link"')&&body.includes('data-ref='),n+' source')
    assert(!body.includes('media/concepts/'),n+' retired thumbnail')
-  }else if(n[0]==='1')assert(body.includes('class="study-figure"')&&body.includes('class="figure-link"'),key+' case and source')
-  else assert(allIllustrations[n]&&body.includes('/concepts/'+n+'.svg'),key+' illustration')
+   const figures=Array.from(body.matchAll(/<figure class="study-figure" id="fig-([^"]+)">([\s\S]*?)<\/figure>/g))
+   assert(figures.length>=1,n+' missing case figure')
+   for(const [,id,figure] of figures){
+    const image=figure.match(/<img [^>]*src="(\.\.\/\.\.\/media\/(?:aiaa5032|studies)\/[^"]+\.webp)"/)?.[1]
+    assert(image&&figure.includes('width="')&&figure.includes('height="'),n+' original, dimensioned image')
+    assert(figure.match(/class="figure-link" href="[^"]+?#page=[1-9]\d*"/),n+' link directly to source page')
+    assert(!/第 (\d+) 页(局部)? · 第 \1 页/.test(figure),n+' duplicate page label')
+    if(image.includes('/media/studies/')){
+     assert(image.endsWith('/'+id.replace('-','.')+'.webp'),n+' watch for swapped images')
+     loadedFigures.add(path.basename(image))
+    }
+   }
+  }else assert(body.includes('class="study-figure"')&&body.includes('class="figure-link"'),key+' case and source')
   const material=studyItems(t,env)
   assert(material.length>=1&&material.every(x=>x.title&&x.url),n)
   assert.equal(material.filter(x=>x.type==='视频').length,env.readings[n]||env.courseVideo[n]?1:0,n)
@@ -171,7 +191,7 @@ for(const [location,items] of Object.entries(terms)){
   }
  }
 }
-for(const index of [env.readings,env.ranges,env.courseVideo,allIllustrations,...Object.values(env.books).flatMap(b=>[b.terms,b.topics])]){
+for(const index of [env.readings,env.ranges,env.courseVideo,...Object.values(env.books).flatMap(b=>[b.terms,b.topics])]){
  for(const n in index)assert(numbersSeen.has(n),'Unknown concept '+n)
 }
 // Each catalog covers the entire PDF once. Concept bookmarks can share a page.
@@ -304,6 +324,7 @@ assert.equal(dateAt('2026-12-20',83),'2027-03-13')
 assert.equal(weekLabel('2026-12-20',1),'12 月 20 日 – 12 月 26 日')
 assert.equal(weekLabel('2026-12-20',2),'2026 年 12 月 27 日 – 2027 年 1 月 2 日')
 assert.equal(dateAt('2028-02-24',6),'2028-03-01')
+assert.deepEqual(loadedFigures,new Set(fs.readdirSync('book/media/studies').filter(s=>s.endsWith('.webp'))),'Only include original figures used in the guide')
 const jumps=[...refs.values()].flatMap(r=>r.jumps)
 const full=read('dist/references/index.html')
 for(const jump of jumps)assert(full.includes(jump.href.replaceAll('&','&amp;')),'Missing chapter link '+jump.label)

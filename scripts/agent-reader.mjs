@@ -20,8 +20,9 @@ export function caseConcept(t,definition,material,env,renderInline,first){
     if(!match)throw Error('Figure source or caption missing '+id)
     const [,n,caption,src,url]=match
     const page=url.match(/#page=(\d+)/)?.[1],target=url.startsWith('https://')?url:env.u+url.replace(/^\.\.\//,'')
-    const label=(page?'查看原页':'查看出处')+' · '+src
-    section+=`<figure class="study-figure" id="fig-${n.replace('.','-')}"><div class="source-plate">${images}</div><figcaption><b>图 ${esc(n)}</b>　${esc(caption)}<a class="figure-link" href="${esc(target)}"${external} aria-label="${esc(label)}" title="${esc(label)}">${esc(src)}${page?' · 第 '+page+' 页':''} ${icon('out',12)}</a></figcaption></figure>`
+    const source=page&&!src.includes('第 '+page+' 页')?src+' · 第 '+page+' 页':src
+    const label=(page?'查看原页':'查看出处')+' · '+source
+    section+=`<figure class="study-figure" id="fig-${n.replace('.','-')}"><div class="source-plate">${images}</div><figcaption><b>图 ${esc(n)}</b>　${esc(caption)}<a class="figure-link" href="${esc(target)}"${external} aria-label="${esc(label)}" title="${esc(label)}">${esc(source)} ${icon('out',12)}</a></figcaption></figure>`
    }else{
     const example=b.match(/^\*\*案例　(.+?)\*\*　(.+)$/s)
     section+=example?`<div class="case-explanation"><h3><span>案例</span>${esc(example[1])}</h3><p>${renderInline(example[2])}</p></div>`:`<p class="read-figure">${renderInline(b)}</p>`

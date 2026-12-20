@@ -31,9 +31,6 @@ export function lectureIndex(source,slides,publicCatalog,concepts){
   catalog[key]={...file,label,sections,file:ext?file.slug+'.pdf':file.file}
  }
  for(const key in slides)check(catalog[key],'missing table of contents for '+key)
- for(const [path,terms] of Object.entries(concepts)){
-  const keys=new Set(terms.map(t=>ranges[t.number]?.key).filter(Boolean))
-  if(!path.startsWith('agents/'))check(keys.size<=1,path+' cannot switch between PDFs')
- }
+ // One bookmark per concept. Related lectures stay distinct in the reader.
  return {ranges,catalog}
 }
