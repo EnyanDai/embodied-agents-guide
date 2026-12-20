@@ -38,13 +38,14 @@ let examples=0,equations=0
 for(const file of files){
  const s=read('dist/'+file)
  assert.equal((s.match(/<h1>/g)||[]).length,1,file)
- assert(!/ZZZBOOK|::: lab|::: video|::: calendar|\*\*|<span class="katex-error"|\]\(\.\.\/|\]\(https:|\\(?:bookfigure|nextleaf|newcommand|phantomsection|resource|Cross)\b/.test(s),'Unrendered markup '+file)
+ assert(!/ZZZBOOK|::: lab|::: video|::: calendar|::: comparison|::: conceptlist|::: slides|\*\*|<span class="katex-error"|\]\(\.\.\/|\]\(https:|\\(?:bookfigure|nextleaf|newcommand|phantomsection|resource|Cross)\b/.test(s),'Unrendered markup '+file)
  assert(!/\/Users\/|\/private\/tmp\/|127\.0\.0\.1|localhost:|file:\/\/|\/OneDrive-/.test(s),'Local path '+file)
+ equations+=(s.match(/class="katex"/g)||[]).length
+ if(s.includes('class="tool-demo"'))examples++
  const idsOnPage=new Set()
  for(const [,id] of s.matchAll(/\sid="([^"]+)"/g)){
    assert(!idsOnPage.has(id),'Duplicate id '+id+' on '+file)
    idsOnPage.add(id)
-   if(id.startsWith('eq-'))equations++
  }
  ids.set(file,idsOnPage)
  for(const [,a] of s.matchAll(/(?:href|src|poster)="([^"]+)"/g)){
@@ -60,11 +61,61 @@ for(const file of files){
  for(const id of idsOnPage)if(/^cite-\d+$/.test(id))citations.add(file+'#'+id)
  for(const [,n] of s.matchAll(/data-ref="(\d+)"/g))assert(idsOnPage.has('r'+n),'Missing source card '+n+' '+file)
  for(const [,id] of s.matchAll(/class="lab" id="([^"]+)"/g)){
-   assert(['softmax','retry','saycan','blend'].includes(id));examples++
+   assert(['softmax','retry','saycan','blend','clip','entropy','group'].includes(id));examples++
  }
 }
 for(const [file,to,id] of links)if(id)assert(ids.get(to)?.has(id),file+' unresolved '+to+'#'+id)
 assert.deepEqual(backlinks,citations,'Every reference needs a working return path')
+// Keep numbered concepts addressable from the lesson, checklist and glossary.
+// Reject stale jump indices, unlisted slides and duplicate term identifiers.
+const terms=get('concepts'),decks=get('slides'),numbersSeen=new Set(),media=new Set()
+const map=read('dist/guide/concepts/index.html'),glossary=read('dist/appendix/glossary/index.html')
+const index=read('dist/appendix/slides/index.html')
+let required=0,mapped=0
+assert.deepEqual(Object.keys(terms).sort(),Object.keys(decks).sort())
+for(const [location,items] of Object.entries(terms)){
+ const page=pages.find(p=>p.path===location)
+ assert(page?.question&&items.length&&decks[location].length,location)
+ const local=ids.get(location+'/index.html')
+ const html=read('dist/'+location+'/index.html')
+ assert(local.has('concepts')&&local.has('slides')&&html.includes('class="self-check"'))
+ assert(ids.get('guide/concepts/index.html').has('unit-'+page.number.replace('.','-')))
+ for(const slide of decks[location]){
+  assert(slide.name&&slide.week>0&&slide.page>0)
+  assert.equal(slide.file,`w${String(slide.week).padStart(2,'0')}-${String(slide.page).padStart(3,'0')}.jpg`)
+  assert(index.includes('/'+slide.file)&&html.includes('&quot;file&quot;:&quot;'+slide.file+'&quot;'),slide.file)
+  if(!media.has(slide.file))assert.equal(fs.readFileSync('dist/media/aiaa5032/'+slide.file).readUInt16BE(0),0xffd8)
+  media.add(slide.file)
+ }
+ for(const t of items){
+  assert(t.number.startsWith(page.number.split('.')[0]+'.')&&/^[1-3]\.[1-9]\d*$/.test(t.number)&&!numbersSeen.has(t.number),t.number)
+  numbersSeen.add(t.number)
+  const key='concept-'+t.number.replace('.','-')
+  assert(t.meaning&&t.name&&t.en&&t.refs.length&&t.refs.every(n=>refs.has(n)),key)
+  assert.equal(t.refs.length,new Set(t.refs).size,key)
+  assert(local.has(key)&&html.includes('data-master="'+key+'"'),key)
+  assert(map.includes(location+'/#'+key+'"')&&glossary.includes(location+'/#'+key+'"'),key)
+  if(!t.extra)required++
+  if(t.slide){
+   assert(decks[location].some(x=>x.file===t.slide),'Unlisted slide for '+key)
+   assert(html.includes('data-slide="'+t.slide+'"'),key)
+   mapped++
+  }
+  for(const [n,i] of Object.entries(t.jumps||{})){
+   assert(t.refs.includes(+n)&&Number.isInteger(i)&&refs.get(+n).jumps[i],key+' lecture '+n)
+  }
+  for(const [n,i] of Object.entries(t.pages||{})){
+   assert(t.refs.includes(+n)&&Number.isInteger(i)&&i>0&&html.includes('#page='+i+'"'),key+' PDF '+n)
+  }
+  for(const [n,f] of Object.entries(t.sections||{})){
+   assert(t.refs.includes(+n)&&html.includes('#'+encodeURIComponent(f)+'"'),key+' heading '+n)
+  }
+ }
+}
+assert.deepEqual(new Set(fs.readdirSync('dist/media/aiaa5032')),media,'Only published, indexed slides belong in the media folder')
+assert.equal((map.match(/data-tag="concept-/g)||[]).length,numbersSeen.size)
+assert.equal((map.match(/data-core="true"/g)||[]).length,required)
+assert(ids.get('rl/projects/index.html').has('a2')&&read('dist/rl/rewards/index.html').includes('url=../projects/index.html#a2'))
 const schedule=ids.get('guide/schedule/index.html')
 for(let i=1;i<=12;i++)assert(schedule.has('week-'+i))
 for(const r of refs.values()) {
@@ -92,6 +143,15 @@ for(const f of videos){
  })
 }
 const close=(a,b)=>assert(Math.abs(a-b)<1e-7)
+close(scores('clip',{ratio:1.4}).values[0],1.2)
+close(scores('clip',{ratio:.6}).values[1],-.8)
+close(scores('clip',{ratio:1.4}).values[1],-1.4)
+close(scores('clip',{ratio:.6}).values[0],.6)
+assert.deepEqual(scores('group',{correct:2}).values,[1,1,-1,-1])
+for(const correct of [0,4])assert.deepEqual(scores('group',{correct}).values,[0,0,0,0])
+close(scores('group',{correct:1}).values[0],Math.sqrt(3))
+close(scores('entropy',{alpha:0}).values[0],1)
+close(scores('entropy',{alpha:.1}).values[0],.7310585786)
 close(scores('retry',{p:.8,gamma:.9}).values[1],.8/.838)
 close(scores('retry',{p:.7,gamma:0}).values[1],.7)
 close(scores('softmax',{cup:2,bottle:1,offset:10}).values[0],.7310585786)
@@ -107,6 +167,7 @@ const jumps=[...refs.values()].flatMap(r=>r.jumps)
 const full=read('dist/references/index.html')
 for(const jump of jumps)assert(full.includes(jump.href.replaceAll('&','&amp;')),'Missing chapter link '+jump.label)
 assert(fs.statSync('dist/embodied-agents-offline.zip').size>0)
+console.log(`Checked ${numbersSeen.size} concepts (${required} core) · ${mapped} direct course links · ${media.size} distinct AIAA5032 slides`)
 console.log(`Verified ${rawLinks} repository links and ${jumps.length} lecture timestamps.`)
-console.log(`Checked ${files.length} pages · ${lessonCount} sections · ${equations} equations · ${videos.length} videos · ${examples} interactive examples`)
+console.log(`Checked ${files.length} pages · ${lessonCount} sections · ${equations} math expressions · ${videos.length} videos · ${examples} interactive examples`)
 console.log(`All ${links.length} local links and media paths resolve, including ${citations.size} return anchors for ${refs.size} sources. External URLs checked for syntax.`)

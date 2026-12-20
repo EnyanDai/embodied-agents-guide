@@ -4,17 +4,23 @@
 
 戴恩炎 编　｜　香港科技大学（广州）人工智能学域　｜　中国科学技术大学极客中心
 
-为什么抓取时要允许重试？换一个颜色词，机械臂会伸向哪里？开抽屉失败后，下一步该做什么？
+“拿起桌上的水瓶。”如果水瓶被挪动，谁来发现变化？怎样决定要不要重新定位？抓取动作又是怎么学会的？
 
-面向大学一、二年级同学。每周约 4–6 小时，从三类机器人实验进入强化学习、生成式模型和智能体，最后五周独立完成一个小型对照研究。
+这份指南面向大一、大二同学。每周约 4–6 小时。前两周先认识智能体，随后五周并行读强化学习和生成式模型，最后五周做一个[个人项目](https://enyandai.github.io/embodied-agents-guide/guide/project/)。有基础的同学可选[大模型与强化学习的协作实验](https://enyandai.github.io/embodied-agents-guide/guide/project/#collaboration)，分别研究训练时怎样改奖励、执行时怎样调技能。
 
-| 阅读次序 | 学习重点 | 课程与文献 | 个人选题 |
+| 学习顺序 | 先弄清的问题 | 课程与原文 | 练手选题 |
 | --- | --- | --- | --- |
-| [第一章　强化学习](book/rl/return.md) | 固定策略、动作价值、奖励设计 | [导读](book/rl/reading.md) | [定位误差、奖励与停稳](book/rl/projects.md) |
-| [第二章　生成式模型](book/generative/language.md) | 词元、OpenVLA、扩散策略 | [导读](book/generative/reading.md) | [指令改写、接近路径](book/generative/projects.md) |
-| [第三章　智能体](book/agents/loop.md) | 执行循环、技能调用、反馈与评估 | [导读](book/agents/reading.md) | [主动询问、重新定位](book/agents/projects.md) |
+| 第 1–2 周 · [第一章　智能体系统](https://enyandai.github.io/embodied-agents-guide/agents/intro/) | 大模型怎样调用工具和技能，利用反馈决定下一步？ | [导读](book/agents/reading.md) | [主动询问、重新定位](book/agents/projects.md) |
+| 第 3–7 周 · [第二章　强化学习基础](https://enyandai.github.io/embodied-agents-guide/rl/return/) | 如何用 MDP 描述任务？PPO、SAC 和 GRPO 怎样评价和更新策略？ | [算法对照与导读](book/rl/reading.md) | [定位误差、奖励设计](book/rl/projects.md) |
+| 第 3–7 周 · [第三章　生成式模型基础](https://enyandai.github.io/embodied-agents-guide/generative/attention/) | 从注意力与 Transformer 到自回归和扩散，模型怎样生成机器人动作？ | [导读](book/generative/reading.md) | [指令改写、多条路径](book/generative/projects.md) |
 
-在网页的学习计划中选择第一周的起始日，即可复制带日期的班级链接。读完的节与完成的周只保存在各自的浏览器中。
+## 按概念查阅
+
+从[必懂概念清单](https://enyandai.github.io/embodied-agents-guide/guide/concepts/)进入任一小节。每个概念附简明解释和资料定位。例如[概念 1.11　执行循环](https://enyandai.github.io/embodied-agents-guide/agents/loop/#concept-1-11)、[概念 2.20　贝尔曼方程](https://enyandai.github.io/embodied-agents-guide/rl/planning/#concept-2-20)、[概念 3.28　动作离散化](https://enyandai.github.io/embodied-agents-guide/generative/vla/#concept-3-28)。
+
+- [AIAA5032 课件索引](https://enyandai.github.io/embodied-agents-guide/appendix/slides/)按概念所在小节列出戴恩炎老师的课件原页。课程录像、讲义和论文另附参考编号，点击方括号可看出处与阅读提示。
+- [中英文术语索引](book/appendix/glossary.md)按英文排序。需要补数学或编程时，查[补读索引](book/appendix/math.md)。
+- 在[学习计划](https://enyandai.github.io/embodied-agents-guide/guide/schedule/)选择第一周的起始日，即可复制带日期的班级链接。勾选的概念、小节和周次只保存在自己的浏览器中。
 
 ## 离线阅读
 

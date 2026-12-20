@@ -1,0 +1,1957 @@
+{
+  "agents/intro": [
+    {
+      "name": "智能体",
+      "meaning": "能观察环境、根据目标选择行动，并根据行动结果调整下一步的系统。",
+      "refs": [
+        29,
+        32
+      ],
+      "en": "Agent",
+      "slide": "w04-002.jpg",
+      "number": "1.1"
+    },
+    {
+      "name": "大模型智能体",
+      "meaning": "用大语言模型理解任务、根据观测选择下一步行动的智能体，例如调用定位工具。",
+      "refs": [
+        32,
+        85
+      ],
+      "en": "LLM Agent",
+      "slide": "w12-086.jpg",
+      "jumps": {
+        "32": 0
+      },
+      "number": "1.2"
+    },
+    {
+      "name": "具身智能体",
+      "meaning": "通过身体感知和改变真实或仿真环境的智能体，例如用机械臂拿起水瓶的机器人。",
+      "refs": [
+        35,
+        36
+      ],
+      "en": "Embodied Agent",
+      "slide": "w12-087.jpg",
+      "number": "1.3"
+    }
+  ],
+  "agents/context": [
+    {
+      "name": "提示",
+      "meaning": "给模型的任务说明，可以写明目标、限制和输出要求。",
+      "refs": [
+        30,
+        31
+      ],
+      "en": "Prompt",
+      "slide": "w12-054.jpg",
+      "number": "1.4"
+    },
+    {
+      "name": "上下文",
+      "meaning": "模型本轮能看到的全部信息，包括提示、工具说明和观测。",
+      "refs": [
+        102,
+        30
+      ],
+      "en": "Context",
+      "slide": "w12-056.jpg",
+      "number": "1.5",
+      "pages": {
+        "102": 17
+      }
+    },
+    {
+      "name": "上下文学习",
+      "meaning": "模型利用本轮给出的说明或示例完成新任务，无需更新参数。",
+      "refs": [
+        106
+      ],
+      "en": "In-Context Learning",
+      "slide": "w12-057.jpg",
+      "number": "1.6"
+    },
+    {
+      "name": "记忆",
+      "meaning": "系统保存过往信息，并在需要时取回使用的机制。",
+      "refs": [
+        102,
+        32
+      ],
+      "en": "Memory",
+      "extra": true,
+      "slide": "w04-009.jpg",
+      "jumps": {
+        "32": 3
+      },
+      "pages": {
+        "102": 17
+      },
+      "number": "1.7"
+    }
+  ],
+  "agents/tools": [
+    {
+      "name": "工具调用",
+      "meaning": "模型提出请求，由外部程序查询信息或执行操作的过程。",
+      "refs": [
+        32,
+        103
+      ],
+      "en": "Tool Use",
+      "slide": "w04-012.jpg",
+      "jumps": {
+        "32": 1
+      },
+      "number": "1.8"
+    },
+    {
+      "name": "调用参数",
+      "meaning": "传给工具的具体输入，如要找的物品或要去的格子。",
+      "refs": [
+        103,
+        45
+      ],
+      "en": "Arguments",
+      "number": "1.9",
+      "pages": {
+        "103": 60
+      }
+    },
+    {
+      "name": "工具回执",
+      "meaning": "工具执行后返回的消息，说明查到了什么或操作结果如何。",
+      "refs": [
+        103,
+        34
+      ],
+      "en": "Tool Result",
+      "slide": "w12-086.jpg",
+      "pages": {
+        "103": 67
+      },
+      "number": "1.10"
+    }
+  ],
+  "agents/loop": [
+    {
+      "name": "执行循环",
+      "meaning": "反复选择行动、执行并用新反馈决定下一步的过程。",
+      "refs": [
+        32,
+        104
+      ],
+      "en": "Agentic Loop",
+      "slide": "w04-012.jpg",
+      "jumps": {
+        "32": 2
+      },
+      "number": "1.11"
+    },
+    {
+      "name": "推理模型",
+      "meaning": "经过专门训练，擅长通过多步推理解决问题的模型。",
+      "refs": [
+        108,
+        107
+      ],
+      "en": "Reasoning Model",
+      "number": "1.12"
+    },
+    {
+      "name": "ReAct",
+      "meaning": "交替进行推理和行动，依据环境返回的新观测调整计划的方法。",
+      "refs": [
+        32,
+        33
+      ],
+      "en": "ReAct",
+      "jumps": {
+        "32": 2
+      },
+      "number": "1.13"
+    },
+    {
+      "name": "停止条件",
+      "meaning": "结束本次循环的判据，例如目标已达成或调用次数已用完。",
+      "refs": [
+        93,
+        88
+      ],
+      "en": "Stopping Condition",
+      "jumps": {
+        "88": 3
+      },
+      "pages": {
+        "93": 125
+      },
+      "number": "1.14"
+    }
+  ],
+  "agents/skills": [
+    {
+      "name": "技能",
+      "meaning": "智能体可以在不同任务中反复使用的一项能力。",
+      "refs": [
+        101,
+        36
+      ],
+      "en": "Skill",
+      "number": "1.15"
+    },
+    {
+      "name": "软件技能",
+      "meaning": "把一类任务的做法整理成智能体能反复使用的说明和资源。",
+      "refs": [
+        101,
+        105
+      ],
+      "en": "Agent Skill",
+      "number": "1.16"
+    },
+    {
+      "name": "机器人技能",
+      "meaning": "机器人可反复执行的动作能力，例如走到桌边或抓起水瓶。",
+      "refs": [
+        35,
+        36
+      ],
+      "en": "Robot Skill",
+      "slide": "w12-076.jpg",
+      "number": "1.17"
+    },
+    {
+      "name": "技能可行性",
+      "meaning": "机器人在当前环境中成功执行某项技能的把握。",
+      "refs": [
+        91,
+        36
+      ],
+      "en": "Affordance",
+      "jumps": {
+        "91": 1
+      },
+      "number": "1.18"
+    }
+  ],
+  "agents/harness": [
+    {
+      "name": "智能体系统",
+      "meaning": "把模型、工具和运行框架组织在一起完成任务的系统。",
+      "refs": [
+        84,
+        85
+      ],
+      "en": "Agent System",
+      "slide": "w12-055.jpg",
+      "jumps": {
+        "84": 1
+      },
+      "number": "1.19",
+      "pages": {
+        "85": 20
+      }
+    },
+    {
+      "name": "运行框架",
+      "meaning": "负责组织上下文、调度工具并管理执行循环的程序。",
+      "refs": [
+        93,
+        104
+      ],
+      "en": "Harness",
+      "number": "1.20"
+    },
+    {
+      "name": "工具权限",
+      "meaning": "规定智能体能调用哪些工具、可以操作哪些对象的规则。",
+      "refs": [
+        88,
+        103
+      ],
+      "en": "Tool Permissions",
+      "extra": true,
+      "jumps": {
+        "88": 4
+      },
+      "number": "1.21"
+    },
+    {
+      "name": "执行记录",
+      "meaning": "按时间保存的请求、回执和执行状态，可用来复查决策。",
+      "refs": [
+        89,
+        93
+      ],
+      "en": "Execution Trace",
+      "extra": true,
+      "pages": {
+        "93": 125
+      },
+      "number": "1.22"
+    }
+  ],
+  "rl/return": [
+    {
+      "name": "强化学习智能体",
+      "meaning": "从交互经验和奖励中学习如何选择动作，使长期回报更高。",
+      "refs": [
+        54,
+        6
+      ],
+      "en": "RL Agent",
+      "slide": "w06-014.jpg",
+      "number": "2.1"
+    },
+    {
+      "name": "环境",
+      "meaning": "接收智能体的动作，产生新的观测和奖励。",
+      "refs": [
+        6,
+        55
+      ],
+      "en": "Environment",
+      "slide": "w06-014.jpg",
+      "number": "2.2"
+    },
+    {
+      "name": "策略 π",
+      "meaning": "规定智能体根据已有信息如何选择动作。",
+      "refs": [
+        56,
+        3
+      ],
+      "en": "Policy",
+      "slide": "w06-016.jpg",
+      "number": "2.3",
+      "pages": {
+        "56": 10
+      }
+    },
+    {
+      "name": "即时奖励",
+      "meaning": "执行一步动作后环境给出的评分。即使最后抓取成功，先前的对准动作也可能只得 0 分。",
+      "refs": [
+        55,
+        6
+      ],
+      "en": "Reward",
+      "slide": "w06-015.jpg",
+      "jumps": {
+        "55": 0
+      },
+      "number": "2.4"
+    },
+    {
+      "name": "观测",
+      "meaning": "智能体此刻能获得的信息，如相机画面或夹爪开度。",
+      "refs": [
+        6
+      ],
+      "en": "Observation",
+      "slide": "w06-014.jpg",
+      "number": "2.5",
+      "pages": {
+        "6": 34
+      }
+    },
+    {
+      "name": "动作",
+      "meaning": "智能体在一步中做出的选择，如将手腕左移一厘米。",
+      "refs": [
+        6,
+        55
+      ],
+      "en": "Action",
+      "slide": "w06-014.jpg",
+      "number": "2.6"
+    },
+    {
+      "name": "轨迹",
+      "meaning": "按时间顺序记录的一串观测、动作和奖励。",
+      "refs": [
+        6,
+        75
+      ],
+      "en": "Trajectory",
+      "extra": true,
+      "slide": "w06-015.jpg",
+      "number": "2.7",
+      "pages": {
+        "6": 35,
+        "75": 7
+      }
+    },
+    {
+      "name": "序贯决策",
+      "meaning": "当前动作会影响后续处境和选择的一连串决策。",
+      "refs": [
+        55,
+        6
+      ],
+      "en": "Sequential Decision Making",
+      "extra": true,
+      "slide": "w06-015.jpg",
+      "jumps": {
+        "55": 1
+      },
+      "number": "2.8",
+      "pages": {
+        "6": 30
+      }
+    }
+  ],
+  "rl/mdp": [
+    {
+      "name": "马尔可夫决策过程（MDP）",
+      "meaning": "用状态、动作、转移和奖励等要素描述序贯决策的模型。",
+      "refs": [
+        56,
+        1
+      ],
+      "en": "Markov Decision Process",
+      "slide": "w05-014.jpg",
+      "number": "2.9"
+    },
+    {
+      "name": "状态",
+      "meaning": "概括当前处境，保留预测下一步所需的信息。",
+      "refs": [
+        6,
+        1
+      ],
+      "en": "State",
+      "slide": "w05-012.jpg",
+      "number": "2.10",
+      "pages": {
+        "6": 35
+      }
+    },
+    {
+      "name": "马尔可夫性",
+      "meaning": "给定当前状态和动作，更早的历史不再改变下一步的概率分布。",
+      "refs": [
+        6,
+        4
+      ],
+      "en": "Markov Property",
+      "slide": "w05-015.jpg",
+      "number": "2.11",
+      "pages": {
+        "6": 36
+      },
+      "sections": {
+        "4": "322-马尔可夫性质"
+      }
+    },
+    {
+      "name": "状态转移概率",
+      "meaning": "在给定状态执行某个动作后，到达各个下一状态的概率。",
+      "refs": [
+        56,
+        1
+      ],
+      "en": "Transition Probability",
+      "slide": "w05-014.jpg",
+      "number": "2.12"
+    },
+    {
+      "name": "折扣因子 γ",
+      "meaning": "奖励每推迟一步，计算回报时的权重就再乘一次 γ。",
+      "refs": [
+        6,
+        5
+      ],
+      "en": "Discount Factor",
+      "slide": "w05-039.jpg",
+      "jumps": {
+        "5": 2
+      },
+      "number": "2.13",
+      "pages": {
+        "6": 54
+      }
+    },
+    {
+      "name": "动作空间",
+      "meaning": "智能体可以选择的所有动作组成的集合。",
+      "refs": [
+        56,
+        4
+      ],
+      "en": "Action Space",
+      "extra": true,
+      "slide": "w05-014.jpg",
+      "number": "2.14",
+      "sections": {
+        "4": "34-马尔可夫决策过程"
+      }
+    },
+    {
+      "name": "奖励函数",
+      "meaning": "规定一次状态转移能带来多少即时奖励。",
+      "refs": [
+        4,
+        56
+      ],
+      "en": "Reward Function",
+      "extra": true,
+      "slide": "w05-017.jpg",
+      "number": "2.15",
+      "sections": {
+        "4": "34-马尔可夫决策过程"
+      }
+    },
+    {
+      "name": "马尔可夫奖励过程（MRP）",
+      "meaning": "描述状态转移和奖励的随机过程，可由固定策略的 MDP 得到。",
+      "refs": [
+        56,
+        5,
+        4
+      ],
+      "en": "Markov Reward Process",
+      "extra": true,
+      "number": "2.16",
+      "pages": {
+        "56": 7
+      }
+    }
+  ],
+  "rl/planning": [
+    {
+      "name": "折扣回报",
+      "meaning": "从某一时刻起，沿一条轨迹把之后的奖励按时间折扣后相加。",
+      "refs": [
+        5,
+        4
+      ],
+      "en": "Discounted Return",
+      "slide": "w05-040.jpg",
+      "jumps": {
+        "5": 1
+      },
+      "number": "2.17",
+      "sections": {
+        "4": "331-回报"
+      }
+    },
+    {
+      "name": "状态价值 V",
+      "meaning": "从指定状态出发，一直按给定策略行动的期望回报。",
+      "refs": [
+        6,
+        5
+      ],
+      "en": "State Value",
+      "slide": "w05-050.jpg",
+      "jumps": {
+        "5": 1
+      },
+      "number": "2.18",
+      "pages": {
+        "6": 53
+      }
+    },
+    {
+      "name": "动作价值 Q",
+      "meaning": "在指定状态先做某个动作，再按给定策略行动的期望回报。",
+      "refs": [
+        56,
+        3
+      ],
+      "en": "Action Value",
+      "slide": "w05-050.jpg",
+      "number": "2.19",
+      "pages": {
+        "56": 20
+      }
+    },
+    {
+      "name": "贝尔曼方程",
+      "meaning": "把当前价值写成即时奖励与下一状态折扣价值之和的期望。",
+      "refs": [
+        5,
+        56
+      ],
+      "en": "Bellman Equation",
+      "slide": "w05-050.jpg",
+      "jumps": {
+        "5": 3
+      },
+      "number": "2.20",
+      "pages": {
+        "56": 33
+      }
+    },
+    {
+      "name": "动态规划",
+      "meaning": "利用已知的转移和奖励，反复用后续状态的价值更新当前价值。",
+      "refs": [
+        56,
+        5
+      ],
+      "en": "Dynamic Programming",
+      "extra": true,
+      "slide": "w05-068.jpg",
+      "jumps": {
+        "5": 4
+      },
+      "number": "2.21",
+      "pages": {
+        "56": 34
+      }
+    },
+    {
+      "name": "策略迭代",
+      "meaning": "先评价当前策略，再按动作价值改进策略，反复交替进行。",
+      "refs": [
+        56,
+        5
+      ],
+      "en": "Policy Iteration",
+      "extra": true,
+      "slide": "w05-077.jpg",
+      "jumps": {
+        "5": 4
+      },
+      "number": "2.22",
+      "pages": {
+        "56": 35
+      }
+    },
+    {
+      "name": "价值迭代",
+      "meaning": "反复用最高动作估值更新各状态价值，最后据此选出策略。",
+      "refs": [
+        56
+      ],
+      "en": "Value Iteration",
+      "extra": true,
+      "slide": "w05-068.jpg",
+      "number": "2.23",
+      "pages": {
+        "56": 34
+      }
+    }
+  ],
+  "rl/learning": [
+    {
+      "name": "强化学习",
+      "meaning": "利用交互经验中的奖励学习策略，目标是提高期望回报。",
+      "refs": [
+        6,
+        55
+      ],
+      "en": "Reinforcement Learning",
+      "slide": "w06-018.jpg",
+      "number": "2.24",
+      "pages": {
+        "6": 60
+      }
+    },
+    {
+      "name": "蒙特卡洛（MC）",
+      "meaning": "等一回合结束，用实际得到的回报估计价值。",
+      "refs": [
+        58,
+        57
+      ],
+      "en": "Monte Carlo",
+      "slide": "w06-035.jpg",
+      "number": "2.25"
+    },
+    {
+      "name": "时序差分（TD）",
+      "meaning": "用即时奖励和后续状态的价值估计来更新当前价值。",
+      "refs": [
+        58,
+        57
+      ],
+      "en": "Temporal Difference",
+      "slide": "w06-047.jpg",
+      "jumps": {
+        "57": 2
+      },
+      "number": "2.26",
+      "pages": {
+        "58": 32
+      }
+    },
+    {
+      "name": "在线强化学习",
+      "meaning": "训练中可以继续与环境交互，采集新经验。",
+      "refs": [
+        70,
+        55
+      ],
+      "en": "Online RL",
+      "slide": "w06-019.jpg",
+      "pages": {
+        "70": 4
+      },
+      "number": "2.27",
+      "jumps": {
+        "55": 1
+      }
+    },
+    {
+      "name": "离线强化学习",
+      "meaning": "训练时只用已有的数据集，不能再向环境采样。",
+      "refs": [
+        70
+      ],
+      "en": "Offline RL",
+      "slide": "w06-019.jpg",
+      "pages": {
+        "70": 4
+      },
+      "number": "2.28"
+    },
+    {
+      "name": "基于模型的强化学习",
+      "meaning": "利用环境模型预测动作后果，用预测来规划或改进策略。",
+      "refs": [
+        70,
+        69
+      ],
+      "en": "Model-based RL",
+      "extra": true,
+      "slide": "w06-024.jpg",
+      "number": "2.29",
+      "pages": {
+        "70": 7
+      }
+    },
+    {
+      "name": "无模型强化学习",
+      "meaning": "直接从经验学习价值或策略，无需预测环境怎样转移。",
+      "refs": [
+        58,
+        8
+      ],
+      "en": "Model-free RL",
+      "extra": true,
+      "slide": "w06-024.jpg",
+      "number": "2.30",
+      "pages": {
+        "58": 3
+      }
+    }
+  ],
+  "rl/decisions": [
+    {
+      "name": "探索",
+      "meaning": "尝试尚不熟悉的动作，收集更多关于动作后果的信息。",
+      "refs": [
+        60,
+        59
+      ],
+      "en": "Exploration",
+      "slide": "w06-081.jpg",
+      "number": "2.31",
+      "pages": {
+        "60": 19
+      }
+    },
+    {
+      "name": "利用",
+      "meaning": "依据当前估计选择价值最高的动作，争取更高回报。",
+      "refs": [
+        60,
+        59
+      ],
+      "en": "Exploitation",
+      "slide": "w06-081.jpg",
+      "number": "2.32",
+      "pages": {
+        "60": 19
+      }
+    },
+    {
+      "name": "Q 学习",
+      "meaning": "用即时奖励和下一状态的最高动作估值，学习最优动作价值。",
+      "refs": [
+        61,
+        60,
+        59
+      ],
+      "en": "Q-learning",
+      "slide": "w06-067.jpg",
+      "jumps": {
+        "59": 2
+      },
+      "number": "2.33"
+    },
+    {
+      "name": "经验回放",
+      "meaning": "把过去的交互记录存起来，训练时重新抽样，让一次尝试能用于多次更新。",
+      "refs": [
+        61,
+        60
+      ],
+      "en": "Experience Replay",
+      "slide": "w06-090.jpg",
+      "jumps": {
+        "61": 2
+      },
+      "number": "2.34",
+      "pages": {
+        "60": 67
+      }
+    },
+    {
+      "name": "Q 表",
+      "meaning": "按状态和动作查找对应动作价值估计的表。",
+      "refs": [
+        60,
+        8
+      ],
+      "en": "Q-table",
+      "extra": true,
+      "slide": "w06-067.jpg",
+      "number": "2.35"
+    },
+    {
+      "name": "ε 贪心策略",
+      "meaning": "以概率 ε 随机选动作，其余时候选当前估值最高的动作。",
+      "refs": [
+        60,
+        59
+      ],
+      "en": "ε-greedy",
+      "extra": true,
+      "slide": "w06-081.jpg",
+      "number": "2.36",
+      "pages": {
+        "60": 36
+      }
+    },
+    {
+      "name": "深度 Q 网络（DQN）",
+      "meaning": "用神经网络估计每个离散动作的价值，替代逐项查表。",
+      "refs": [
+        60,
+        74
+      ],
+      "en": "Deep Q-Network",
+      "extra": true,
+      "slide": "w06-087.jpg",
+      "number": "2.37",
+      "pages": {
+        "60": 63
+      }
+    },
+    {
+      "name": "目标网络",
+      "meaning": "用更新较慢的网络计算学习目标，减轻目标频繁变化带来的波动。",
+      "refs": [
+        60,
+        61
+      ],
+      "en": "Target Network",
+      "extra": true,
+      "slide": "w06-092.jpg",
+      "jumps": {
+        "61": 3
+      },
+      "number": "2.38",
+      "pages": {
+        "60": 70
+      }
+    }
+  ],
+  "rl/control": [
+    {
+      "name": "演员–评论家",
+      "meaning": "策略负责选择动作，价值估计给出反馈，两者在训练中相互配合。",
+      "refs": [
+        64,
+        63
+      ],
+      "en": "Actor–Critic",
+      "slide": "w06-123.jpg",
+      "number": "2.39",
+      "pages": {
+        "64": 22
+      }
+    },
+    {
+      "name": "策略梯度",
+      "meaning": "描述策略参数往哪个方向微调，能使期望回报上升。",
+      "refs": [
+        75,
+        62
+      ],
+      "en": "Policy Gradient",
+      "slide": "w06-107.jpg",
+      "number": "2.40"
+    },
+    {
+      "name": "优势函数",
+      "meaning": "同一策略下，一个动作的价值与当前状态价值之差。",
+      "refs": [
+        63,
+        64
+      ],
+      "en": "Advantage",
+      "slide": "w06-125.jpg",
+      "jumps": {
+        "63": 2
+      },
+      "number": "2.41"
+    },
+    {
+      "name": "演员（Actor）",
+      "meaning": "根据当前信息给出动作或动作分布，负责做决策。",
+      "refs": [
+        64,
+        63
+      ],
+      "en": "Actor",
+      "slide": "w06-123.jpg",
+      "jumps": {
+        "63": 1
+      },
+      "number": "2.42",
+      "pages": {
+        "64": 22
+      }
+    },
+    {
+      "name": "评论家（Critic）",
+      "meaning": "估计状态或动作的价值，为策略更新提供依据。",
+      "refs": [
+        64,
+        63
+      ],
+      "en": "Critic",
+      "slide": "w06-123.jpg",
+      "jumps": {
+        "63": 1
+      },
+      "number": "2.43",
+      "pages": {
+        "64": 17
+      }
+    },
+    {
+      "name": "随机策略",
+      "meaning": "给出当前状态下的动作分布，按这个分布抽取动作。",
+      "refs": [
+        56,
+        73
+      ],
+      "en": "Stochastic Policy",
+      "extra": true,
+      "slide": "w06-111.jpg",
+      "number": "2.44",
+      "pages": {
+        "56": 10
+      }
+    },
+    {
+      "name": "REINFORCE",
+      "meaning": "采集完整轨迹，按回报估计策略梯度并更新策略。",
+      "refs": [
+        75,
+        62
+      ],
+      "en": "REINFORCE",
+      "extra": true,
+      "slide": "w06-117.jpg",
+      "jumps": {
+        "62": 1
+      },
+      "number": "2.45",
+      "pages": {
+        "75": 11
+      }
+    },
+    {
+      "name": "基线",
+      "meaning": "衡量动作表现的参考值，选得合适能减小梯度估计的波动。",
+      "refs": [
+        75,
+        62
+      ],
+      "en": "Baseline",
+      "extra": true,
+      "slide": "w06-125.jpg",
+      "jumps": {
+        "62": 3
+      },
+      "number": "2.46",
+      "pages": {
+        "75": 16
+      }
+    }
+  ],
+  "rl/ppo": [
+    {
+      "name": "近端策略优化（PPO）",
+      "meaning": "用近期采集的轨迹多次更新策略，并抑制过大的策略变化。",
+      "refs": [
+        65,
+        67
+      ],
+      "en": "Proximal Policy Optimization",
+      "slide": "w06-146.jpg",
+      "number": "2.47",
+      "pages": {
+        "67": 5
+      }
+    },
+    {
+      "name": "同策略学习",
+      "meaning": "用要评价或改进的策略自身采集的数据来学习。",
+      "refs": [
+        70,
+        65
+      ],
+      "en": "On-policy",
+      "pages": {
+        "70": 4
+      },
+      "number": "2.48"
+    },
+    {
+      "name": "新旧策略概率比",
+      "meaning": "同一状态下，新策略选中该动作的概率除以旧策略的对应概率。",
+      "refs": [
+        65,
+        67
+      ],
+      "en": "Probability Ratio",
+      "slide": "w06-147.jpg",
+      "jumps": {
+        "65": 1
+      },
+      "number": "2.49"
+    },
+    {
+      "name": "截断目标",
+      "meaning": "当概率比沿有利方向越过阈值时，该样本的目标值停止增长。",
+      "refs": [
+        65,
+        67
+      ],
+      "en": "Clipped Objective",
+      "slide": "w06-150.jpg",
+      "jumps": {
+        "65": 1
+      },
+      "number": "2.50"
+    },
+    {
+      "name": "旧策略",
+      "meaning": "采集这批轨迹时使用的策略版本，批内更新时保持不变。",
+      "refs": [
+        67,
+        66
+      ],
+      "en": "Old Policy",
+      "extra": true,
+      "slide": "w06-147.jpg",
+      "number": "2.51",
+      "pages": {
+        "67": 5
+      }
+    },
+    {
+      "name": "广义优势估计（GAE）",
+      "meaning": "把多个时间步的时序差分误差加权相加，估计动作的优势。",
+      "refs": [
+        65,
+        66
+      ],
+      "en": "Generalized Advantage Estimation",
+      "extra": true,
+      "slide": "w06-143.jpg",
+      "jumps": {
+        "65": 2
+      },
+      "number": "2.52",
+      "pages": {
+        "66": 13
+      }
+    },
+    {
+      "name": "小批量更新",
+      "meaning": "把一批轨迹拆成若干小批，每次用其中一小批调整参数。",
+      "refs": [
+        65,
+        67
+      ],
+      "en": "Minibatch Update",
+      "extra": true,
+      "slide": "w06-152.jpg",
+      "jumps": {
+        "65": 3
+      },
+      "number": "2.53",
+      "pages": {
+        "67": 5
+      }
+    }
+  ],
+  "rl/sac": [
+    {
+      "name": "软演员–评论家算法（SAC）",
+      "meaning": "用回放数据学习动作价值，同时优化策略的回报和熵。",
+      "refs": [
+        95,
+        97
+      ],
+      "en": "Soft Actor-Critic",
+      "jumps": {
+        "95": 2
+      },
+      "number": "2.54"
+    },
+    {
+      "name": "异策略学习",
+      "meaning": "采集经验的策略可以不同于正在评价或改进的策略。",
+      "refs": [
+        95,
+        70
+      ],
+      "en": "Off-policy",
+      "jumps": {
+        "95": 3
+      },
+      "pages": {
+        "70": 4
+      },
+      "number": "2.55"
+    },
+    {
+      "name": "经验回放池",
+      "meaning": "保存不同时期的状态、动作、奖励和下一状态，供反复取样。",
+      "refs": [
+        95,
+        97
+      ],
+      "en": "Replay Buffer",
+      "slide": "w06-090.jpg",
+      "number": "2.56"
+    },
+    {
+      "name": "策略熵",
+      "meaning": "衡量动作选择有多随机。两种抓法越接近等可能，策略熵就越大。",
+      "refs": [
+        95,
+        98
+      ],
+      "en": "Policy Entropy",
+      "jumps": {
+        "95": 1
+      },
+      "number": "2.57",
+      "sections": {
+        "98": "142-最大熵强化学习"
+      }
+    },
+    {
+      "name": "双 Q 网络",
+      "meaning": "分别训练两个动作价值网络，在 SAC 中取较小的估值来缓解高估。",
+      "refs": [
+        97,
+        95
+      ],
+      "en": "Twin Q-functions",
+      "number": "2.58",
+      "jumps": {
+        "95": 2
+      }
+    },
+    {
+      "name": "最大熵目标",
+      "meaning": "计算长期收益时，把每一步的奖励和加权策略熵一起计入。",
+      "refs": [
+        95,
+        97
+      ],
+      "en": "Maximum Entropy Objective",
+      "extra": true,
+      "jumps": {
+        "95": 1
+      },
+      "number": "2.59",
+      "pages": {
+        "97": 4
+      }
+    },
+    {
+      "name": "温度系数 α",
+      "meaning": "调节熵在目标中的权重，数值越大就越重视动作的多样性。",
+      "refs": [
+        97,
+        98
+      ],
+      "en": "Temperature",
+      "extra": true,
+      "number": "2.60",
+      "pages": {
+        "97": 4
+      },
+      "sections": {
+        "98": "自动调整熵正则项"
+      }
+    }
+  ],
+  "rl/grpo": [
+    {
+      "name": "组相对策略优化（GRPO）",
+      "meaning": "比较同一提示下多个回答的得分来更新策略，省去独立的价值网络。",
+      "refs": [
+        99,
+        100
+      ],
+      "en": "Group Relative Policy Optimization",
+      "slide": "w06-169.jpg",
+      "jumps": {
+        "99": 1
+      },
+      "number": "2.61"
+    },
+    {
+      "name": "组内采样",
+      "meaning": "让同一版策略针对同一条提示生成多个回答，组成一组。",
+      "refs": [
+        99,
+        100
+      ],
+      "en": "Group Sampling",
+      "slide": "w06-170.jpg",
+      "jumps": {
+        "99": 1
+      },
+      "number": "2.62",
+      "pages": {
+        "100": 13
+      }
+    },
+    {
+      "name": "相对优势",
+      "meaning": "用组内标准化后的得分衡量一个回答比同组平均表现好多少。",
+      "refs": [
+        99,
+        100
+      ],
+      "en": "Relative Advantage",
+      "slide": "w06-171.jpg",
+      "jumps": {
+        "99": 2
+      },
+      "number": "2.63",
+      "pages": {
+        "100": 14
+      }
+    },
+    {
+      "name": "KL 散度惩罚",
+      "meaning": "在优化目标中惩罚当前策略的词元分布偏离参考策略的程度。",
+      "refs": [
+        99,
+        100
+      ],
+      "en": "KL Penalty",
+      "jumps": {
+        "99": 1
+      },
+      "number": "2.64"
+    },
+    {
+      "name": "结果监督",
+      "meaning": "根据最终结果给整个回答打分，用这份反馈指导每个生成词元。",
+      "refs": [
+        100
+      ],
+      "en": "Outcome Supervision",
+      "extra": true,
+      "slide": "w06-172.jpg",
+      "number": "2.65",
+      "pages": {
+        "100": 14
+      }
+    },
+    {
+      "name": "组内标准化",
+      "meaning": "各分数减去组内均值，再除以非零的组内标准差。",
+      "refs": [
+        100,
+        99
+      ],
+      "en": "Within-group Standardization",
+      "extra": true,
+      "slide": "w06-171.jpg",
+      "jumps": {
+        "99": 1
+      },
+      "number": "2.66",
+      "pages": {
+        "100": 14
+      }
+    },
+    {
+      "name": "参考策略",
+      "meaning": "用来衡量当前模型的输出分布发生了多大变化的基准策略。",
+      "refs": [
+        100
+      ],
+      "en": "Reference Policy",
+      "extra": true,
+      "number": "2.67",
+      "pages": {
+        "100": 13
+      }
+    }
+  ],
+  "rl/models": [
+    {
+      "name": "动作跟踪",
+      "meaning": "控制机器人的身体，使实际运动尽量贴近给定的参考动作。",
+      "refs": [
+        12
+      ],
+      "en": "Motion Tracking",
+      "extra": true,
+      "number": "2.68",
+      "pages": {
+        "12": 3
+      }
+    },
+    {
+      "name": "可微世界模型",
+      "meaning": "预测动作怎样改变状态，并允许计算预测结果对动作的梯度。",
+      "refs": [
+        12,
+        69
+      ],
+      "en": "Differentiable World Model",
+      "extra": true,
+      "jumps": {
+        "69": 1
+      },
+      "number": "2.69",
+      "pages": {
+        "12": 5
+      }
+    },
+    {
+      "name": "多步预测",
+      "meaning": "把上一步预测的状态作为下一步的输入，推演一段运动。",
+      "refs": [
+        70,
+        69
+      ],
+      "en": "Multi-step Prediction",
+      "extra": true,
+      "jumps": {
+        "69": 2
+      },
+      "number": "2.70",
+      "pages": {
+        "70": 14
+      }
+    },
+    {
+      "name": "跟踪奖励",
+      "meaning": "根据机器人运动与参考动作的接近程度给出反馈。",
+      "refs": [
+        12
+      ],
+      "en": "Tracking Reward",
+      "extra": true,
+      "number": "2.71"
+    },
+    {
+      "name": "反向传播",
+      "meaning": "从预测回报出发，逐步计算它对动作和策略参数的梯度。",
+      "refs": [
+        12,
+        69
+      ],
+      "en": "Backpropagation",
+      "extra": true,
+      "jumps": {
+        "69": 2
+      },
+      "number": "2.72",
+      "pages": {
+        "12": 6
+      }
+    },
+    {
+      "name": "SuperMimic",
+      "meaning": "交替训练世界模型和控制策略，让人形机器人跟踪多种参考动作。",
+      "refs": [
+        12,
+        71
+      ],
+      "en": "SuperMimic",
+      "extra": true,
+      "number": "2.73",
+      "pages": {
+        "12": 1
+      }
+    }
+  ],
+  "generative/attention": [
+    {
+      "name": "注意力",
+      "meaning": "让模型根据当前问题给不同信息分配权重，再汇集需要的内容。",
+      "refs": [
+        76,
+        22
+      ],
+      "en": "Attention",
+      "slide": "w10-077.jpg",
+      "number": "3.1",
+      "pages": {
+        "22": 3
+      }
+    },
+    {
+      "name": "查询（Q）",
+      "meaning": "由当前位置的特征生成，表示要寻找什么信息。",
+      "refs": [
+        21,
+        77
+      ],
+      "en": "Query",
+      "slide": "w10-094.jpg",
+      "number": "3.2"
+    },
+    {
+      "name": "键（K）",
+      "meaning": "每个候选位置用来与查询匹配的向量。",
+      "refs": [
+        76,
+        77
+      ],
+      "en": "Key",
+      "slide": "w10-094.jpg",
+      "jumps": {
+        "76": 2
+      },
+      "number": "3.3"
+    },
+    {
+      "name": "值（V）",
+      "meaning": "每个候选位置提供的内容，按注意力权重汇总。",
+      "refs": [
+        76,
+        77
+      ],
+      "en": "Value",
+      "slide": "w10-094.jpg",
+      "jumps": {
+        "76": 2
+      },
+      "number": "3.4"
+    },
+    {
+      "name": "自注意力",
+      "meaning": "查询、键和值来自同一序列，让不同位置交换信息。",
+      "refs": [
+        22,
+        76
+      ],
+      "en": "Self-Attention",
+      "slide": "w10-094.jpg",
+      "jumps": {
+        "76": 3
+      },
+      "number": "3.5"
+    },
+    {
+      "name": "缩放点积注意力",
+      "meaning": "将查询与键的点积缩放并归一化，再对值加权求和。",
+      "refs": [
+        76,
+        22
+      ],
+      "en": "Scaled Dot-Product Attention",
+      "extra": true,
+      "slide": "w10-102.jpg",
+      "jumps": {
+        "76": 1
+      },
+      "number": "3.6",
+      "pages": {
+        "22": 4
+      }
+    },
+    {
+      "name": "交叉注意力",
+      "meaning": "用一个序列的查询，从另一个序列的键和值中读取信息。",
+      "refs": [
+        22,
+        76
+      ],
+      "en": "Cross-Attention",
+      "extra": true,
+      "jumps": {
+        "76": 3
+      },
+      "number": "3.7",
+      "pages": {
+        "22": 5
+      }
+    }
+  ],
+  "generative/transformer": [
+    {
+      "name": "Transformer",
+      "meaning": "用注意力汇集上下文，再逐个位置加工信息的神经网络架构。",
+      "refs": [
+        22,
+        76
+      ],
+      "en": "Transformer",
+      "slide": "w10-114.jpg",
+      "jumps": {
+        "76": 6
+      },
+      "number": "3.8",
+      "pages": {
+        "22": 3
+      }
+    },
+    {
+      "name": "位置编码",
+      "meaning": "为词元提供位置信息，让模型区分不同的排列顺序。",
+      "refs": [
+        22,
+        76
+      ],
+      "en": "Positional Encoding",
+      "slide": "w10-114.jpg",
+      "jumps": {
+        "76": 6
+      },
+      "number": "3.9",
+      "pages": {
+        "22": 6
+      }
+    },
+    {
+      "name": "多头自注意力",
+      "meaning": "多个头分别生成查询、键和值，并行计算自注意力后合并结果。",
+      "refs": [
+        22,
+        76
+      ],
+      "en": "Multi-Head Self-Attention",
+      "slide": "w10-109.jpg",
+      "jumps": {
+        "76": 5
+      },
+      "number": "3.10"
+    },
+    {
+      "name": "因果掩码",
+      "meaning": "限制自注意力，让每个位置只能读取当前位置和上文。",
+      "refs": [
+        76,
+        22
+      ],
+      "en": "Causal Mask",
+      "slide": "w10-116.jpg",
+      "jumps": {
+        "76": 4
+      },
+      "number": "3.11",
+      "pages": {
+        "22": 5
+      }
+    },
+    {
+      "name": "前馈网络",
+      "meaning": "用同一组参数分别对各位置的特征做非线性变换。",
+      "refs": [
+        77,
+        22
+      ],
+      "en": "Feed-Forward Network",
+      "extra": true,
+      "slide": "w10-115.jpg",
+      "number": "3.12",
+      "pages": {
+        "22": 5,
+        "77": 88
+      }
+    },
+    {
+      "name": "残差连接",
+      "meaning": "把子层的输入加回输出，保留信息直接传递的通路。",
+      "refs": [
+        77,
+        22
+      ],
+      "en": "Residual Connection",
+      "extra": true,
+      "slide": "w10-115.jpg",
+      "number": "3.13",
+      "pages": {
+        "22": 3,
+        "77": 86
+      }
+    },
+    {
+      "name": "层归一化",
+      "meaning": "按每个位置自身的特征均值和方差调整数值尺度。",
+      "refs": [
+        77,
+        76
+      ],
+      "en": "Layer Normalization",
+      "extra": true,
+      "slide": "w10-115.jpg",
+      "jumps": {
+        "76": 6
+      },
+      "number": "3.14",
+      "pages": {
+        "77": 87
+      }
+    }
+  ],
+  "generative/language": [
+    {
+      "name": "词元（Token）",
+      "meaning": "分词器把文本切成的基本单位，每个单位有一个词表编号。",
+      "refs": [
+        16,
+        18
+      ],
+      "en": "Token",
+      "slide": "w12-005.jpg",
+      "number": "3.15"
+    },
+    {
+      "name": "下一词元预测",
+      "meaning": "给定已有的词元序列，预测下一个词元的概率分布。",
+      "refs": [
+        17,
+        79
+      ],
+      "en": "Next-Token Prediction",
+      "slide": "w12-006.jpg",
+      "number": "3.16",
+      "pages": {
+        "79": 56
+      }
+    },
+    {
+      "name": "自回归生成",
+      "meaning": "把刚选出的词元接到上文末尾，再预测下一个词元。",
+      "refs": [
+        78,
+        79
+      ],
+      "en": "Autoregressive Generation",
+      "slide": "w12-013.jpg",
+      "number": "3.17",
+      "pages": {
+        "79": 54
+      }
+    },
+    {
+      "name": "softmax",
+      "meaning": "将各项分数取指数再归一化，得到总和为一的概率或权重。",
+      "refs": [
+        109,
+        22
+      ],
+      "en": "Softmax",
+      "extra": true,
+      "number": "3.18"
+    },
+    {
+      "name": "概率链式法则",
+      "meaning": "把整段序列的概率写成各词元在给定上文时的条件概率之积。",
+      "refs": [
+        79,
+        20
+      ],
+      "en": "Chain Rule",
+      "extra": true,
+      "slide": "w12-006.jpg",
+      "number": "3.19",
+      "pages": {
+        "79": 54,
+        "20": 4
+      }
+    },
+    {
+      "name": "交叉熵损失",
+      "meaning": "当目标是单个词元时，损失等于该词元预测概率的负对数。",
+      "refs": [
+        109,
+        19
+      ],
+      "en": "Cross-Entropy Loss",
+      "extra": true,
+      "number": "3.20",
+      "sections": {
+        "109": "sec-softmax-regression-loss-func"
+      }
+    }
+  ],
+  "generative/diffusion": [
+    {
+      "name": "扩散模型",
+      "meaning": "学习怎样逐步去除噪声，让随机起点变成图像或动作序列。",
+      "refs": [
+        27,
+        26
+      ],
+      "en": "Diffusion Model",
+      "slide": "w11-131.jpg",
+      "number": "3.21"
+    },
+    {
+      "name": "前向加噪",
+      "meaning": "按预设规则逐步减弱原始信号、加入高斯噪声。",
+      "refs": [
+        27,
+        26
+      ],
+      "en": "Forward Diffusion",
+      "slide": "w11-132.jpg",
+      "number": "3.22",
+      "pages": {
+        "27": 2
+      }
+    },
+    {
+      "name": "噪声预测",
+      "meaning": "根据带噪样本和噪声等级，估计加到样本里的噪声。",
+      "refs": [
+        27,
+        26
+      ],
+      "en": "Noise Prediction",
+      "slide": "w11-138.jpg",
+      "number": "3.23",
+      "pages": {
+        "27": 4
+      }
+    },
+    {
+      "name": "反向采样",
+      "meaning": "从随机噪声出发，反复用模型的预测生成噪声更少的样本。",
+      "refs": [
+        27,
+        26,
+        80
+      ],
+      "en": "Reverse Sampling",
+      "slide": "w11-155.jpg",
+      "number": "3.24",
+      "pages": {
+        "27": 4,
+        "80": 41
+      }
+    },
+    {
+      "name": "噪声等级",
+      "meaning": "描述原始信号和噪声的相对强弱，通常用扩散步数标记。",
+      "refs": [
+        27,
+        25
+      ],
+      "en": "Noise Level",
+      "extra": true,
+      "slide": "w11-138.jpg",
+      "number": "3.25",
+      "pages": {
+        "27": 2
+      }
+    },
+    {
+      "name": "条件扩散",
+      "meaning": "把指令或观测等信息提供给去噪网络，引导样本生成。",
+      "refs": [
+        26,
+        28
+      ],
+      "en": "Conditional Diffusion",
+      "extra": true,
+      "jumps": {
+        "26": 1
+      },
+      "number": "3.26"
+    }
+  ],
+  "generative/vla": [
+    {
+      "name": "视觉语言动作模型（VLA）",
+      "meaning": "以视觉观测和语言指令为输入，预测机器人动作。",
+      "refs": [
+        92,
+        24
+      ],
+      "en": "Vision-Language-Action Model",
+      "slide": "w12-078.jpg",
+      "pages": {
+        "24": 4
+      },
+      "number": "3.27"
+    },
+    {
+      "name": "动作离散化",
+      "meaning": "把连续的动作数值分到有限个区间。OpenVLA 为每个动作维度划分 256 档。",
+      "refs": [
+        92,
+        24
+      ],
+      "en": "Action Discretization",
+      "slide": "w12-078.jpg",
+      "jumps": {
+        "92": 1
+      },
+      "number": "3.28",
+      "pages": {
+        "24": 5
+      }
+    },
+    {
+      "name": "动作词元",
+      "meaning": "在原版 OpenVLA 中，一个词元表示一个动作分量的区间编号。",
+      "refs": [
+        92,
+        24
+      ],
+      "en": "Action Token",
+      "slide": "w12-078.jpg",
+      "jumps": {
+        "92": 1
+      },
+      "number": "3.29",
+      "pages": {
+        "24": 5
+      }
+    },
+    {
+      "name": "视觉特征投影",
+      "meaning": "把图像编码器的输出映射到语言模型的词向量空间。",
+      "refs": [
+        24,
+        81
+      ],
+      "en": "Visual Projection",
+      "extra": true,
+      "slide": "w12-078.jpg",
+      "number": "3.30"
+    },
+    {
+      "name": "动作解码",
+      "meaning": "把预测出的动作词元转换为机器人控制器使用的数值。",
+      "refs": [
+        92,
+        24
+      ],
+      "en": "Action Decoding",
+      "extra": true,
+      "slide": "w12-078.jpg",
+      "jumps": {
+        "92": 2
+      },
+      "number": "3.31"
+    }
+  ],
+  "generative/policy": [
+    {
+      "name": "扩散策略",
+      "meaning": "把未来一段动作当作生成目标，根据观测对噪声逐步去噪，得到一条可尝试的动作序列。",
+      "refs": [
+        28,
+        83
+      ],
+      "en": "Diffusion Policy",
+      "jumps": {
+        "83": 3
+      },
+      "number": "3.32"
+    },
+    {
+      "name": "动作序列",
+      "meaning": "把连续多个控制时刻的动作按执行先后排成一段。",
+      "refs": [
+        28,
+        82
+      ],
+      "en": "Action Sequence",
+      "number": "3.33",
+      "pages": {
+        "82": 19
+      }
+    },
+    {
+      "name": "滚动时域控制",
+      "meaning": "每轮只执行部分计划，再根据最新观测规划下一段动作。",
+      "refs": [
+        28
+      ],
+      "en": "Receding Horizon Control",
+      "number": "3.34"
+    },
+    {
+      "name": "多峰动作分布",
+      "meaning": "同一观测下，几种不同的动作方案各自有较高的概率密度。",
+      "refs": [
+        28,
+        83
+      ],
+      "en": "Multimodal Action Distribution",
+      "slide": "w11-154.jpg",
+      "jumps": {
+        "83": 2
+      },
+      "number": "3.35",
+      "pages": {
+        "28": 5
+      }
+    },
+    {
+      "name": "观测时域",
+      "meaning": "策略做一次预测所用的近期观测覆盖的时间范围。",
+      "refs": [
+        28
+      ],
+      "en": "Observation Horizon",
+      "extra": true,
+      "number": "3.36"
+    },
+    {
+      "name": "预测时域",
+      "meaning": "模型一次生成的整段动作所覆盖的时间范围。",
+      "refs": [
+        28,
+        82
+      ],
+      "en": "Prediction Horizon",
+      "extra": true,
+      "number": "3.37",
+      "pages": {
+        "82": 19
+      }
+    },
+    {
+      "name": "执行时域",
+      "meaning": "机器人在下一次重新规划前实际执行动作的时间范围。",
+      "refs": [
+        28
+      ],
+      "en": "Execution Horizon",
+      "extra": true,
+      "number": "3.38"
+    }
+  ]
+}

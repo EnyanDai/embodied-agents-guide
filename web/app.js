@@ -106,7 +106,7 @@ if(done){
 }
 $('.printbtn')?.addEventListener('click',()=>window.print())
 const toc=$$('.outline nav a').map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(x=>x[1])
-const points=$$('article :is(h2,h3)[id],article figure[id],.lab[id],.entry[id]')
+const points=$$('article :is(h2,h3)[id],article figure[id],.term-row[id],.lab[id],.entry[id]')
 $$('.handheld .local-link').forEach(a=>a.addEventListener('click',()=>{$('.handheld').open=false}))
 const line=$('.reading-line')
 let queued=false,currentAnchor=''
@@ -116,7 +116,7 @@ function updateScroll(){
  const max=document.documentElement.scrollHeight-innerHeight
  const top=scrollY
  line.style.width=Math.max(0,Math.min(100,max?100*top/max:0))+'%'
- const last=els=>els.filter(el=>el.getBoundingClientRect().top<135).at(-1)
+ const last=els=>els.filter(el=>el.getClientRects().length&&el.getBoundingClientRect().top<135).at(-1)
  const active=last(toc.map(x=>x[1]))
  toc.forEach(([a,h])=>a.classList.toggle('active',h===active))
  const id=last(points)?.id||''
@@ -216,8 +216,23 @@ $$('.lab').forEach(el=>{
    $$('.pair>div',el).forEach((x,i)=>{
       const val=result.values[i]
       $('i',x).style.width=(100*val)+'%'
-      $('b',x).textContent=el.id==='softmax'?(100*val).toFixed(1)+'%':val.toFixed(3)
+      $('b',x).textContent=['softmax','entropy'].includes(el.id)?(100*val).toFixed(1)+'%':val.toFixed(3)
    })
+   if(el.id==='clip'){
+    $$('.clip-point',el).forEach((pt,i)=>{
+     pt.setAttribute('cx',20+250*(values.ratio-.6))
+     pt.setAttribute('cy',60-110*(result.values[i]-(i?-1:1)))
+     $$('.clip-value',el)[i].textContent=result.values[i].toFixed(2)
+    })
+   }
+   if(el.id==='group'){
+    $$('.samples>div',el).forEach((item,i)=>{
+     const good=i<values.correct,adv=result.values[i]
+     $('b',item).textContent=good?'正确 · 1 分':'错误 · 0 分'
+     $('span',item).textContent='优势 '+(adv>0?'+':'')+adv.toFixed(2)
+     item.classList.toggle('correct',good)
+    })
+   }
    if(el.id==='blend'){
     $('.mix-path',el).setAttribute('d',`M20 79 C100 ${result.y} 380 ${result.y} 460 79`)
     $('.spot',el).setAttribute('cy',result.mid)
@@ -354,7 +369,7 @@ function drawSearch(){
     return {a,sc}
   }).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.a)
  }else{
-  found=['guide/schedule/','rl/return/','generative/vla/','agents/skills/','guide/project/','references/'].map(u=>window.bookSearch.find(a=>a[0]===u)).filter(Boolean)
+  found=['guide/concepts/','guide/schedule/','agents/intro/','rl/reading/','generative/vla/','appendix/slides/'].map(u=>window.bookSearch.find(a=>a[0]===u)).filter(Boolean)
  }
  results.replaceChildren()
  if(!found.length){
@@ -407,4 +422,159 @@ for(const t of $$('.table-wrap table')){
  const heads=$$('thead th',t).map(th=>th.textContent.trim())
  $$('tbody tr',t).forEach(tr=>$$('td',tr).forEach((td,i)=>td.dataset.caption=heads[i]||''))
  t.classList.add('labelled')
+}
+/* A course page can open from the chapter, a concept or the deck controls. */
+const deckRoot=$('.deck'),viewer=$('#viewer')
+if(deckRoot){
+ const pages=JSON.parse(deckRoot.dataset.pages)
+ let index=0,touch=null
+ const modalDeck=()=>$('.deck',viewer)
+ function drawDeck(d){
+  const entry=pages[index],url=deckRoot.dataset.dir+entry.file
+  const img=$('.deck-img img',d)
+  img.alt=entry.name
+  img.src=url
+  $$('.deck-img,.deck-full',d).forEach(a=>a.href=url)
+  $('.deck-page',d).textContent=`第 ${entry.week} 周 · 第 ${entry.page} 页`
+  $('.deck-topic',d).textContent=entry.name
+  if(pages.length>1){
+   $('.deck-count',d).textContent=`${index+1} / ${pages.length}`
+   $$('[data-turn]',d).forEach(b=>b.disabled=index+Number(b.dataset.turn)<0||index+Number(b.dataset.turn)>=pages.length)
+  }
+ }
+ function turn(n){
+  if(n<0||n>=pages.length)return
+  index=n
+  drawDeck(deckRoot)
+  const d=modalDeck()
+  if(d)drawDeck(d)
+ }
+ function bindDeck(d){
+  $$('[data-turn]',d).forEach(b=>b.onclick=()=>turn(index+Number(b.dataset.turn)))
+  d.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key)||viewer.open)return
+   e.preventDefault()
+   turn(index+(e.key==='ArrowRight'?1:-1))
+  }
+  const cover=$('.deck-img',d)
+  cover.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
+  cover.addEventListener('touchend',e=>{
+   if(!touch)return
+   const p=e.changedTouches[0],dx=p.clientX-touch.clientX,dy=p.clientY-touch.clientY
+   if(Math.abs(dx)>50&&Math.abs(dx)>1.8*Math.abs(dy))turn(index+(dx<0?1:-1))
+   touch=null
+  },{passive:true})
+ }
+ function enlarge(e,n){
+  if(e.metaKey||e.ctrlKey||e.shiftKey||n<0)return
+  e.preventDefault()
+  turn(n)
+  const copy=deckRoot.cloneNode(true)
+  copy.removeAttribute('id')
+  const link=$('.deck-img',copy)
+  link.removeAttribute('aria-haspopup')
+  link.setAttribute('aria-label','新窗口打开课件原图')
+  $('img',link).loading='eager'
+  $('.view-content',viewer).replaceChildren(copy)
+  viewer.setAttribute('aria-label','AIAA5032 课件放大查看')
+  bindDeck(copy)
+  viewer.showModal()
+ }
+ viewer.addEventListener('keydown',e=>{
+  if(!modalDeck()||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  turn(index+(e.key==='ArrowRight'?1:-1))
+ })
+ viewer.addEventListener('close',()=>{
+  viewer.setAttribute('aria-label','图版放大查看')
+  $('.view-content',viewer).replaceChildren()
+ })
+ bindDeck(deckRoot)
+ $('.deck-img',deckRoot).onclick=e=>enlarge(e,index)
+ $$('.term-slide').forEach(a=>a.onclick=e=>enlarge(e,pages.findIndex(p=>p.file===a.dataset.slide)))
+}
+/* Course links and search may point into collapsed supplementary details. */
+function revealAnchor(){
+ const el=document.getElementById(location.hash.slice(1))
+ if(!el)return
+ const hidden=el.closest('details:not([open])')
+ if(hidden){hidden.open=true;el.scrollIntoView({block:'start'})}
+}
+addEventListener('hashchange',revealAnchor)
+revealAnchor()
+
+const checks=$$('[data-master]')
+if(checks.length){
+ const ticked=new Set(load('mastered',[]))
+ const remaining=$('#remaining')
+ function paintChecks(){
+  checks.forEach(el=>{
+   el.checked=ticked.has(el.dataset.master)
+   const row=el.closest('.term-row,.map-term')
+   row.classList.toggle('mastered',el.checked)
+   if(remaining)row.hidden=remaining.checked&&el.checked
+  })
+  if(!remaining)return
+  const core=$$('.map-term[data-core="true"] input')
+  $('[data-concept-progress]').textContent=`已掌握 ${core.filter(el=>el.checked).length} / ${core.length} 个必懂概念`
+  $$('.map-unit').forEach(section=>{
+   const all=$$('input',section)
+   const label=$('.map-count',section)
+   const required=$$('.map-term[data-core="true"] input',section)
+   const shown=required.length?required:all
+   label.textContent=`${required.length?'必懂':'选读'} ${shown.filter(el=>el.checked).length} / ${shown.length}`
+   const supp=$('details',section)
+   if(supp)supp.hidden=remaining.checked&&!$('.map-term:not([hidden])',supp)
+   section.hidden=remaining.checked&&all.every(el=>el.checked)
+  })
+ }
+ checks.forEach(el=>el.addEventListener('change',()=>{
+  if(el.checked)ticked.add(el.dataset.master);else ticked.delete(el.dataset.master)
+  keep('mastered',[...ticked]);paintChecks()
+ }))
+ remaining?.addEventListener('change',paintChecks)
+ addEventListener('pageshow',()=>{
+  const state=load('mastered',[]);ticked.clear();state.forEach(k=>ticked.add(k));paintChecks()
+ })
+ paintChecks()
+}
+/* Local four-cell task. A tool observes only when explicitly invoked. */
+const bench=$('#tools.tool-demo')
+if(bench){
+ const feed=$('.returns',bench),status=$('.lab-answer',bench)
+ let grip,water,known,success,calls
+ function draw(){
+  $$('.bench>div',bench).forEach((cell,i)=>{
+   $('.hand',cell).hidden=grip!==i+1
+   $('.bottle',cell).hidden=water!==i+1
+  })
+  $$('[data-op]',bench).forEach(b=>b.disabled=b.dataset.op!=='reset'&&(success||(b.dataset.op==='move'&&known===null)))
+ }
+ function reset(){
+  grip=1;water=2;known=null;success=false;calls=0
+  status.textContent='先定位，再移动夹爪。试试在移动和抓取之间挪走水瓶。'
+  feed.replaceChildren();draw()
+ }
+ function invoke(op){
+  if(op==='reset'){reset();return}
+  if(success)return
+  let code='',result=''
+  if(op==='locate'){
+   known=water;code='locate("水瓶")';result=`水瓶在第 ${known} 格。`
+  }else if(op==='move'&&known!==null){
+   grip=known;code=`move(${known})`;result=`夹爪已到第 ${grip} 格。`
+  }else if(op==='grasp'){
+   code='grasp()';success=water===grip
+   result=success?'水瓶随夹爪抬起，抓取成功。':'抓空了。夹爪没有拿到水瓶。'
+  }else if(op==='shift'){
+   water=water===2?4:2;code='外部干扰';result='有人挪动了水瓶。之前的定位记录没有更新。'
+  }else return
+  if(op!=='shift')calls++
+  const li=node('li');li.append(node('code',code),document.createTextNode('　'+result));feed.append(li)
+  feed.scrollTop=feed.scrollHeight
+  status.textContent=success?`任务完成，共调用工具 ${calls} 次。试试换一种顺序。`:`调用 ${calls} 次　·　最近定位　${known===null?'未知':'第 '+known+' 格'}　·　夹爪　第 ${grip} 格`
+  draw()
+ }
+ $$('[data-op]',bench).forEach(b=>b.onclick=()=>invoke(b.dataset.op))
+ reset()
 }

@@ -29,7 +29,7 @@ function refRow(r,u,full){
  ${r.jumps.length?`<div class="timestamps">${r.jumps.map(j=>`<a href="${esc(j.href)}"${external}>${icon('play',12)}<time>${j.time}</time> ${esc(j.label)}</a>`).join('')}</div>`:''}`
  return `<div class="entry" id="r${num(r.n)}" data-type="${r.kind}">
  <span class="rno">[${r.n}]</span>
- <div class="ref-text">${inner}${full?`<div class="backlinks">阅读位置　${r.used.map(p=>`<a href="${u}${p.path}/#cite-${num(r.n)}">${esc(p.number?'§'+p.number:p.title)}</a>`).join(' ')}</div>`:`<a class="goto-ref" href="${u}references/#r${num(r.n)}">查看全书引用 ${icon('arrow',13)}</a>`}</div></div>`
+ <div class="ref-text">${inner}${full?`<div class="backlinks">阅读位置　${r.used.map(p=>`<a href="${u}${p.path}/#cite-${num(r.n)}">${esc(p.number?'§'+p.number:p.title)}</a>`).join(' ')}</div>`:`<a class="goto-ref" href="${u}references/#r${num(r.n)}">查看引用位置 ${icon('arrow',13)}</a>`}</div></div>`
 }
 export function references(rs,u,whole=false){
  if(!rs.length)return ''
@@ -39,9 +39,9 @@ export function references(rs,u,whole=false){
  <div class="types" aria-label="资料类型">${['全部',...types].map((t,i)=>`<button data-filter="${t}" type="button" aria-pressed="${!i}">${t}</button>`).join('')}</div></div>
  <div class="results" role="status">共 ${rs.length} 项资料</div><div class="references allrefs">${rs.map(r=>refRow(r,u,true)).join('')}</div>`
  }
- return `<section class="bibsection"><h2 id="sources" class="sources-heading">本节参考资料 <small>${rs.length}</small>
- <a href="${u}references/">全部资料 ${icon('arrow',14)}</a></h2>
- <div class="references compact-refs">${rs.map(r=>refRow(r,u,false)).join('')}</div></section>`
+ return `<details id="sources" class="bibsection"><summary class="sources-heading">本节参考资料 <small>${rs.length} 项</small>${icon("down",16)}</summary>
+ <a href="${u}references/">全部资料 ${icon('arrow',14)}</a>
+ <div class="references compact-refs">${rs.map(r=>refRow(r,u,false)).join('')}</div></details>`
 }
 export function leadLinks(rs){
  const top=rs.find(r=>r.kind.endsWith('录像'))||rs.find(r=>r.kind==='论文')||rs[0]
@@ -64,17 +64,26 @@ export function video(f,u){
 export function calendar(){
  return `<div class="calendar" id="calendar"><div class="calhead"><label for="start">第一周起始日</label><input id="start" type="date" aria-label="第一周起始日" min="2000-01-01" max="2100-12-31"><button type="button" class="small-button" id="calcopy">${icon('link',15)}复制计划链接</button><button type="button" id="calclear" hidden>清除日期</button></div>
  <p id="calhint">可任选起始日，生成每周日期。分享链接只携带日期，不含个人进度。</p>
- <div class="calbar"><span>前七周 · 分章学习</span><span>后五周 · 个人项目</span></div>
+ <div class="calbar"><span>第 1–2 周 · 智能体</span><span>第 3–7 周 · 两章并行</span><span>第 8–12 周 · 个人项目</span></div>
  <div class="weeknav">${Array.from({length:12},(_,i)=>`<a href="#week-${i+1}" aria-label="转到第 ${i+1} 周" data-goto="${i+1}">${num(i+1)}</a>`).join('')}</div>
  <div class="calfoot"><span id="calstatus">已完成 0 / 12 周</span><a id="weekjump" href="#week-1">查看第 1 周 →</a></div>
  </div>`
 }
 export function lab(id){
- const title={retry:'重试能增加多少价值？',blend:'把两条路径逐点混合',softmax:'从词元分数到概率',saycan:'走近桌子，技能排序会改变吗？'}[id]
+ const title={clip:'概率比改变时，PPO 还鼓励继续更新吗？',entropy:'抓法的估值固定时，温度怎样影响选择？',group:'四个回答都正确，组内还能比较出优劣吗？',retry:'重试能增加多少价值？',blend:'把两条路径逐点混合',softmax:'从词元分数到概率',saycan:'走近桌子，技能排序会改变吗？'}[id]
  if(!title)throw Error('Unknown interactive example '+id)
  const range=(name,label,min,max,step,val)=>`<label class="range"><span>${label}</span><input type="range" name="${name}" min="${min}" max="${max}" step="${step}" value="${val}"><output>${val}</output></label>`
  const pair=(a,b)=>`<div class="pair"><div><span>${a}</span><div class="track"><i></i></div><b></b></div><div><span>${b}</span><div class="track"><i></i></div><b></b></div></div>`
  const field={
+ clip:`<div class="clip-curves">${[1,-1].map(a=>`<div><b>优势 A = ${a===1?'+1':'−1'}</b>
+ <svg viewBox="0 0 240 145" role="img" aria-label="优势为${a===1?'正，概率比大于 1.2 后得分不再增加':'负，概率比低于 0.8 时得分不再增加'}">
+ <path d="M20 10V116H220" class="xy"/><path class="cut" d="M70 12V116M170 12V116"/>
+ <path class="raw" d="${a===1?'M20 104L220 16':'M20 16L220 104'}"/>
+ <path class="objective" d="${a===1?'M20 104L170 38H220':'M20 38H70L220 104'}"/>
+ <g class="plot-text"><text x="70" y="135">0.8</text><text x="120" y="135">1.0</text><text x="170" y="135">1.2</text></g>
+ <circle class="clip-point" r="5" cx="120" cy="60"/></svg><div>截断后的目标值 <b class="clip-value"></b></div></div>`).join('')}</div>`+range('ratio','新旧概率比',.6,1.4,.01,1),
+ entropy:`<div class="lab-note">正抓的 Q 值为 0.70，侧抓为 0.60。这里只比较两种离散动作。</div>`+range('alpha','温度 α',0,.5,.01,.1)+pair('正抓概率','侧抓概率'),
+ group:`<div class="lab-note">同一道题，正确得 1 分，错误得 0 分。以四个分数总体的标准差做归一化。</div><div class="samples">${[1,2,3,4].map(n=>`<div><small>回答 ${n}</small><b></b><span></span></div>`).join('')}</div>`+range('correct','答对数量',0,4,1,2),
  retry:range('p','抓稳概率 p',.05,1,.05,.8)+range('gamma','折扣因子 γ',0,.99,.01,.9)+pair('只抓一次','允许重试'),
  softmax:range('cup','“杯”的分数',-5,5,.1,2)+range('bottle','“瓶”的分数',-5,5,.1,1)+range('offset','同时增加',0,10,1,0)+pair('预测“杯”','预测“瓶”'),
  saycan:range('can','抓取可行性',0,1,.05,.1)+pair('抓取可乐','走到桌边'),

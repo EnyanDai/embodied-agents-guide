@@ -1,0 +1,604 @@
+{
+  "agents/intro": [
+    {
+      "week": 4,
+      "page": 2,
+      "name": "智能体怎样感知环境、采取行动",
+      "file": "w04-002.jpg"
+    },
+    {
+      "week": 4,
+      "page": 4,
+      "name": "从配送任务辨认环境、传感器和执行器",
+      "file": "w04-004.jpg"
+    },
+    {
+      "week": 12,
+      "page": 86,
+      "name": "大模型如何调用感知与规划工具",
+      "file": "w12-086.jpg"
+    },
+    {
+      "week": 12,
+      "page": 87,
+      "name": "OpenArmX 接近、对准并抓取水瓶",
+      "file": "w12-087.jpg"
+    },
+    {
+      "week": 4,
+      "page": 11,
+      "name": "如何通过反馈改善决策",
+      "file": "w04-011.jpg"
+    }
+  ],
+  "agents/context": [
+    {
+      "week": 12,
+      "page": 54,
+      "name": "提示给出了哪些任务条件",
+      "file": "w12-054.jpg"
+    },
+    {
+      "week": 12,
+      "page": 56,
+      "name": "区分消息角色、示例与输出格式",
+      "file": "w12-056.jpg"
+    },
+    {
+      "week": 4,
+      "page": 9,
+      "name": "用内部状态记住暂时看不到的路况",
+      "file": "w04-009.jpg"
+    },
+    {
+      "week": 12,
+      "page": 39,
+      "name": "零样本、单样本与少样本提示",
+      "file": "w12-039.jpg"
+    },
+    {
+      "week": 12,
+      "page": 57,
+      "name": "上下文学习 · 从示例中识别任务",
+      "file": "w12-057.jpg"
+    },
+    {
+      "week": 12,
+      "page": 41,
+      "name": "对照上下文学习与微调",
+      "file": "w12-041.jpg"
+    }
+  ],
+  "agents/tools": [
+    {
+      "week": 4,
+      "page": 12,
+      "name": "智能体怎样调用地图工具",
+      "file": "w04-012.jpg"
+    },
+    {
+      "week": 12,
+      "page": 86,
+      "name": "从定位到运动规划，工具各自返回什么",
+      "file": "w12-086.jpg"
+    }
+  ],
+  "agents/loop": [
+    {
+      "week": 4,
+      "page": 13,
+      "name": "观察、规划、执行如何衔接",
+      "file": "w04-013.jpg"
+    },
+    {
+      "week": 4,
+      "page": 12,
+      "name": "新消息怎样影响下一步行动",
+      "file": "w04-012.jpg"
+    },
+    {
+      "week": 12,
+      "page": 58,
+      "name": "相关概念 · 思维链提示",
+      "file": "w12-058.jpg"
+    }
+  ],
+  "agents/skills": [
+    {
+      "week": 12,
+      "page": 76,
+      "name": "机器人如何把抓取目标和动作联系起来",
+      "file": "w12-076.jpg"
+    },
+    {
+      "week": 4,
+      "page": 10,
+      "name": "从目标与代价看动作选择",
+      "file": "w04-010.jpg"
+    }
+  ],
+  "agents/harness": [
+    {
+      "week": 12,
+      "page": 55,
+      "name": "从提示生成代码，再用测试结果修改代码",
+      "file": "w12-055.jpg"
+    }
+  ],
+  "rl/return": [
+    {
+      "week": 6,
+      "page": 14,
+      "name": "智能体、环境、动作和奖励",
+      "file": "w06-014.jpg"
+    },
+    {
+      "week": 6,
+      "page": 15,
+      "name": "沿一条轨迹区分奖励与回报",
+      "file": "w06-015.jpg"
+    },
+    {
+      "week": 6,
+      "page": 16,
+      "name": "策略选择动作，价值评价选择",
+      "file": "w06-016.jpg"
+    }
+  ],
+  "rl/mdp": [
+    {
+      "week": 5,
+      "page": 12,
+      "name": "从格子世界辨认状态和动作",
+      "file": "w05-012.jpg"
+    },
+    {
+      "week": 5,
+      "page": 14,
+      "name": "马尔可夫决策过程的要素",
+      "file": "w05-014.jpg"
+    },
+    {
+      "week": 5,
+      "page": 15,
+      "name": "下一步需要哪些历史信息",
+      "file": "w05-015.jpg"
+    },
+    {
+      "week": 5,
+      "page": 16,
+      "name": "策略如何决定动作",
+      "file": "w05-016.jpg"
+    },
+    {
+      "week": 5,
+      "page": 17,
+      "name": "转移后的即时奖励",
+      "file": "w05-017.jpg"
+    },
+    {
+      "week": 5,
+      "page": 39,
+      "name": "折扣因子的作用",
+      "file": "w05-039.jpg"
+    }
+  ],
+  "rl/planning": [
+    {
+      "week": 5,
+      "page": 39,
+      "name": "折扣怎样改变未来奖励的权重",
+      "file": "w05-039.jpg"
+    },
+    {
+      "week": 5,
+      "page": 40,
+      "name": "沿一条轨迹计算折扣回报",
+      "file": "w05-040.jpg"
+    },
+    {
+      "week": 5,
+      "page": 41,
+      "name": "把回报拆成眼前和未来两部分",
+      "file": "w05-041.jpg"
+    },
+    {
+      "week": 5,
+      "page": 50,
+      "name": "迷宫中的贝尔曼方程",
+      "file": "w05-050.jpg"
+    },
+    {
+      "week": 5,
+      "page": 68,
+      "name": "价值迭代",
+      "file": "w05-068.jpg"
+    },
+    {
+      "week": 5,
+      "page": 77,
+      "name": "策略迭代",
+      "file": "w05-077.jpg"
+    }
+  ],
+  "rl/learning": [
+    {
+      "week": 6,
+      "page": 18,
+      "name": "规划与学习需要的信息",
+      "file": "w06-018.jpg"
+    },
+    {
+      "week": 6,
+      "page": 19,
+      "name": "在线与离线强化学习",
+      "file": "w06-019.jpg"
+    },
+    {
+      "week": 6,
+      "page": 24,
+      "name": "是否学习环境模型",
+      "file": "w06-024.jpg"
+    },
+    {
+      "week": 6,
+      "page": 35,
+      "name": "蒙特卡洛如何评价策略",
+      "file": "w06-035.jpg"
+    },
+    {
+      "week": 6,
+      "page": 47,
+      "name": "时序差分的一步目标",
+      "file": "w06-047.jpg"
+    }
+  ],
+  "rl/decisions": [
+    {
+      "week": 6,
+      "page": 63,
+      "name": "动作价值 Q 的含义",
+      "file": "w06-063.jpg"
+    },
+    {
+      "week": 6,
+      "page": 67,
+      "name": "未知转移概率时如何做 Q 学习",
+      "file": "w06-067.jpg"
+    },
+    {
+      "week": 6,
+      "page": 81,
+      "name": "用 ε 贪心策略探索",
+      "file": "w06-081.jpg"
+    },
+    {
+      "week": 6,
+      "page": 87,
+      "name": "用神经网络预测动作价值",
+      "file": "w06-087.jpg"
+    },
+    {
+      "week": 6,
+      "page": 90,
+      "name": "经验如何存入和取出回放池",
+      "file": "w06-090.jpg"
+    },
+    {
+      "week": 6,
+      "page": 92,
+      "name": "目标网络在 DQN 中的作用",
+      "file": "w06-092.jpg"
+    }
+  ],
+  "rl/control": [
+    {
+      "week": 6,
+      "page": 107,
+      "name": "直接学习策略",
+      "file": "w06-107.jpg"
+    },
+    {
+      "week": 6,
+      "page": 123,
+      "name": "Actor 和 Critic 各自学什么",
+      "file": "w06-123.jpg"
+    },
+    {
+      "week": 6,
+      "page": 125,
+      "name": "优势与同一状态的平均表现",
+      "file": "w06-125.jpg"
+    },
+    {
+      "week": 6,
+      "page": 132,
+      "name": "让价值估计指导策略更新",
+      "file": "w06-132.jpg"
+    },
+    {
+      "week": 6,
+      "page": 111,
+      "name": "从分数到动作概率",
+      "file": "w06-111.jpg"
+    },
+    {
+      "week": 6,
+      "page": 117,
+      "name": "REINFORCE 的更新顺序",
+      "file": "w06-117.jpg"
+    }
+  ],
+  "rl/ppo": [
+    {
+      "week": 6,
+      "page": 146,
+      "name": "为什么要约束策略更新",
+      "file": "w06-146.jpg"
+    },
+    {
+      "week": 6,
+      "page": 147,
+      "name": "同一动作的新旧策略概率比",
+      "file": "w06-147.jpg"
+    },
+    {
+      "week": 6,
+      "page": 150,
+      "name": "优势的正负决定截断方向",
+      "file": "w06-150.jpg"
+    },
+    {
+      "week": 6,
+      "page": 151,
+      "name": "四种概率比和优势组合",
+      "file": "w06-151.jpg"
+    },
+    {
+      "week": 6,
+      "page": 152,
+      "name": "PPO-Clip 的五个步骤",
+      "file": "w06-152.jpg"
+    },
+    {
+      "week": 6,
+      "page": 158,
+      "name": "目标函数的平台与概率比的范围",
+      "file": "w06-158.jpg"
+    },
+    {
+      "week": 6,
+      "page": 143,
+      "name": "先修 · 组合不同步数的优势估计",
+      "file": "w06-143.jpg"
+    }
+  ],
+  "rl/sac": [
+    {
+      "week": 6,
+      "page": 90,
+      "name": "SAC 先修 · 经验回放",
+      "file": "w06-090.jpg"
+    },
+    {
+      "week": 6,
+      "page": 123,
+      "name": "SAC 先修 · 策略与价值网络",
+      "file": "w06-123.jpg"
+    },
+    {
+      "week": 6,
+      "page": 19,
+      "name": "SAC 先修 · 分清在线和离线数据",
+      "file": "w06-019.jpg"
+    }
+  ],
+  "rl/grpo": [
+    {
+      "week": 6,
+      "page": 166,
+      "name": "把词元看作动作",
+      "file": "w06-166.jpg"
+    },
+    {
+      "week": 6,
+      "page": 169,
+      "name": "比较 PPO 和 GRPO 的优势估计",
+      "file": "w06-169.jpg"
+    },
+    {
+      "week": 6,
+      "page": 170,
+      "name": "同一个问题的四个回答",
+      "file": "w06-170.jpg"
+    },
+    {
+      "week": 6,
+      "page": 171,
+      "name": "计算组内相对优势",
+      "file": "w06-171.jpg"
+    },
+    {
+      "week": 6,
+      "page": 172,
+      "name": "回答的得分怎样作用于多个词元",
+      "file": "w06-172.jpg"
+    },
+    {
+      "week": 6,
+      "page": 173,
+      "name": "GRPO 的训练过程",
+      "file": "w06-173.jpg"
+    },
+    {
+      "week": 6,
+      "page": 167,
+      "name": "反馈来自偏好还是可验证的结果",
+      "file": "w06-167.jpg"
+    }
+  ],
+  "rl/models": [
+    {
+      "week": 6,
+      "page": 28,
+      "name": "先修 · 从经验中学习模型",
+      "file": "w06-028.jpg"
+    },
+    {
+      "week": 6,
+      "page": 31,
+      "name": "如何预测下一状态",
+      "file": "w06-031.jpg"
+    },
+    {
+      "week": 6,
+      "page": 32,
+      "name": "先预测，再行动",
+      "file": "w06-032.jpg"
+    }
+  ],
+  "generative/attention": [
+    {
+      "week": 10,
+      "page": 77,
+      "name": "图像描述中的注意力",
+      "file": "w10-077.jpg"
+    },
+    {
+      "week": 10,
+      "page": 94,
+      "name": "查询、键、值各自做什么",
+      "file": "w10-094.jpg"
+    },
+    {
+      "week": 10,
+      "page": 101,
+      "name": "注意力权重与加权求和",
+      "file": "w10-101.jpg"
+    },
+    {
+      "week": 10,
+      "page": 102,
+      "name": "矩阵形式的注意力计算",
+      "file": "w10-102.jpg"
+    }
+  ],
+  "generative/transformer": [
+    {
+      "week": 10,
+      "page": 114,
+      "name": "Transformer 的整体结构",
+      "file": "w10-114.jpg"
+    },
+    {
+      "week": 10,
+      "page": 109,
+      "name": "多头注意力",
+      "file": "w10-109.jpg"
+    },
+    {
+      "week": 10,
+      "page": 116,
+      "name": "因果掩码怎样挡住未来词元",
+      "file": "w10-116.jpg"
+    },
+    {
+      "week": 10,
+      "page": 118,
+      "name": "解码器的交叉注意力",
+      "file": "w10-118.jpg"
+    },
+    {
+      "week": 10,
+      "page": 115,
+      "name": "前馈网络、残差与归一化",
+      "file": "w10-115.jpg"
+    }
+  ],
+  "generative/language": [
+    {
+      "week": 12,
+      "page": 5,
+      "name": "语言模型给序列赋予概率",
+      "file": "w12-005.jpg"
+    },
+    {
+      "week": 12,
+      "page": 6,
+      "name": "从下一个词元到整句概率",
+      "file": "w12-006.jpg"
+    },
+    {
+      "week": 12,
+      "page": 13,
+      "name": "把采样结果放回序列继续生成",
+      "file": "w12-013.jpg"
+    },
+    {
+      "week": 12,
+      "page": 17,
+      "name": "训练怎样并行，生成怎样逐步进行",
+      "file": "w12-017.jpg"
+    }
+  ],
+  "generative/diffusion": [
+    {
+      "week": 11,
+      "page": 131,
+      "name": "迭代去噪如何生成图像",
+      "file": "w11-131.jpg"
+    },
+    {
+      "week": 11,
+      "page": 132,
+      "name": "前向加噪与反向去噪",
+      "file": "w11-132.jpg"
+    },
+    {
+      "week": 11,
+      "page": 138,
+      "name": "模型要预测哪一份噪声",
+      "file": "w11-138.jpg"
+    },
+    {
+      "week": 11,
+      "page": 155,
+      "name": "训练过程和实际生成的区别",
+      "file": "w11-155.jpg"
+    }
+  ],
+  "generative/vla": [
+    {
+      "week": 12,
+      "page": 78,
+      "name": "OpenVLA 怎样把图像和指令变成动作",
+      "file": "w12-078.jpg"
+    },
+    {
+      "week": 12,
+      "page": 81,
+      "name": "训练数据怎样影响泛化",
+      "file": "w12-081.jpg"
+    },
+    {
+      "week": 12,
+      "page": 82,
+      "name": "π₀.₅ 的模型结构",
+      "file": "w12-082.jpg"
+    }
+  ],
+  "generative/policy": [
+    {
+      "week": 11,
+      "page": 154,
+      "name": "条件扩散与多条生成轨迹",
+      "file": "w11-154.jpg"
+    },
+    {
+      "week": 11,
+      "page": 157,
+      "name": "条件信息如何参与去噪",
+      "file": "w11-157.jpg"
+    }
+  ]
+}

@@ -1,49 +1,34 @@
-# 课程与文献导读
+# 算法对照与课程导读
 
-抓瓶时，你会在什么时候允许重试？用三周回答它，先评价一套固定抓法，再比较两个动作，最后检查训练得分能否反映任务结果。每行选一条主线，遇到困难再补读同一行的材料。
+对照三个算法，追踪一条经验从采集到更新策略的过程。
 
-## 三周阅读次序
-
-| 周次与概念 | 先看或先读 | 看完回到抓瓶例子 | 按需补读 |
+| 算法 | 经验从哪里来？ | 怎样评价？ | 如何更新策略？ |
 | --- | --- | --- | --- |
-| 第 1 周 · MRP、回报 | 上海交大第 3 讲 I[1](../references.md#r01)，再读《动手学强化学习》§3.3[4](../references.md#r04) | 固定抓法，解释为何失败后要再等两步才能得分。 | 北大 11.3[2](../references.md#r02)，西湖第 1、2 课[3](../references.md#r03)，CS234 第 2 讲录像[5](../references.md#r05) |
-| 第 2 周 · MDP、动作价值 | 浙大 10.2–10.3[7](../references.md#r07)，交大第 6 讲 I[8](../references.md#r08) | 手算一次成功、一次失败后的 Q 值，区分训练和评测。 | CS188 §5.3.3[9](../references.md#r09)，CS234 第 4 讲讲义[6](../references.md#r06) |
-| 第 3 周 · 奖励与控制 | 看 Eureka 图 2[12](../references.md#r12)，选看 CS224R 奖励学习录像[13](../references.md#r13) | 列出一个得分很高却没拿稳瓶子的例子，另写一条独立验收标准。 | QT-Opt 图 4[11](../references.md#r11)，CS285 第 5–6 讲[10](../references.md#r10) |
+| [PPO-Clip](./ppo.md) | 用最近一版策略采集轨迹，在这批数据上更新几轮 | 常用评论家估计状态价值，作为计算优势的基线 | 按优势增减动作概率，用截断减弱过大变化的激励。[67](../references.md#r67) |
+| [SAC](./sac.md) | 从回放池抽取不同时期的交互记录 | 用两个 Q 网络估计动作价值，取较小值缓解高估 | 兼顾较高的动作价值和策略熵。[97](../references.md#r97) |
+| [GRPO](./grpo.md) | 用同一版模型为同一道题生成一组回答 | 按结果评分时，用组内得分估计相对优势 | 逐词元计算截断目标，原论文另加 KL 散度惩罚。[100](../references.md#r100) |
 
-## 论文先读哪一部分
+**自检**　PPO 和 SAC 都能多次使用一条经验，为什么只有后者通常保留多轮旧数据？GRPO 省去了价值网络，为什么还需要给回答打分？
 
-**先读 Eureka[12](../references.md#r12)。** 把图 2 中的箭头翻译成三个问题。语言模型拿到了哪些信息？强化学习程序在哪一步运行？哪一项指标用来挑选下一轮的奖励？读到能自己画出这三个角色即可。做 A2 时再核对算法 1 和评测条件。
+## 先修概念与课程
 
-**选读 QT-Opt[11](../references.md#r11)。** 先找一段物体在夹爪闭合前改变位置的画面。再读价值函数的输入，最后核对测试时物体是否放回。它回答的是动作如何随新观测改变，与设计奖励是两个不同问题。
+第 3–7 周与[第 3 章同步学习](../guide/schedule.md)。从智能体、MDP 和价值函数读起，再看策略梯度与 Actor–Critic。遇到不熟悉的概念，从对应行选一项材料即可。
 
-## 对照讲义逐页读
+| 问题 | 课程录像 | 课件或原文 |
+| --- | --- | --- |
+| [谁在做决定？](./return.md) | 上交第 1 讲 I[54](../references.md#r54)，CS234 第 1 讲 23:02[55](../references.md#r55) | 第 32–36 页[6](../references.md#r06) |
+| [任务怎样写成 MDP？](./mdp.md) | 上交第 3 讲 I[1](../references.md#r01) | CS234 第 2 讲第 8–12 页[56](../references.md#r56) |
+| [如何评价和改进策略？](./planning.md) | 西湖大学第 2 课[3](../references.md#r03)，CS234 第 2 讲 23:19[5](../references.md#r05) | 第 19–21、33–34 页[56](../references.md#r56) |
+| [只有交互记录怎么办？](./learning.md) | CS234 第 3 讲 15:27、39:40[57](../references.md#r57) | 第 10–13、31–34 页[58](../references.md#r58) |
+| [Q 表怎样变成网络？](./decisions.md) | 上交第 6、9 讲[8](../references.md#r08)[74](../references.md#r74)，CS224R 第 6 讲 33:50[61](../references.md#r61) | CS234 第 4 讲第 35–36、63–66 页[60](../references.md#r60) |
+| [怎样直接优化策略？](./control.md) | CS224R 第 3、4 讲[62](../references.md#r62)[63](../references.md#r63) | 策略梯度[75](../references.md#r75)，优势估计[64](../references.md#r64) |
+| [PPO 为什么截断？](./ppo.md) | CS224R 第 5 讲 31:34[65](../references.md#r65) | 第 12–14 页[66](../references.md#r66)，论文图 1[67](../references.md#r67) |
+| [SAC 怎样复用旧经验？](./sac.md) | CS224R 第 5 讲 47:42、1:04:34[95](../references.md#r95) | 第 23–25、30 页[96](../references.md#r96)，算法 1[97](../references.md#r97)，中文第 14 章[98](../references.md#r98) |
+| [GRPO 和 PPO 有何不同？](./grpo.md) | CME295 第 4 讲 1:07:29、1:09:42[99](../references.md#r99) | DeepSeekMath 图 4、算法 1[100](../references.md#r100) |
+| [能用预测来训练吗？](./models.md) | 上交第 11 讲 I[72](../references.md#r72)，CS224R 第 11 讲 20:05[69](../references.md#r69) | 世界模型讲义第 10、12–14 页[70](../references.md#r70)，SuperMimic 图 2[12](../references.md#r12) |
 
-需要核对贝尔曼方程时，可查赵世钰的教材与配套资源[50](../references.md#r50)。下面按 PDF 页码定位推导。第一次学习每周完成上表的一行即可。CS234 的录像[5](../references.md#r05)与讲义[6](../references.md#r06)来自不同学期。
+## 按需补读
 
-在斯坦福大学的[CS234](https://web.stanford.edu/class/cs234/modules.html) 课上，Emma Brunskill 用火星车的行驶路线讲解序贯决策。车走到哪一格，与夹爪是否已对准水瓶，都可以用状态表示。第一次读讲义时，可以把火星车的转移图和[图 1.2](../rl/return.md#fig-1-2) 并排放在一起。
+**从决策到学习**　中文可查浙大 10.2–10.3[7](../references.md#r07) 或《动手学强化学习》第 3、12 章[4](../references.md#r04)[68](../references.md#r68)。核对记号时查赵世钰教材第 1–2 章[50](../references.md#r50) 和伯克利 CS188 的折扣与探索[9](../references.md#r09)。
 
-### 一　固定策略下的回报
-
-第 1 讲[第 48–52 页](https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf#page=48)从马尔可夫链引入奖励，[第 53–57 页](https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf#page=53)给出回报、折扣和贝尔曼方程。注意讲义用 $r_t$ 记当前奖励，本书用 $R_{t+1}$。把一次滑落、一次接近和一次成功依次写出，两种下标都应得到回报 $0.81$。若不熟悉加权平均，先读斯坦福 CS109 的[随机变量](https://chrispiech.github.io/probabilityForComputerScientists/en/part2/rvs/)和[期望](https://chrispiech.github.io/probabilityForComputerScientists/en/part2/expectation/)。
-
-### 二　从状态到动作
-
-第 2 讲[第 8–12 页](https://web.stanford.edu/class/cs234/slides/lecture2pre.pdf#page=8)给火星车加入动作。策略固定后，就可以用第 1.1 节的方法计算价值。再看[第 20–21 页](https://web.stanford.edu/class/cs234/slides/lecture2pre.pdf#page=20)，分别用“已经对准”和“已经对准，先调手腕”解释 $V$ 与 $Q$。关于时间代价，参读伯克利 CS188 [第 4.1.1 节](https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/markov-decision-processes.html#411-finite-horizons-and-discounting)。
-
-### 三　从尝试中学习
-
-第 3 讲介绍两种估计方法。[第 10–13 页](https://web.stanford.edu/class/cs234/slides/lecture3pre.pdf#page=10)的蒙特卡洛方法等一次试验结束后再计算回报，[第 32–34 页](https://web.stanford.edu/class/cs234/slides/lecture3pre.pdf#page=32)的时序差分方法每走一步就能更新估计。第 4 讲[第 35–36 页](https://web.stanford.edu/class/cs234/slides/lecture4pre.pdf#page=35)把这一思路用于动作选择。照[式（1.5）](../rl/decisions.md#eq-1-5) 更新一次，再读伯克利 CS188 的[Q-learning](https://inst.eecs.berkeley.edu/~cs188/textbook/rl/mfl.html#533-q-learning) 与[探索策略](https://inst.eecs.berkeley.edu/~cs188/textbook/rl/eae.html#541-varepsilon-greedy-policies)。至此可以开始[选题 A1](../rl/projects.md#a1)。
-
-### 四　奖励与评测
-
-斯坦福 CS224R 第 8 讲[第 12–15 页](https://cs224r.stanford.edu/slides/08_cs224r_reward_learning_2026.pdf#page=12)展示了策略如何利用目标分类器的误差。对照[表 1.1](../rl/rewards.md#table-1-1)，再读 Eureka 的[图 2](https://arxiv.org/pdf/2310.12931#page=2)和[算法 1](https://arxiv.org/pdf/2310.12931#page=4)，分清谁提出奖励、谁训练策略、谁评判结果。[第 4.1、4.2 节](https://arxiv.org/pdf/2310.12931#page=6)给出了比较条件。
-
-### 选读　连续控制
-
-伯克利 CS285 [第 5 讲第 3–7 页](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/slides/lec-5.pdf#page=3)与[第 6 讲第 4–6 页](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/slides/lec-6.pdf#page=4)介绍策略梯度与演员–评论家方法。读 QT-Opt 时，先看[图 4](https://arxiv.org/pdf/1806.10293#page=8)中的动作，再看[第 4.1 节](https://arxiv.org/pdf/1806.10293#page=4)和[表 1](https://arxiv.org/pdf/1806.10293#page=7)，区别每次抓后放回物体与逐次清空料箱两种测试。
-
-从火星车回到机械臂时，还要多考虑一个条件。火星车在相邻格子之间移动，夹爪却可以在一段连续距离内停下。若准备做[选题 A1](../rl/projects.md#a1)，可对照 CS234 第 4 讲[第 57–59 页](https://web.stanford.edu/class/cs234/slides/lecture4pre.pdf#page=57)，比较用表格和用函数表示动作价值各自需要哪些数据。
-
-## 章末练习
-
-先录下“触碰后立刻离开”和“晚一步到达并停稳”两条轨迹。请同伴分别按两项标准排序，再找一个会改变排序的条件。这两条记录可直接带进 [A2](../rl/projects.md#a2)。
+**从算法到实验**　先看伯克利 CS285 第 5、6 讲[10](../references.md#r10)，分清策略与价值估计。准备做奖励设计时，再对照斯坦福第 8 讲录像[13](../references.md#r13)和讲义[14](../references.md#r14)，找出高分却没完成任务的反例。

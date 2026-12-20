@@ -39,7 +39,7 @@ export function header(u){
 <button type="button" class="btn menu-button" id="openmenu" aria-controls="sidebar" aria-expanded="false" aria-label="打开目录">${icon('menu',22)}</button>
 <a class="brand" href="${u}"><img src="${u}assets/mark.svg" alt="" width="38" height="35"><span>${name}</span></a>
 <span class="brand-sub">${subtitle}</span>
-<button class="search-open" type="button" aria-label="搜索全书" aria-haspopup="dialog">${icon('search',17)}<span>搜索全书</span><kbd>/</kbd></button>
+<button class="search-open" type="button" aria-label="搜索指南" aria-haspopup="dialog">${icon('search',17)}<span>搜索指南</span><kbd>/</kbd></button>
 <nav class="navtop" aria-label="常用链接">
 <a href="${u}guide/schedule/" class="top-planner">${icon('calendar',17)}学习计划</a>
 <a href="${repo}/discussions"${external} aria-label="GitHub 讨论区">${icon('chat',18)}<span>讨论区</span></a>
@@ -48,18 +48,19 @@ export function header(u){
 }
 export function sidebar(u,p,groups){
  const li=(q,ic='')=>`<a class="navitem${q.path===p.path?' here':''}" ${q.path===p.path?'aria-current="page" ':''}href="${urlFor(u,q.path)}" data-key="${q.path}">${q.number?`<span class="navno">${q.number}</span>`:ic?icon(ic,16):''}<span>${q.short||q.title}</span>${q.number?icon('check',13):''}</a>`
+ const count=groups.flatMap(g=>g.pages).filter(p=>p.number).length
  const lists=groups.map((g,i)=>{
-   if(!i)return `<div class="firstlinks">${li({path:'index',title:'学习首页'},'book')}${li(g.pages[0],'calendar')}${li(g.pages[1],'page')}</div>`
+   if(!i)return `<div class="firstlinks">${li({path:'index',title:'学习首页'},'book')}${g.pages.map(q=>li(q,q.path==='guide/schedule'?'calendar':q.path==='guide/concepts'?'list':'page')).join('')}</div>`
    return `<details data-group="${g.name}" open><summary>${g.number?`<span>${cnChap(g.number)}</span>`:''}${g.title}${icon('down',15)}</summary>${g.pages.map(q=>li(q)).join('')}</details>`
  }).join('')
- return `<div class="navmask" hidden></div><aside id="sidebar" class="sidebar"><div class="side-title"><span>全书目录</span><button type="button" class="btn menu-close" aria-label="关闭目录">${icon('close')}</button><button type="button" class="foldall" title="展开或收起章目录" aria-expanded="true">收起</button></div><nav aria-label="全书目录">${lists}</nav><div class="nav-progress"><div><span>本机阅读进度</span><span data-progress>0 / 18</span></div><progress value="0" max="18" aria-label="本机阅读进度"></progress></div></aside>`
+ return `<div class="navmask" hidden></div><aside id="sidebar" class="sidebar"><div class="side-title"><span>学习目录</span><button type="button" class="btn menu-close" aria-label="关闭目录">${icon('close')}</button><button type="button" class="foldall" title="展开或收起章目录" aria-expanded="true">收起</button></div><nav aria-label="学习目录">${lists}</nav><div class="nav-progress"><div><span>本机阅读进度</span><span data-progress>0 / ${count}</span></div><progress value="0" max="${count}" aria-label="本机阅读进度"></progress></div></aside>`
 }
 export function foot(u){
  return `<footer class="foot"><span>具身智能体　·　本科生项目学习指南</span><a href="${u}guide/contribute/">参与修订</a><a href="${u}appendix/media/">素材出处</a><a class="offline-book" href="${u}embodied-agents-offline.zip" download>下载离线版</a></footer>`
 }
 export function dialogs(u){
   const close=`<button type="button" class="btn dismiss" aria-label="关闭">${icon('close',20)}</button>`
-  return `<dialog id="searchbox" aria-label="搜索全书"><div class="search-head">${icon('search',21)}<input type="search" name="q" aria-label="章节、概念和参考资料" placeholder="搜索章节、概念或参考资料…" autocomplete="off">${close}</div><div class="search-body"></div><div class="search-help">↑ ↓ 选择　↵ 打开　Esc 关闭</div></dialog>
+  return `<dialog id="searchbox" aria-label="搜索指南"><div class="search-head">${icon('search',21)}<input type="search" name="q" aria-label="章节、概念和参考资料" placeholder="搜索章节、概念或参考资料…" autocomplete="off">${close}</div><div class="search-body"></div><div class="search-help">↑ ↓ 选择　↵ 打开　Esc 关闭</div></dialog>
 <dialog id="referencebox" aria-label="资料详情">${close}<div class="ref-body"></div></dialog>
 <dialog id="viewer" aria-label="图版放大查看">${close}<div class="view-content"></div></dialog>
 <div class="toast" role="status" aria-live="polite"></div>`
@@ -88,24 +89,24 @@ export function home(u,groups,raw){
  const chapters=groups.filter(x=>x.number)
  const desc=raw.trim().split('\n\n')[4]
  const teasers=[
- ['01-openarmx.jpg','机器人怎样学会抓稳一瓶水？','1–3','价值估计、动作选择与奖励设计'],
- ['pink.png','只换一个颜色词，夹爪会伸向哪里？','4–5','词元、视觉语言动作模型与扩散策略'],
- ['im-002.jpg','抓取失败后，哪些步骤需要重做？','6–7','工具调用、技能选择与执行反馈']]
+ ['01-openarmx.jpg','瓶子被挪走，机器人下一步做什么？','1–2','提示、工具调用、执行循环、技能与运行框架'],
+ ['02-supermimic.jpg','机器人怎样从一次次尝试中改进动作？','3–7','从 MDP、奖励与价值到 PPO、SAC 和 GRPO'],
+ ['pink.png','一句“拿蓝杯”怎样变成机械臂动作？','3–7','注意力、自回归、扩散与视觉语言动作模型']]
  return `<section class="cover"><div class="intro">
  <div class="kicker">中国科学技术大学极客中心</div>
  <h1>具身智能体</h1><div lang="en" class="en-title">Embodied Agents</div>
  <div class="byline"><b>戴恩炎</b> 编<span>香港科技大学（广州）人工智能学域</span></div>
  <div class="cta"><a class="primary" data-resume href="${u}guide/preface/"><span>开始阅读</span>${icon('arrow',18)}</a><a class="secondary" href="${u}guide/schedule/">${icon('calendar',17)}十二周学习计划</a></div>
  </div>
- <figure class="cover-art"><a href="${u}generative/policy/#blend" aria-label="进入第 2.4 节，试着改变两条轨迹的混合比例"><div class="plot"><img src="${u}media/frontispiece.png" width="1750" height="770" alt="从同一起点到终点，蓝色与赭色两组轨迹从上下两侧绕开圆形障碍"><svg viewBox="0 0 382 168" aria-hidden="true"><path class="mean-line" d="M7 84H375" stroke-dasharray="4 3"/><circle class="runner" r="3" cx="7" cy="84"/></svg></div>
- <figcaption><span>§ 2.4</span> 为什么平均轨迹会撞上障碍物？${icon('out',14)}</figcaption></a></figure>
+ <figure class="cover-art"><a href="${u}generative/policy/#blend" aria-label="进入第 3.6 节，试着改变两条轨迹的混合比例"><div class="plot"><img src="${u}media/frontispiece.png" width="1750" height="770" alt="从同一起点到终点，蓝色与赭色两组轨迹从上下两侧绕开圆形障碍"><svg viewBox="0 0 382 168" aria-hidden="true"><path class="mean-line" d="M7 84H375" stroke-dasharray="4 3"/><circle class="runner" r="3" cx="7" cy="84"/></svg></div>
+ <figcaption><span>§ 3.6</span> 为什么平均轨迹会撞上障碍物？${icon('out',14)}</figcaption></a></figure>
  </section>
  <section class="sections"><div class="heading"><h2>三章导读</h2><a href="${u}appendix/media/">${icon('video',17)}六段案例录像 ${icon('arrow',16)}</a></div>
- <p class="home-deck">${esc(desc)}</p>
+ <p class="home-deck">${esc(desc)}</p><div class="home-tools"><a href="${u}guide/concepts/">${icon('list',17)}必懂概念清单 ${icon('arrow',15)}</a><a href="${u}appendix/slides/">${icon('page',17)}AIAA5032 原课件 ${icon('arrow',15)}</a></div>
  <div class="chapters">${chapters.map((g,i)=>{
    const [img,q,w,description]=teasers[i],start=urlFor(u,g.pages[0].path)
-   return `<section><a class="teaser" href="${start}"><div class="teaser-media"><img src="${u}media/${img}" alt="${['OpenArmX 抓瓶','OpenVLA 拿起粉色杯子','机械臂抓起可乐'][i]}"></div><div class="meta">第 ${w} 周</div><h3><span>${cnChap(i+1)}</span>${g.title}${icon('arrow')}</h3><p>${q}</p></a><div class="minor">${description}</div>
-   <div class="sublinks"><a href="${urlFor(u,g.pages[4].path)}">课程与文献</a><a href="${urlFor(u,g.pages[5].path)}">研究选题</a></div></section>`
+   return `<section><a class="teaser" href="${start}"><div class="teaser-media"><img src="${u}media/${img}" alt="${['OpenArmX 抓瓶','SuperMimic 人形机器人动作跟踪','OpenVLA 拿起粉色杯子'][i]}"></div><div class="meta">第 ${w} 周</div><h3><span>${cnChap(i+1)}</span>${g.title}${icon('arrow')}</h3><p>${q}</p></a><div class="minor">${description}</div>
+   <div class="sublinks"><a href="${urlFor(u,g.pages.find(p=>p.path.endsWith('/reading')).path)}">课程与文献</a><a href="${urlFor(u,g.pages.find(p=>p.path.endsWith('/projects')).path)}">研究选题</a></div></section>`
  }).join('')}</div></section>
  <section class="project-home"><div class="heading"><h2>个人研究项目</h2><span>第 8–12 周</span></div>
  <p>选一个问题，在相同条件下比较两种方法。用一段演示、一张对照表和一个失败案例，说明你发现了什么。</p>

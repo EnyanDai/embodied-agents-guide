@@ -3,10 +3,32 @@ export function scores(id,v){
  const pct=n=>(100*n).toFixed(1)+'%'
  const f=n=>n.toFixed(3)
  switch(id){
+  case 'clip':{
+   const r=v.ratio
+   // Two individual PPO-Clip terms with fixed A=+1 and A=-1 and epsilon=.2.
+   const values=[Math.min(r,1.2),-Math.max(r,.8)]
+   const detail=r>1.2?'正优势的目标值停在 1.2，继续增大概率比没有额外收益。':
+    r<.8?'负优势的目标值停在 −0.8，继续减小概率比没有额外收益。':
+    '截断范围内，两条曲线随概率比向相反方向变化。'
+   return {values,message:`旧策略侧抓概率 0.40，新策略为 ${(.4*r).toFixed(3)}。${detail}`}
+  }
+  case 'entropy':{
+   const a=v.alpha
+   // The exact Gibbs optimum for two fixed Q values. The zero-temperature
+   // limit is deterministic because the two actions have distinct values.
+   const p=a===0?1:1/(1+Math.exp(-.10/a))
+   return {values:[p,1-p],message:!a?'只比较 Q 值时，正抓得分较高，策略总选正抓。':`正抓概率是 ${pct(p)}。温度增大时，策略会更常尝试估值略低的侧抓。`}
+  }
+  case 'group':{
+   const mean=v.correct/4,sd=Math.sqrt(mean*(1-mean))
+   const values=Array.from({length:4},(_,i)=>sd?((i<v.correct?1:0)-mean)/sd:0)
+   return {values,mean,sd,message:`均值 ${mean.toFixed(2)}，标准差 ${sd.toFixed(2)}。`+
+    (sd?'答对的高于组内平均，答错的低于组内平均。':'得分全部相同，组内没有相对信号。此处把相对优势记为 0，避免除以零。')}
+  }
   case 'retry':{
    const {p,gamma}=v
    const value=p/(1-(1-p)*gamma**2)
-   return {values:[p,value],message:`一次滑落后，要再用两步回到对准状态。折扣后的重试收益为 ${f(value-p)}，因此 V(B) = ${f(value)}。`}
+   return {values:[p,value],message:`从抓取滑落到再次对准，B → A → B 共两步。折扣后的重试收益为 ${f(value-p)}，因此 V(B) = ${f(value)}。`}
   }
   case 'softmax':{
    // A shared offset cancels analytically, including for large scores.

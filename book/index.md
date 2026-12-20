@@ -6,6 +6,6 @@
 
 中国科学技术大学极客中心
 
-训练时，语言模型可以帮机器人设计奖励。执行时，它还能根据现场反馈调用已经学会的技能。用七周弄清这两种协作，再用五周独立做一个项目。
+第一章从抓取任务认识具身智能体。第二、三章是并行阅读的基础参考，分别介绍强化学习和生成式模型。第 8 周起，选一个问题做自己的项目。
 
-[学习计划](guide/schedule.md) · [前言](guide/preface.md) · [强化学习](rl/return.md) · [生成式模型](generative/language.md) · [智能体](agents/loop.md) · [个人项目指南](guide/project.md) · [参考资料](references.md)
+[前言](guide/preface.md) · [十二周学习计划](guide/schedule.md) · [必懂概念](guide/concepts.md) · [AIAA5032 课件](appendix/slides.md) · [智能体](agents/intro.md) · [强化学习](rl/return.md) · [生成式模型](generative/attention.md) · [个人项目指南](guide/project.md) · [参考资料](references.md)

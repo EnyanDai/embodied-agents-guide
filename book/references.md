@@ -1,6 +1,6 @@
 # 参考资料
 
-按正文中的编号查找录像、慕课、讲义和论文。课程录像可以直接进入对应讲次，慕课需按章查找，部分平台要求登录或选课。不同学期的录像和讲义按主题配对，页码按 PDF 文件顺序计。
+按编号、关键词或资料类型查找。录像附有讲次或时间点。部分慕课需登录选课，英文录像可能受网络限制。公开讲义的页码按 PDF 顺序，AIAA5032 课件按原页页码。
 
 <a name="r01"></a>
 
@@ -18,7 +18,7 @@
 北京大学 · 王文敏 · 中国大学 MOOC\
 11.3 强化学习，2.2–2.4 智能体
 
-第 1 周读 11.3 的强化学习框架。第 6 周回到第 2 章，依次看理性智能体、任务环境和智能体结构。
+第 1 周先看 2.2–2.4 的智能体、任务环境和结构。进入第二章时看 11.3，分清观测、动作与奖励。
 
 <a name="r03"></a>
 
@@ -36,7 +36,7 @@
 张伟楠、沈键、俞勇 · 中文在线版\
 第 3 章 §3.3–3.4
 
-先写出固定抓法的状态转移，翻到下一节再加入“调手腕”这一动作。
+先从 §3.4 的决策过程找出动作，再回到 §3.3。固定策略后，哪些转移概率可以合并？
 
 <a name="r05"></a>
 
@@ -45,18 +45,18 @@
 Stanford University · Emma Brunskill · 2019 冬季\
 Lecture 2 · 1:13:36 · 策略评价与改进
 
-第 1 周从 13:05 看到 23:19，标出状态、奖励和折扣。第 2 周再看策略迭代，比较改变第一步动作的收益。
+第 3 周看状态、奖励和折扣。第 4 周从 23:19 看贝尔曼方程，想深入时再看策略迭代。
 
 [13:05 马尔可夫奖励过程](https://www.youtube.com/watch?v=E3f2Camj0Is&t=785s) · [14:37 回报与价值](https://www.youtube.com/watch?v=E3f2Camj0Is&t=877s) · [16:32 折扣因子](https://www.youtube.com/watch?v=E3f2Camj0Is&t=992s) · [23:19 贝尔曼方程](https://www.youtube.com/watch?v=E3f2Camj0Is&t=1399s) · [50:48 策略迭代](https://www.youtube.com/watch?v=E3f2Camj0Is&t=3048s)
 
 <a name="r06"></a>
 
-## 06 · 讲义 · [CS234 · Reinforcement Learning](https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf#page=48)
+## 06 · 讲义 · [CS234 · Reinforcement Learning](https://web.stanford.edu/class/cs234/slides/lecture1pre.pdf#page=34)
 
 Stanford University · 2026 冬季\
-第 1 讲第 48–57 页，第 2–4 讲选读
+第 1 讲，第 30–36、48–57、60 页
 
-先用火星车读懂回报和状态价值，再读时序差分与 Q 学习。各页的直达链接见 §1.5。
+先看智能体和环境怎样交互，再用火星车的例子区分回报与状态价值。
 
 <a name="r07"></a>
 
@@ -83,7 +83,7 @@ Stanford University · 2026 冬季\
 University of California, Berkeley · 在线教材\
 §1.1，§4.1.1，§5.3.3，§5.4.1
 
-按需查智能体、折扣、Q-learning 和探索。内部小节直达链接见 §1.5 与 §3.5。
+从目录选择 Agents、MDPs 或 Reinforcement Learning，对照折扣、Q 学习与探索。
 
 <a name="r10"></a>
 
@@ -105,12 +105,12 @@ Kalashnikov, D., Irpan, A., Pastor, P., et al. (2018) · Proceedings of the Conf
 
 <a name="r12"></a>
 
-## 12 · 论文 · [Eureka: Human-level reward design via coding large language models](https://arxiv.org/pdf/2310.12931#page=2)
+## 12 · 论文 · [SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model](https://arxiv.org/pdf/2610.28480#page=4)
 
-Ma, Y. J., Liang, W., Wang, G., et al. (2024) · International Conference on Learning Representations\
-图 2、算法 1、§4.1–4.2
+Liao 等 · 加州大学伯克利分校 · 2026\
+预印本，第 4 页图 2，§3.1–3.3
 
-沿图 2 区分谁写奖励、谁训练、谁做评测，再核对比较时固定了什么。
+先看训练循环。拟合世界模型与利用世界模型更新策略时，哪些参数分别保持不变？
 
 <a name="r13"></a>
 
@@ -139,7 +139,7 @@ Stanford University · 2026 春季\
 清华大学 · 学堂在线\
 第 8 章语言模型与 Transformer，第 11 章 OpenRL 报告
 
-第 4 周先听语言建模与 Transformer。想扩展强化学习项目时，再看 OpenRL 部分。
+第 4 周先听 Transformer 和语言建模。选读强化学习项目时再看 OpenRL。
 
 <a name="r16"></a>
 
@@ -186,7 +186,7 @@ Radford, A., Narasimhan, K., Salimans, T., and Sutskever, I. (2018) · OpenAI te
 Stanford University · 2026 冬季\
 第 4 讲第 3–4 页，另读第 3、5、7、10 讲
 
-先从单步预测读到句子概率。§2.5 按页列出注意力和分词，§3.5 给出工具调用的代码。
+对照下一词元预测和整句概率。先看语言模型，再查注意力和 Transformer。
 
 <a name="r21"></a>
 
@@ -257,7 +257,7 @@ Ho, J., Jain, A., and Abbeel, P. (2020) · Advances in Neural Information Proces
 
 ## 28 · 论文 · [Diffusion Policy: Visuomotor policy learning via action diffusion](https://arxiv.org/pdf/2303.04137#page=3)
 
-Chi, C., Feng, S., Du, Y., et al. (2023) · Robotics: Science and Systems\
+Chi, C., Xu, Z., Feng, S., et al. (2024) · The International Journal of Robotics Research\
 图 2a、图 3
 
 用不同笔触标出观测、预测和真实执行的时段。读图 3 时比较不同方向的接近路径。
@@ -488,3 +488,543 @@ Stanford University · 课程笔记\
 Functions / Arrays / Array math
 
 从一条轨迹中按时间取行，再按坐标取列。在纸上算一次结果后再运行程序。
+
+<a name="r54"></a>
+
+## 54 · 中文录像 · [强化学习简介 I](https://www.bilibili.com/video/BV1jUHdePEUZ/)
+
+上海交通大学 · 张伟楠\
+第 1 讲 I · 35:34
+
+从应用里辨认智能体和环境。记住一个当前动作会影响后续选择的例子。
+
+<a name="r55"></a>
+
+## 55 · 英文录像 · [CS234 · Introduction](https://www.youtube.com/watch?v=FgzM3zpZ55o)
+
+Stanford University · Emma Brunskill · 2019 冬季\
+第 1 讲 · 1:05:53
+
+对照取餐具的例子，分别写出机器人能看见什么、能改变什么和任务目标。
+
+[02:20 一连串决策的奖励](https://www.youtube.com/watch?v=FgzM3zpZ55o&t=140s) · [23:02 序贯决策](https://www.youtube.com/watch?v=FgzM3zpZ55o&t=1382s) · [24:42 机器人取餐具](https://www.youtube.com/watch?v=FgzM3zpZ55o&t=1482s)
+
+<a name="r56"></a>
+
+## 56 · 讲义 · [CS234 · Markov Decision Processes](https://web.stanford.edu/class/cs234/slides/lecture2pre.pdf#page=8)
+
+Stanford University\
+第 2 讲，第 7–12、19–21、33–35 页
+
+第 11 页说明固定策略为何得到 MRP。再看策略迭代和价值迭代各自更新的量。
+
+<a name="r57"></a>
+
+## 57 · 英文录像 · [CS234 · Model-Free Policy Evaluation](https://www.youtube.com/watch?v=dRIhrn8cc9w)
+
+Stanford University · Emma Brunskill · 2019 冬季\
+第 3 讲 · 1:13:09
+
+拿同一段轨迹比较蒙特卡洛和时序差分。标出哪种更新在任务结束前就能进行。
+
+[15:27 首次访问蒙特卡洛](https://www.youtube.com/watch?v=dRIhrn8cc9w&t=927s) · [37:35 蒙特卡洛小结](https://www.youtube.com/watch?v=dRIhrn8cc9w&t=2255s) · [39:40 时序差分](https://www.youtube.com/watch?v=dRIhrn8cc9w&t=2380s) · [56:30 三种估值方法](https://www.youtube.com/watch?v=dRIhrn8cc9w&t=3390s)
+
+<a name="r58"></a>
+
+## 58 · 讲义 · [CS234 · Model-Free Policy Evaluation](https://web.stanford.edu/class/cs234/slides/lecture3pre.pdf#page=10)
+
+Stanford University\
+第 3 讲，第 10–13、31–34 页
+
+找到两个更新目标，区分完整回报和只看一步后接上估计值的做法。
+
+<a name="r59"></a>
+
+## 59 · 英文录像 · [CS234 · Model Free Control](https://www.youtube.com/watch?v=j080VBVGkfQ)
+
+Stanford University · Emma Brunskill · 2019 冬季\
+第 4 讲 · 1:17:46
+
+观察探索时实际做的动作，再找出 Q 学习在更新目标里采用的动作。
+
+[13:46 探索策略](https://www.youtube.com/watch?v=j080VBVGkfQ&t=826s) · [52:32 SARSA](https://www.youtube.com/watch?v=j080VBVGkfQ&t=3152s) · [58:47 SARSA 与 Q 学习](https://www.youtube.com/watch?v=j080VBVGkfQ&t=3527s)
+
+<a name="r60"></a>
+
+## 60 · 讲义 · [CS234 · Model Free Control and Function Approximation](https://web.stanford.edu/class/cs234/slides/lecture4pre.pdf#page=35)
+
+Stanford University\
+第 4 讲，第 18–19、35–36、63–66 页
+
+先看 ε 贪心，再看 Q 表的一次更新。后半部分比较经验回放与固定目标的作用。
+
+<a name="r61"></a>
+
+## 61 · 英文录像 · [CS224R · Q-Learning](https://www.youtube.com/watch?v=-7kv6jf0isQ)
+
+Stanford University · 2025 春季\
+第 6 讲 · 1:01:40
+
+先找出一条经验记录的四个量，再看经验池中的记录怎样被重复利用。
+
+[16:48 Q 学习的步骤](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1008s) · [29:58 收集经验](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1798s) · [33:50 经验回放](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2030s) · [40:52 目标网络](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2452s)
+
+<a name="r62"></a>
+
+## 62 · 英文录像 · [CS224R · Policy Gradients](https://www.youtube.com/watch?v=KCAOXd4IO9o)
+
+Stanford University · 2025 春季\
+第 3 讲 · 1:02:37
+
+先看一个动作的概率为什么上升，再看减去基线怎样区分表现好坏。
+
+[02:12 策略梯度](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=132s) · [15:26 基本算法](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=926s) · [21:30 更新方向](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=1290s) · [37:23 引入基线](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=2243s)
+
+<a name="r63"></a>
+
+## 63 · 英文录像 · [CS224R · Actor-Critic Methods](https://www.youtube.com/watch?v=oejFZShW9hU)
+
+Stanford University · 2025 春季\
+第 4 讲 · 1:03:30
+
+分别追踪演员的动作分布与评论家的价值估计。再看两者如何通过优势相连。
+
+[03:22 演员与评论家](https://www.youtube.com/watch?v=oejFZShW9hU&t=202s) · [12:04 两个网络的分工](https://www.youtube.com/watch?v=oejFZShW9hU&t=724s) · [18:23 优势估计](https://www.youtube.com/watch?v=oejFZShW9hU&t=1103s) · [21:59 算法结构](https://www.youtube.com/watch?v=oejFZShW9hU&t=1319s)
+
+<a name="r64"></a>
+
+## 64 · 讲义 · [CS224R · Actor Critic Methods](https://cs224r.stanford.edu/slides/04_cs224r_actor_critic_2026.pdf#page=6)
+
+Stanford University\
+第 4 讲，第 6–10、14–17、22 页
+
+先辨认 V、Q 和优势，再看如何估计基线。
+
+<a name="r65"></a>
+
+## 65 · 英文录像 · [CS224R · Off-Policy Actor Critic](https://www.youtube.com/watch?v=cRGKc-nAWho)
+
+Stanford University · 2025 春季\
+第 5 讲 · 1:09:21
+
+从 06:06 了解 PPO 的动机。重点看 31:34 的截断和 42:08 的完整算法。
+
+[06:06 PPO 的动机](https://www.youtube.com/watch?v=cRGKc-nAWho&t=366s) · [31:34 概率比截断](https://www.youtube.com/watch?v=cRGKc-nAWho&t=1894s) · [37:46 优势估计](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2266s) · [42:08 完整算法](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2528s)
+
+<a name="r66"></a>
+
+## 66 · 讲义 · [CS224R · Proximal Policy Optimization](https://cs224r.stanford.edu/slides/05_cs224r_offpolicy_actor_critic_2026.pdf#page=12)
+
+Stanford University\
+第 5 讲，第 12–14 页
+
+对照更新目标和采样步骤。找出同一批次内哪些量保持不变。
+
+<a name="r67"></a>
+
+## 67 · 论文 · [Proximal Policy Optimization Algorithms](https://arxiv.org/pdf/1707.06347#page=3)
+
+Schulman 等 · 2017\
+第 3 节，图 1、式（7），第 5 页算法 1
+
+先分清正负优势的两幅图，再核对旧策略何时刷新。
+
+<a name="r68"></a>
+
+## 68 · 教材 · [动手学强化学习 · PPO 算法](https://hrl.boyuai.com/chapter/2/ppo%E7%AE%97%E6%B3%95/)
+
+张伟楠等\
+第 12 章 §12.3–12.4
+
+先读截断目标，选读代码。对照新旧策略如何计算同一个动作的概率。
+
+<a name="r69"></a>
+
+## 69 · 英文录像 · [CS224R · Model-Based RL](https://www.youtube.com/watch?v=PvqyGnOirgA)
+
+Stanford University · 2025 春季\
+第 11 讲 · 1:13:20
+
+区分两次学习。先学动作的后果，再利用预测来改善动作。
+
+[04:49 模型学习概述](https://www.youtube.com/watch?v=PvqyGnOirgA&t=289s) · [05:52 学习动力学](https://www.youtube.com/watch?v=PvqyGnOirgA&t=352s) · [20:05 通过预测反向传播](https://www.youtube.com/watch?v=PvqyGnOirgA&t=1205s) · [43:23 分布偏移](https://www.youtube.com/watch?v=PvqyGnOirgA&t=2603s)
+
+<a name="r70"></a>
+
+## 70 · 讲义 · [CS224R · Model-Based Reinforcement Learning](https://cs224r.stanford.edu/slides/11_cs224r_mbrl_2026.pdf#page=10)
+
+Stanford University\
+第 11 讲，第 4、10、12–14 页
+
+先看第 4 页区分在线、离线与同策略、异策略。再标出真实转移和模型预测的转移，检查哪些错误会随预测步数累积。
+
+<a name="r71"></a>
+
+## 71 · 项目演示 · [SuperMimic · 世界模型与仿真器对照](https://supermimic.github.io/#closer)
+
+UC Berkeley · 2026\
+A closer look · Slippery floor
+
+切换三种情形。观察策略关闭、开启，以及急停时地面变滑对预测的影响。
+
+<a name="r72"></a>
+
+## 72 · 中文录像 · [基于模型的深度强化学习 I](https://www.bilibili.com/video/BV199pzeUEg9/)
+
+上海交通大学 · 张伟楠\
+第 11 讲 I · 18:57
+
+先看如何学习状态转移，再区分模型的预测误差与策略的任务回报。
+
+<a name="r73"></a>
+
+## 73 · 中文录像 · [参数化的值函数和策略 I](https://www.bilibili.com/video/BV1RBHfeqEHo/)
+
+上海交通大学 · 张伟楠\
+第 8 讲 I · 43:36
+
+思考神经网络的输出是动作的价值，还是选择动作的概率。
+
+<a name="r74"></a>
+
+## 74 · 中文录像 · [深度强化学习价值方法 I](https://www.bilibili.com/video/BV1DtpeewESC/)
+
+上海交通大学 · 张伟楠\
+第 9 讲 I · 29:27
+
+辨认输入、各动作的估值及其训练目标。
+
+<a name="r75"></a>
+
+## 75 · 讲义 · [CS224R · Policy Gradients](https://cs224r.stanford.edu/slides/03_cs224r_policy_gradients_2026.pdf#page=12)
+
+Stanford University\
+第 3 讲，第 12–19 页
+
+先看一条轨迹对动作概率的影响，推导留作选读。
+
+<a name="r76"></a>
+
+## 76 · 英文录像 · [CS231n · Attention and Transformers](https://www.youtube.com/watch?v=RQowiOF_FvQ)
+
+Stanford University · 2025 春季\
+第 8 讲 · 1:06:31
+
+看一个位置怎样选取其他位置的信息，再看多个注意力头如何并行工作。
+
+[07:14 注意力的动机](https://www.youtube.com/watch?v=RQowiOF_FvQ&t=434s) · [29:25 缩放点积](https://www.youtube.com/watch?v=RQowiOF_FvQ&t=1765s) · [38:40 键与值](https://www.youtube.com/watch?v=RQowiOF_FvQ&t=2320s) · [42:05 交叉注意力与自注意力](https://www.youtube.com/watch?v=RQowiOF_FvQ&t=2525s) · [50:52 掩码](https://www.youtube.com/watch?v=RQowiOF_FvQ&t=3052s) · [55:26 多头注意力](https://www.youtube.com/watch?v=RQowiOF_FvQ&t=3326s) · [1:02:00 Transformer 结构](https://www.youtube.com/watch?v=RQowiOF_FvQ&t=3720s)
+
+<a name="r77"></a>
+
+## 77 · 讲义 · [CS231n · Attention and Transformers](https://cs231n.stanford.edu/slides/2025/lecture_8.pdf#page=48)
+
+Stanford University · 2025 春季\
+第 8 讲，第 48–51、86–89 页
+
+前四页依次给出查询、匹配、归一化和加权求和。第 89 页把它们放回一个 Transformer 模块。
+
+<a name="r78"></a>
+
+## 78 · 英文录像 · [CS231n · Generative Models 1](https://www.youtube.com/watch?v=zbHXQRUNlH0)
+
+Stanford University · 2025 春季\
+第 13 讲 · 1:12:30
+
+从 32:34 看到 42:51，理解语言模型如何逐步给整句话分配概率。
+
+[32:34 自回归生成](https://www.youtube.com/watch?v=zbHXQRUNlH0&t=1954s) · [35:00 文本与最大似然](https://www.youtube.com/watch?v=zbHXQRUNlH0&t=2100s)
+
+<a name="r79"></a>
+
+## 79 · 讲义 · [CS231n · Autoregressive Models](https://cs231n.stanford.edu/slides/2025/lecture_13.pdf#page=48)
+
+Stanford University · 2025 春季\
+第 13 讲，第 48–56 页
+
+以文本为例，把一串词元的概率拆成一连串下一词元预测。
+
+<a name="r80"></a>
+
+## 80 · 讲义 · [CS231n · Diffusion Models](https://cs231n.stanford.edu/slides/2025/lecture_14.pdf#page=38)
+
+Stanford University · 2025 春季\
+第 14 讲，第 38–41 页
+
+用分布图对照随机噪声与训练数据，先把握生成的方向。
+
+<a name="r81"></a>
+
+## 81 · 讲义 · [CS224R · RL for Vision-Language-Action Models](https://cs224r.stanford.edu/slides/17_cs224r_rl_vlas_2026.pdf#page=5)
+
+Stanford University · 2026 春季\
+第 17 讲，第 5–6 页
+
+辨认输入中的图片和指令，再找出模型输出的动作表示。
+
+<a name="r82"></a>
+
+## 82 · 讲义 · [CS224R · Imitation Learning](https://cs224r.stanford.edu/slides/02_cs224r_imitation_2026.pdf#page=11)
+
+Stanford University · 2026 春季\
+第 2 讲，第 11–14、19 页
+
+为什么有多种可行抓法时，取动作的平均值可能失败？比较逐步预测和整段预测。
+
+<a name="r83"></a>
+
+## 83 · 英文录像 · [CS224R · Imitation Learning](https://www.youtube.com/watch?v=WxRDyObrm_M)
+
+Stanford University · 2025 春季\
+第 2 讲 · 1:07:05
+
+先看模仿一个动作的困难，再比较能保留多种动作选择的生成方法。
+
+[04:12 行为克隆](https://www.youtube.com/watch?v=WxRDyObrm_M&t=252s) · [07:28 简单模仿的局限](https://www.youtube.com/watch?v=WxRDyObrm_M&t=448s) · [14:40 多种可行动作](https://www.youtube.com/watch?v=WxRDyObrm_M&t=880s) · [21:07 生成模型的选择](https://www.youtube.com/watch?v=WxRDyObrm_M&t=1267s)
+
+<a name="r84"></a>
+
+## 84 · 英文录像 · [CS294-196 · Agentic AI Frameworks & AutoGen](https://www.youtube.com/watch?v=OOdtmCMSOo4)
+
+UC Berkeley · Chi Wang · 2024 秋季\
+9 月 23 日 · 1:04:48
+
+先看如何分工，再找出一个参与者发出消息、另一个参与者作出回应的例子。
+
+[10:51 多智能体编程](https://www.youtube.com/watch?v=OOdtmCMSOo4&t=651s) · [20:39 AutoGen 框架](https://www.youtube.com/watch?v=OOdtmCMSOo4&t=1239s) · [28:59 应用案例](https://www.youtube.com/watch?v=OOdtmCMSOo4&t=1739s)
+
+<a name="r85"></a>
+
+## 85 · 讲义 · [CS294-196 · Agentic AI Frameworks & AutoGen](https://rdi.berkeley.edu/llm-agents-mooc/slides/autogen.pdf#page=13)
+
+UC Berkeley · 2024 秋季\
+第 13–15、20–21 页
+
+看模型、工具和人如何通过消息协作。第 20 页先定义参与者，再组织对话。
+
+<a name="r86"></a>
+
+## 86 · 论文 · [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/pdf/2308.08155#page=4)
+
+Wu 等 · 2023\
+第 4 页图 2，§2
+
+看可对话智能体、消息和工具的关系。原论文用于理解设计，代码接口以使用的版本为准。
+
+<a name="r87"></a>
+
+## 87 · 讲义 · [CS294-196 · A Brief History of LLM Agents](https://rdi.berkeley.edu/llm-agents/assets/llm_agent_history.pdf#page=20)
+
+UC Berkeley · Shunyu Yao · 2024 秋季\
+第 20–22、28–29 页
+
+对照行动和观测。外部工具带回的信息如何改变下一步？
+
+<a name="r88"></a>
+
+## 88 · 英文录像 · [CS294-196 · Agents for Software Development](https://www.youtube.com/watch?v=f9L9Fkq-8K4)
+
+UC Berkeley · Graham Neubig · 2024 秋季\
+10 月 14 日 · 1:00:41
+
+重点看调试循环。用一次失败的测试说明工具结果如何改变修改方案。
+
+[15:06 SWE-bench](https://www.youtube.com/watch?v=f9L9Fkq-8K4&t=906s) · [22:32 可用的操作](https://www.youtube.com/watch?v=f9L9Fkq-8K4&t=1352s) · [25:55 编辑工具](https://www.youtube.com/watch?v=f9L9Fkq-8K4&t=1555s) · [50:23 调试循环](https://www.youtube.com/watch?v=f9L9Fkq-8K4&t=3023s) · [55:14 最小权限](https://www.youtube.com/watch?v=f9L9Fkq-8K4&t=3314s)
+
+<a name="r89"></a>
+
+## 89 · 讲义 · [CS294-196 · Agents for Software Development](https://rdi.berkeley.edu/llm-agents-mooc/slides/neubig24softwareagents.pdf#page=23)
+
+UC Berkeley · Graham Neubig · 2024 秋季\
+第 23–26 页
+
+看文件搜索、定位、修改对应的操作与返回结果。
+
+<a name="r90"></a>
+
+## 90 · 论文 · [SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering](https://arxiv.org/pdf/2405.15793#page=4)
+
+Yang 等 · NeurIPS 2024\
+第 4 页，§3
+
+读一轮查看文件、编辑和接收反馈的记录，分清模型看到的内容与真正提交的改动。
+
+<a name="r91"></a>
+
+## 91 · 英文录像 · [Connecting Robotics and Foundation Models](https://www.youtube.com/watch?v=wnPNRh-jtZM)
+
+Stanford University · Brian Ichter\
+Stanford Seminar · 47:51
+
+重点看机器人如何选择有用且可执行的技能，以及执行中如何补充信息。
+
+[16:54 工具与导航](https://www.youtube.com/watch?v=wnPNRh-jtZM&t=1014s) · [18:05 交互决策](https://www.youtube.com/watch?v=wnPNRh-jtZM&t=1085s) · [19:06 代码与机器人](https://www.youtube.com/watch?v=wnPNRh-jtZM&t=1146s)
+
+<a name="r92"></a>
+
+## 92 · 英文录像 · [Robot Learning · Unlocking Scalable Robot Learning in the Real World](https://www.youtube.com/watch?v=vDeuS7V1VqY)
+
+Montreal Robotics · Karl Pertsch\
+2025 · 机器人学习课程 · 1:48:16
+
+从 27:08 进入 VLA，再看动作标记化。尝试在 OpenVLA 图 2 上标出动作的编码和还原。
+
+[27:08 视觉语言动作模型](https://www.youtube.com/watch?v=vDeuS7V1VqY&t=1628s) · [34:07 动作标记化](https://www.youtube.com/watch?v=vDeuS7V1VqY&t=2047s) · [49:17 动作解码](https://www.youtube.com/watch?v=vDeuS7V1VqY&t=2957s)
+
+<a name="r93"></a>
+
+## 93 · 讲义 · [CS329Z · Frameworks & Orchestration](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=80)
+
+Stanford University · 2026 秋季\
+第 5 讲，第 80–81、125 页
+
+模型每次只决定下一步。对照框架负责保留的状态和执行的操作。
+
+<a name="r94"></a>
+
+## 94 · 论文 · [π*₀.₆ · A VLA That Learns From Experience](https://arxiv.org/pdf/2511.14759#page=1)
+
+Physical Intelligence · 2025\
+第 1 页图 1
+
+对照预训练、部署和再训练。找出人类纠正、价值估计和策略更新之间的关系。
+
+<a name="r95"></a>
+
+## 95 · 英文录像 · [CS224R · Off-Policy Actor Critic — SAC](https://www.youtube.com/watch?v=cRGKc-nAWho)
+
+Stanford University · 2025 春季\
+第 5 讲 · 1:09:21
+
+先看回放池怎样复用旧样本，再看熵如何加入目标。最后两分钟的对照能帮助区分 PPO 和 SAC。
+
+[47:42 经验回放](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2862s) · [58:53 最大熵目标](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3533s) · [1:04:34 SAC](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3874s) · [1:05:52 比较 SAC 和 PPO](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3952s)
+
+<a name="r96"></a>
+
+## 96 · 讲义 · [CS224R · Off-Policy Actor Critic](https://cs224r.stanford.edu/slides/05_cs224r_offpolicy_actor_critic_2026.pdf#page=23)
+
+Stanford University · 2026 春季\
+第 5 讲，第 23–25、30 页
+
+找出两套 Q 值、回放池与策略各自的更新位置。
+
+<a name="r97"></a>
+
+## 97 · 论文 · [Soft Actor-Critic Algorithms and Applications](https://arxiv.org/pdf/1812.05905#page=8)
+
+Haarnoja 等 · 2018\
+第 8 页算法 1
+
+先追踪一条经验什么时候存入、什么时候取出，再看两个 Q 网络与温度参数的作用。
+
+<a name="r98"></a>
+
+## 98 · 教材 · [动手学强化学习 · SAC 算法](https://hrl.boyuai.com/chapter/2/sac%E7%AE%97%E6%B3%95/)
+
+张伟楠、沈键、俞勇 · 中文在线版\
+第 14 章 §14.2、§14.4
+
+先看最大熵的直觉，再看经验回放和两套 Q 网络。连续动作的推导可以后读。
+
+<a name="r99"></a>
+
+## 99 · 英文录像 · [CME295 · Reinforcement Learning with LLMs](https://www.youtube.com/watch?v=3Vaj0Oka_t4)
+
+Stanford University · 2026 秋季\
+第 4 讲 · 1:43:26
+
+听懂每组回答怎样得到比较基准，再找出组内得分相同的例子。
+
+[40:34 PPO](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=2434s) · [1:07:29 GRPO](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4049s) · [1:09:42 对照 PPO 和 GRPO](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4182s) · [1:18:25 组内比较的局限](https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4705s)
+
+<a name="r100"></a>
+
+## 100 · 论文 · [DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models](https://arxiv.org/pdf/2402.03300#page=13)
+
+Shao 等 · 2024\
+第 13 页图 4、第 14 页算法 1
+
+图中 PPO 的价值模型在 GRPO 中换成了什么？用同一题四次回答的例子解释。
+
+<a name="r101"></a>
+
+## 101 · 实践文档 · [Agent Skills · Specification](https://agentskills.io/specification)
+
+Agent Skills\
+SKILL.md · name、description、正文
+
+先看名称和描述如何说明适用范围，再看正文怎样写可执行的步骤。
+
+<a name="r102"></a>
+
+## 102 · 讲义 · [CS329Z · Memory & Context](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=13)
+
+Stanford University · 2026 秋季\
+第 7 讲，第 13、17 页
+
+区分模型当前能看到的内容和保存在外部、需要检索的信息。
+
+<a name="r103"></a>
+
+## 103 · 讲义 · [CS329Z · Tool Use](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=50)
+
+Stanford University · 2026 秋季\
+第 4 讲，第 50、67 页
+
+对照工具的参数定义与错误信息。模型怎样知道应该改哪一个参数？
+
+<a name="r104"></a>
+
+## 104 · 讲义 · [CS329Z · Agent Design](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=33)
+
+Stanford University · 2026 秋季\
+第 6 讲，第 33–34、80 页
+
+看 ReAct 的动作与观测交替，再看程序怎样管理循环。
+
+<a name="r105"></a>
+
+## 105 · 论文 · [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/pdf/2305.16291#page=4)
+
+Wang 等 · 2023\
+第 4 页，技能库
+
+留意新代码怎样经反馈验证，再以技能的形式供以后的任务检索。
+
+<a name="r106"></a>
+
+## 106 · 论文 · [Language Models are Few-Shot Learners](https://arxiv.org/pdf/2005.14165#page=4)
+
+Brown 等 · NeurIPS 2020\
+第 4 页图 1.2，第 6–7 页图 2.1
+
+比较同一个模型在提示里收到零个、一个和多个例子时的表现。留意变的是输入示例，模型参数保持不变。
+
+<a name="r107"></a>
+
+## 107 · 论文 · [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/pdf/2501.12948#page=5)
+
+DeepSeek-AI · 2025\
+第 5 页表 2，训练方法见第 3 页
+
+读一段模型发现错误、回头检查的例子。区分模型在一次回答中复核结果与智能体调用外部工具获得新证据。
+
+<a name="r108"></a>
+
+## 108 · 英文录像 · [CME295 · LLM Reasoning](https://www.youtube.com/watch?v=k5Fh-UgTuCo)
+
+Stanford University · 2025 秋季\
+第 6 讲 · 1:47:10
+
+第一章先看推理模型。第二章学完优势估计，再回来看 GRPO 和 DeepSeek-R1 的训练。
+
+[12:43 推理模型](https://www.youtube.com/watch?v=k5Fh-UgTuCo&t=763s) · [57:44 GRPO](https://www.youtube.com/watch?v=k5Fh-UgTuCo&t=3464s) · [1:06:03 对照 GRPO 和 PPO](https://www.youtube.com/watch?v=k5Fh-UgTuCo&t=3963s) · [1:29:38 DeepSeek-R1](https://www.youtube.com/watch?v=k5Fh-UgTuCo&t=5378s)
+
+<a name="r109"></a>
+
+## 109 · 教材 · [动手学深度学习 · softmax 回归](https://zh.d2l.ai/chapter_linear-classification/softmax-regression.html#sec-softmax-operation)
+
+Aston Zhang 等 · 中文在线版\
+第 3 章，softmax 运算、损失函数与信息论基础
+
+给两个候选词元各一个分数，先把分数变成概率，再看正确词元的概率怎样影响交叉熵。

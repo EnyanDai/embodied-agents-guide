@@ -6,9 +6,9 @@
 
 先在 [讨论区](https://github.com/EnyanDai/embodied-agents-guide/discussions) 搜索关键词。提问时写清阅读位置、你期望看到的情况、实际结果和你已经试过的办法。问答使用 [Q&A](https://github.com/EnyanDai/embodied-agents-guide/discussions/categories/q-a)，选题建议使用 [Ideas](https://github.com/EnyanDai/embodied-agents-guide/discussions/categories/ideas)。
 
-> 例　§1.1 的机械臂在 B 滑落后退回 A。我算出重试项是 0.2 × 0.9 × V(B)，书里却还多乘了一个 0.9。从哪一次转移开始计时？
+> 例　§1.3 里，定位显示水瓶在左边，可抓取却失败了。怎样从调用记录判断，究竟是目标移动了，还是机械臂没走到位？
 
-讲解时可以直接附上书中相应段落的链接。节标题旁的链条图标可以复制定位链接。学习进度只记在当前浏览器，不会发到讨论区。
+在小节内点击「概念 2.20」这样的编号，复制地址栏的链接，同伴就能直接看到这条概念。节标题旁的链条图标可以复制整节链接。学习进度只记在当前浏览器，不会发到讨论区。
 
 ## 错字、公式和失效链接
 

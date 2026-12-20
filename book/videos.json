@@ -4,103 +4,25 @@
     "title": "OpenArmX 抓瓶",
     "credit": "课题组实机录像",
     "duration": "00:22",
-    "question": "只看合拢这一帧，能断定瓶子已经拿稳吗？",
+    "question": "怎样判断机器人拿稳了水瓶？",
     "section": "1.1",
     "cues": [
       {
         "time": 0,
-        "label": "接近",
-        "note": "记录手和瓶子的相对位置。模型里把这一步记为 A。"
+        "label": "观察",
+        "note": "瓶子和手指分别在哪儿？"
       },
       {
         "time": 8,
-        "label": "对准",
-        "note": "此时合拢还是先调整？固定这项选择，用 MRP 评价抓法。允许两种动作，就进入 §1.2 的 MDP。"
+        "label": "决策",
+        "note": "现在合拢手指，还是先对准瓶身？"
       },
       {
         "time": 17,
-        "label": "合拢",
-        "note": "想验证“离开桌面并保持两秒”，还需要看到哪些画面？这一判断决定 §1.4 的评测标准。"
+        "label": "核对",
+        "note": "接下来还要看到什么，才能确认瓶子拿稳了？"
       }
     ]
-  },
-  {
-    "id": "02-eureka",
-    "title": "Eureka 转笔",
-    "credit": "仿真录像",
-    "duration": "00:12",
-    "question": "一支笔一直在动，怎样判断它转得好？",
-    "section": "1.4",
-    "cues": [
-      {
-        "time": 0,
-        "label": "确定目标",
-        "note": "先规定想观察的转动方向。单次成功演示无法给出训练成功率。"
-      },
-      {
-        "time": 4,
-        "label": "辨别动作",
-        "note": "如果只奖励瞬时角速度，笔被甩出去会怎样计分？"
-      },
-      {
-        "time": 8,
-        "label": "检查结果",
-        "note": "如果要求转过一定角度后仍在手中，评测还需记录笔与手的相对位置。"
-      }
-    ],
-    "source": "https://eureka-research.github.io/"
-  },
-  {
-    "id": "03-openvla",
-    "title": "OpenVLA 按颜色取杯",
-    "credit": "两段实机录像并排，左侧片段结束后定格",
-    "duration": "00:04.5",
-    "question": "指令只换一个颜色词，夹爪会伸向哪里？",
-    "section": "2.1",
-    "cues": [
-      {
-        "time": 0,
-        "label": "看指令",
-        "note": "左边要求把粉杯放到盘子上，右边要求放蓝杯。先看两幅图里杯子的位置。"
-      },
-      {
-        "time": 1,
-        "label": "比方向",
-        "note": "观察夹爪向哪边移动。语言给出属性，图像决定目标所在的位置。"
-      },
-      {
-        "time": 3,
-        "label": "换位置",
-        "note": "若交换两只杯子的位置并保持指令不变，该怎样判断模型究竟在用颜色还是方位？见选题 B1。"
-      }
-    ],
-    "source": "https://openvla.github.io/"
-  },
-  {
-    "id": "04-pusht",
-    "title": "Diffusion Policy 推动 T 形块",
-    "credit": "Push-T 实验录像",
-    "duration": "00:09",
-    "question": "推一下，T 形块的位置和朝向为什么会同时变？",
-    "section": "2.4",
-    "cues": [
-      {
-        "time": 0,
-        "label": "找目标",
-        "note": "区分要移动的物块、目标轮廓和接触点。"
-      },
-      {
-        "time": 1.8,
-        "label": "看接触",
-        "note": "接触点偏离中心时，推力会让物块转动。观察下一段路径如何随之变化。"
-      },
-      {
-        "time": 5.6,
-        "label": "看修正",
-        "note": "图 2.4 能告诉你一次执行几步。单靠视频能看见修正动作，却无法精确读出模型调用次数。"
-      }
-    ],
-    "source": "https://diffusion-policy.cs.columbia.edu/"
   },
   {
     "id": "05-inner-monologue",
@@ -108,7 +30,7 @@
     "credit": "原片为 4 倍速 · 人为设置干扰",
     "duration": "00:54",
     "question": "两次干扰之后，需要从同一步重来吗？",
-    "section": "3.1",
+    "section": "1.4",
     "cues": [
       {
         "time": 4,
@@ -134,7 +56,7 @@
     "credit": "实机录像",
     "duration": "00:59",
     "question": "机器人为什么要先去找能用的物品？",
-    "section": "3.2",
+    "section": "1.5",
     "cues": [
       {
         "time": 8,
@@ -153,5 +75,83 @@
       }
     ],
     "source": "https://say-can.github.io/"
+  },
+  {
+    "id": "02-supermimic",
+    "title": "SuperMimic 急停与打滑",
+    "credit": "伯克利 · 仿真与预测",
+    "duration": "00:13",
+    "question": "地面变滑，模型能预测脚下的变化吗？",
+    "section": "2.10",
+    "cues": [
+      {
+        "time": 0.5,
+        "label": "对照",
+        "note": "灰色是仿真，蓝色是世界模型的预测。"
+      },
+      {
+        "time": 2.4,
+        "label": "急停",
+        "note": "地面变滑时，注意脚与地面的相对运动。"
+      },
+      {
+        "time": 3.4,
+        "label": "比较",
+        "note": "对比两组姿态，哪里最先出现偏差？"
+      }
+    ],
+    "source": "https://supermimic.github.io/#closer"
+  },
+  {
+    "id": "03-openvla",
+    "title": "OpenVLA 按颜色取杯",
+    "credit": "两段实机录像并排，左侧片段结束后定格",
+    "duration": "00:04.5",
+    "question": "指令只换一个颜色词，夹爪会伸向哪里？",
+    "section": "3.5",
+    "cues": [
+      {
+        "time": 0,
+        "label": "看指令",
+        "note": "左边要求把粉杯放到盘子上，右边要求放蓝杯。先看两幅图里杯子的位置。"
+      },
+      {
+        "time": 1,
+        "label": "比方向",
+        "note": "观察夹爪向哪边移动。语言给出属性，图像决定目标所在的位置。"
+      },
+      {
+        "time": 3,
+        "label": "换位置",
+        "note": "若交换两只杯子的位置并保持指令不变，该怎样判断模型究竟在用颜色还是方位？见选题 B1。"
+      }
+    ],
+    "source": "https://openvla.github.io/"
+  },
+  {
+    "id": "04-pusht",
+    "title": "Diffusion Policy 推动 T 形块",
+    "credit": "Push-T 实验录像",
+    "duration": "00:09",
+    "question": "推一下，T 形块的位置和朝向为什么会同时变？",
+    "section": "3.6",
+    "cues": [
+      {
+        "time": 0,
+        "label": "找目标",
+        "note": "区分要移动的物块、目标轮廓和接触点。"
+      },
+      {
+        "time": 1.8,
+        "label": "看接触",
+        "note": "接触点偏离中心时，推力会让物块转动。观察下一段路径如何随之变化。"
+      },
+      {
+        "time": 5.6,
+        "label": "看修正",
+        "note": "推块发生偏转，下一段路径怎样变化？"
+      }
+    ],
+    "source": "https://diffusion-policy.cs.columbia.edu/"
   }
 ]
