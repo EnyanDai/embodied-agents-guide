@@ -30,6 +30,12 @@ def page(source):
     text = re.sub(r'content="0;url=([^"]+)"', lambda m: local_link(m).replace(
         'href="', 'content="0;url='), text)
     text = text.replace('<script type="module" src=', '<script defer src=')
+    # Under file:// browsers may ignore download and replace the active lesson.
+    # These PDFs are already in the archive. Open them separately instead.
+    text = text.replace(' download>下载完整 PDF',
+                        ' target="_blank" rel="noopener">打开完整 PDF')
+    text = text.replace('>整讲 PDF <span>', '>整讲 PDF（联网）<span>')
+    text = re.sub(r' download="[^"]+\.pdf"', '', text)
     return text
 
 
