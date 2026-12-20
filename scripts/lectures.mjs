@@ -43,15 +43,16 @@ export function deck(items,env){
  const ptitle=initial.label+' · '+initial.zh
  const targets=collection?keys.map(key=>catalog[key].sections.map(s=>`<span id="slides-${key}-p${s.a}" class="lesson-target"></span>`).join('')).join(''):places.map(t=>`<span id="${lessonId(t.number)}" class="lesson-target"></span><span id="${lessonId(t.number)}-focus" class="lesson-target"></span>`).join('')
  const books=collection||keys.length===1?'':`<label class="deck-book">选择讲次<select class="book-choice">${keys.map(key=>`<option value="${key}">${esc(catalog[key].label+' · '+catalog[key].zh)}</option>`).join('')}</select></label>`
- const sections=collection?'':keys.map(key=>{
+ const sections=collection?'':[...keys].sort((a,b)=>catalog[a].no-catalog[b].no).map(key=>{
   const file=catalog[key],local=places.filter(p=>p.key===key)
   const rows=file.sections.map(({a})=>{
    const bookmarks=local.filter(p=>p.a===a).sort((x,y)=>x.focus-y.focus)
    if(!bookmarks.length)return ''
-   const links=bookmarks.map(q=>`<button type="button" data-for-concept="${q.number}" title="${esc(q.note)}"><span>${q.number}</span> ${esc(q.name)} <small>${q.focus} 页</small></button>`).join('')
+   const links=bookmarks.map(q=>`<button type="button" data-for-concept="${q.number}" aria-label="${esc(file.label)} · ${esc(q.name)} 第 ${q.focus} 页" title="${esc(q.note)}"><span>${q.number}</span> ${esc(q.name)} <small>${q.focus} 页</small></button>`).join('')
    return `<div class="section-line" data-at="${a}">${links}</div>`
   }).join('')
-  return `<div class="section-map" role="group" aria-label="按概念跳到对应页" data-book="${key}"${key===start.key?'':' hidden'}>${rows}</div>`
+  const label=keys.length===1?'':`<button type="button" class="jump-lecture" data-jump-lecture="${key}" aria-label="${esc(file.label+' · '+file.zh)}">第 ${file.no} 讲</button>`
+  return `<div class="section-map" role="group" aria-label="${esc(file.label)}，按概念跳到对应页" data-book="${key}" data-current="${key===start.key}">${label}<div class="concept-jumps">${rows}</div></div>`
  }).join('')
  const options=initial.sections.map(({a,b,title})=>`<option value="${a}"${start.a===a?' selected':''}>${pageLabel(a,b)}　${esc(title)}</option>`).join('')
  const heading=collection?'<button type="button" data-hide-volume>收起课件</button>':`<a href="${u}appendix/slides/">资料索引 ${icon('arrow',15)}</a>`

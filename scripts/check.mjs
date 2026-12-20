@@ -102,6 +102,8 @@ for(const [location,items] of Object.entries(terms)){
  assert.equal((html.match(/class="section-line"/g)||[]).length,parts.size,location+' duplicate or missing sections')
  assert.equal((html.match(/class="deck"/g)||[]).length,Number(parts.size>0),location+' one reader per lesson')
  if(parts.size){
+  assert(!html.match(/class="section-map"[^>]+hidden/),location+' show all lecture jumps')
+  for(const k of new Set(bookmarks.map(q=>q.key)))assert(html.includes('data-book="'+k+'"'),location+' missing '+k)
   const slide=html.indexOf('class="deck-img"'),track=html.indexOf('class="page-track"')
   assert(slide>0&&track>slide,location+' show the slide before navigation')
   for(const cls of ['page-marks','page-readout','deck-nav','deck-directory','section-map','book-choice']){
@@ -122,7 +124,12 @@ for(const [location,items] of Object.entries(terms)){
   assert(map.includes(location+'/#'+key+'"')&&glossary.includes(location+'/#'+key+'"'),key)
   if(!t.extra)required++
   const body=html.split('id="'+key+'"')[1].split('<section class="term-row')[0].split('<div class="reading-pair')[0]
-  if(n[0]==='1')assert(body.includes('class="study-figure"')&&body.includes('class="figure-link"'),key+' case and source')
+  if(n[0]!=='1'&&body.includes('class="definition"')){
+   const pieces=['definition','case-explanation','study-figure','read-figure'].map(cl=>body.indexOf('class="'+cl+'"'))
+   assert(pieces.every((j,i)=>j>=0&&(!i||j>pieces[i-1])),n+' definition, case, source figure, explanation')
+   assert(body.includes('class="figure-link"')&&body.includes('data-ref='),n+' source')
+   assert(!body.includes('media/concepts/'),n+' retired thumbnail')
+  }else if(n[0]==='1')assert(body.includes('class="study-figure"')&&body.includes('class="figure-link"'),key+' case and source')
   else assert(allIllustrations[n]&&body.includes('/concepts/'+n+'.svg'),key+' illustration')
   const material=studyItems(t,env)
   assert(material.length>=1&&material.every(x=>x.title&&x.url),n)

@@ -39,7 +39,7 @@ function asMarkdown(t){
 for(const [key,terms] of Object.entries(concepts)){
  const file='book/'+key+'.md',isFirst=key.startsWith('agents/')
  let s=fs.readFileSync(file,'utf8').replace(/^<a name="lecture-[^"]+"><\/a>\n\n/gm,'').replace(/\n\n<!-- study [\d.]+ -->[\s\S]*?<!-- \/study -->/g,'')
- if(isFirst)s=s.replace(/^(\*\*概念 (1\.\d+)　[\s\S]*?)(?=\n\n<!-- \/concept -->)/gm,(_,body,n)=>body+'\n\n'+asMarkdown(terms.find(t=>t.number===n)))
+ if(s.includes('<!-- /concept -->'))s=s.replace(/^(\*\*概念 ([123]\.\d+)　[\s\S]*?)(?=\n\n<!-- \/concept -->)/gm,(_,body,n)=>body+'\n\n'+asMarkdown(terms.find(t=>t.number===n)))
  else{
   s=s.split('<a name="slides">')[0].trim().replace(/^(\*\*概念 ([23]\.\d+)　.*)$/gm,(_,body,n)=>body+'\n\n'+asMarkdown(terms.find(t=>t.number===n)))+'\n'
   if(terms.some(t=>ranges[t.number]))s+='\n<a name="slides"></a>\n\n<!-- slides -->\n[完整课件下载](../appendix/slides.md)\n'

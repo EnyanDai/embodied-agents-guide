@@ -288,8 +288,12 @@ html[data-page="appendix/slides"] .prose>p:last-child{font:15px/1.9 var(--sans)}
 .deck-directory{margin:12px 0}
 .deck-directory select,.deck-book select{flex:1;min-width:0;width:0;border:1px solid #c5cdd7;border-radius:2px;padding:7px 8px;background:#fff;color:#193452;font:14px/1.5 var(--sans);text-overflow:ellipsis}
 .deck-directory button{font:14px/1.6 var(--sans);color:var(--accent);padding:7px 2px}
-.section-map{display:flex;flex-wrap:wrap;gap:1px 18px;font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
-.section-map[hidden]{display:none}
+.section-map{display:flex;align-items:baseline;gap:12px;font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.concept-jumps{display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline}
+.jump-lecture{flex:none;color:var(--muted);font:inherit;padding:3px 0;min-width:4.5em;text-align:left;cursor:pointer}
+.jump-lecture[aria-current=true]{font-weight:650;color:var(--accent)}
+.jump-lecture:hover{text-decoration:underline;text-underline-offset:3px}
+#slides .section-map+.section-map{margin-top:1px}
 .section-line{display:contents}
 .section-line button{cursor:pointer;color:#234368;line-height:1.6;padding:3px 0;text-align:left}
 .section-line button span,.section-line button small{font:inherit;color:#586676}

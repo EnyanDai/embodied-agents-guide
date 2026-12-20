@@ -96,7 +96,7 @@
 <!-- study 1.15 -->
 ***讲义***　[《Hello-Agents》 第 4 章 §4.2.1–4.2.4　ReAct 的工作流程](https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_421-react-%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b)　从图 4.1 看到调试一节，留意上一次观察如何改变下一次行动。
 
-***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[ReAct、反思与代码动作 · 第 31–46 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=31)　[定位第 33 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=33)　看推理和行动怎样交替，对照第 34 页找出下一次决策所依据的观测。
+***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[ReAct、反思与代码动作 · 第 31–46 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=31)　[定位第 34 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=34)　沿最右栏看一次行动返回了什么观测，下一步推理怎样利用这条新信息。
 
 ***视频***　[斯坦福 CS329Z 第 6 讲 · 推理与行动交替进行 · 33:40 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=2020s)
 <!-- /study -->

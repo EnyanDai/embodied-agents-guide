@@ -52,7 +52,7 @@
 <!-- study 1.19 -->
 ***讲义***　[《Hello-Agents》 第 4 章 §4.3.1–4.3.4　Plan-and-Solve 的工作原理](https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_431-plan-and-solve-%e7%9a%84%e5%b7%a5%e4%bd%9c%e5%8e%9f%e7%90%86)　对照图 4.2 和运行实例，找出规划器交给执行器的信息。
 
-***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[先规划后执行与任务依赖 · 第 47–54 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=47)　[定位第 47 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=47)　在 ReWOO 和 LLMCompiler 中辨认预先确定的任务依赖与可并行步骤。
+***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[先规划后执行与任务依赖 · 第 47–54 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=47)　[定位第 50 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=50)　先读图中规划器给出的任务依赖，再与第 48 页的 ReWOO 比较，找出哪些检索可以同时做。
 
 ***视频***　[斯坦福 CS329Z 第 6 讲 · LLMCompiler 怎样并行查询微软与苹果的市值 · 52:14 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=3134s)
 <!-- /study -->

@@ -508,14 +508,16 @@ if(deckRoot){
   }
   chooser.value=String(current.a)
   for(const map of $$('.section-map',d)){
-   map.hidden=map.dataset.book!==key
+   const selected=map.dataset.book===key
+   map.dataset.current=String(selected)
+   $('.jump-lecture',map)?.setAttribute('aria-current',selected?'true':'false')
    for(const row of $$('.section-line',map)){
-    const here=!map.hidden&&Number(row.dataset.at)===current.a
+    const here=selected&&Number(row.dataset.at)===current.a
     row.classList.toggle('is-here',here)
    }
    for(const bt of $$('[data-for-concept]',map)){
     const point=places.find(p=>p.number===bt.dataset.forConcept)
-    bt.setAttribute('aria-current',!map.hidden&&pos===point.focus?'page':'false')
+    bt.setAttribute('aria-current',selected&&pos===point.focus?'page':'false')
    }
   }
   const file=d.dataset.dir+info.file.replace('.pdf','/')+String(pos).padStart(3,'0')+'.webp'
@@ -612,11 +614,14 @@ if(deckRoot){
    selectLesson(n,true);revealPage()
    if(!offline)history.replaceState(history.state,'','#lecture-'+n.replace('.','-')+'-focus')
   })
-  const book=$('.book-choice',d)
-  if(book)book.onchange=e=>{
-   key=e.target.value
-   go(places.find(p=>p.key===key).a);revealPage()
+  function switchLecture(next){
+   key=next
+   go(places.find(p=>p.key===key).a)
+   revealPage()
   }
+  for(const btn of $$('[data-jump-lecture]',d))btn.onclick=()=>switchLecture(btn.dataset.jumpLecture)
+  const book=$('.book-choice',d)
+  if(book)book.onchange=e=>switchLecture(e.target.value)
   $('.part-choice',d).onchange=e=>{go(Number(e.target.value));revealPage()}
   const pic=$('.deck-img',d)
   pic.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true})

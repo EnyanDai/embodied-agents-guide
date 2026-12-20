@@ -21,7 +21,6 @@ const groups=JSON.parse(read('book/contents.json'))
 const books=JSON.parse(read("book/study-books.json"))
 const readings=JSON.parse(read('book/agent-reading.json'))
 const publicCatalog=JSON.parse(read('book/public-lectures.json'))
-const selected=Object.fromEntries(groups.find(g=>g.name==='agents').pages.map(p=>[p.path,true]))
 const films=JSON.parse(read('book/videos.json'))
 const sections=JSON.parse(read('book/lecture-ranges.json'))
 const pictures=JSON.parse(read('book/figure-captions.json'))
@@ -44,6 +43,7 @@ if(!fast)fs.rmSync(dest,{force:true,recursive:true})
 fs.mkdirSync(dest,{recursive:true})
 fs.cpSync('web',dest+'/assets',{recursive:true})
 if(!fast)fs.cpSync('book/media',dest+'/media',{recursive:true})
+else if(fs.existsSync('book/media/studies'))fs.cpSync('book/media/studies',dest+'/media/studies',{recursive:true})
 fs.copyFileSync('node_modules/katex/dist/katex.min.css',dest+'/assets/katex.min.css')
 fs.cpSync('node_modules/katex/dist/fonts',dest+'/assets/fonts',{recursive:true})
 fs.copyFileSync('node_modules/katex/LICENSE',dest+'/assets/KATEX-LICENSE.txt')
@@ -134,7 +134,7 @@ function render(s,env){
     const plan=week&&p.path==='guide/schedule'
     const label=plan?+week<4?'agents':+week<8?'foundation':'project':''
     if(concepts[p.path]){
-     if(selected[p.path])chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+?)\n\n([\s\S]*?)\n\n<!-- \/concept -->/gm,(_,no,name,definition,examples)=>{
+     if(chunk.includes('<!-- /concept -->'))chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+?)\n\n([\s\S]*?)\n\n<!-- \/concept -->/gm,(_,no,name,definition,examples)=>{
        const t=concepts[p.path].find(v=>v.number===no)
        if(!t||t.name!==name)throw Error('Check '+no+' '+name)
        return keep(caseConcept(t,definition,examples,env,x=>md.renderInline(x,env),t===concepts[p.path][0]))
