@@ -288,37 +288,28 @@ html[data-page="appendix/slides"] .prose>p:last-child{font:15px/1.9 var(--sans)}
 .deck-directory{margin:12px 0}
 .deck-directory select,.deck-book select{flex:1;min-width:0;width:0;border:1px solid #c5cdd7;border-radius:2px;padding:7px 8px;background:#fff;color:#193452;font:14px/1.5 var(--sans);text-overflow:ellipsis}
 .deck-directory button{font:14px/1.6 var(--sans);color:var(--accent);padding:7px 2px}
-.section-map{border-top:1px solid #d7dfe9;font:14px/1.55 var(--sans);font-variant-numeric:tabular-nums}
-.section-line{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:0 12px;align-items:center;border-bottom:1px solid #dfe4eb;padding:6px 9px 6px 11px}
-.section-line.is-here{box-shadow:inset 3px 0 var(--accent);background:#f5f7fa}
-.section-line button{text-align:left;cursor:pointer;color:#263a54;line-height:1.65;padding:2px 0}
-.section-line>[data-part]{display:grid;grid-template-columns:7.1em 1fr;align-items:baseline;font-weight:550}
-.section-line>[data-part] span,.page-stops small,.page-stops button span{color:#586676;font-weight:400}
-.section-line>div{display:flex;flex-wrap:wrap;gap:2px 16px}
-.page-stops{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 .32em;color:#566175}
-.page-stops small{font-size:13px;white-space:nowrap}
-.page-stops [aria-current=page]{color:var(--accent);font-weight:650}
+.section-map{display:flex;flex-wrap:wrap;gap:1px 18px;font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.section-map[hidden]{display:none}
+.section-line{display:contents}
+.section-line button{cursor:pointer;color:#234368;line-height:1.6;padding:3px 0;text-align:left}
+.section-line button span,.section-line button small{font:inherit;color:#586676}
+.section-line button small{font-size:13px}
+.section-line.is-here button{font-weight:600}
+.section-line [aria-current=page]{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .section-line button:hover,.deck-directory button:hover{text-decoration:underline;text-underline-offset:3px}
 /* In the text the rail goes straight to the relevant concepts.
    The enlarged reader and the full catalogue keep the detailed controls. */
 #slides :is(.deck-nav,.deck-directory,.deck-book),#viewer .section-map{display:none}
-#slides .section-map{margin-top:10px}
+#slides .section-map{margin-top:5px}
 #viewer .deck-book{margin:6px 0 0}
 #viewer .deck:has(.deck-book):not(.zoomed) .deck-img img{max-height:calc(96dvh - 312px)}
 #slides .deck-img:is(:hover,:focus-visible)::after{content:"放大翻阅 · PDF";position:absolute;right:12px;bottom:12px;padding:4px 9px;border:1px solid #c4cfdd;background:rgba(255,255,255,.97);color:#1b395c;font:13px/1.45 var(--sans)}
 @media(max-width:650px){#viewer .deck:has(.deck-book):not(.zoomed) .deck-img img{max-height:none}}
 #viewer .deck-directory{margin:0 0 7px}
 @media(max-width:760px){
- .section-line{grid-template-columns:1fr;padding:5px 10px}
- .section-line>[data-part]{grid-template-columns:6.8em 1fr}
- .section-line>div{padding-left:6.8em}
  .deck-book,.deck-directory label,.deck-directory{gap:7px}
 }
 @media(max-width:540px){
- .section-line>div{padding-left:0;gap:0 10px}
- .section-line>[data-part]{display:block}
- .section-line>[data-part] span{display:inline;margin-right:.8em}
- .section-line .page-stops button{font-size:13px}
  .deck-directory label,.deck-book,.deck-directory select,.deck-book select,.deck-directory button{font-size:13px}
  .deck-directory select,.deck-book select{padding:7px 2px}
 }

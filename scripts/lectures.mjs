@@ -29,7 +29,7 @@ export function library(env){
  }).join('')
  return `<ul class="volume-list">${list}</ul>${deck(null,env)}`
 }
-// Each relevant section gets one row, even if several concepts share a page.
+// Group direct concept jumps by interval without duplicating the directory.
 export function deck(items,env){
  const {ranges,u}=env
  const collection=items===null
@@ -45,14 +45,13 @@ export function deck(items,env){
  const books=collection||keys.length===1?'':`<label class="deck-book">选择讲次<select class="book-choice">${keys.map(key=>`<option value="${key}">${esc(catalog[key].label+' · '+catalog[key].zh)}</option>`).join('')}</select></label>`
  const sections=collection?'':keys.map(key=>{
   const file=catalog[key],local=places.filter(p=>p.key===key)
-  const rows=file.sections.map(({a,b,title})=>{
+  const rows=file.sections.map(({a})=>{
    const bookmarks=local.filter(p=>p.a===a).sort((x,y)=>x.focus-y.focus)
    if(!bookmarks.length)return ''
-   const at=Object.groupBy(bookmarks,p=>p.focus)
-   const links=Object.entries(at).map(([p,hits])=>`<span class="page-stops">${hits.map(q=>`<button type="button" data-for-concept="${q.number}" title="${esc(q.note)}"><span>${q.number}</span> ${esc(q.name)}</button>`).join('、')} <small>${p} 页</small></span>`).join('')
-   return `<div class="section-line" data-at="${a}"><button type="button" data-part="${a}"><span>${pageLabel(a,b)}</span>${esc(title)}</button><div>${links}</div></div>`
+   const links=bookmarks.map(q=>`<button type="button" data-for-concept="${q.number}" title="${esc(q.note)}"><span>${q.number}</span> ${esc(q.name)} <small>${q.focus} 页</small></button>`).join('')
+   return `<div class="section-line" data-at="${a}">${links}</div>`
   }).join('')
-  return `<div class="section-map" data-book="${key}"${key===start.key?'':' hidden'}>${rows}</div>`
+  return `<div class="section-map" role="group" aria-label="按概念跳到对应页" data-book="${key}"${key===start.key?'':' hidden'}>${rows}</div>`
  }).join('')
  const options=initial.sections.map(({a,b,title})=>`<option value="${a}"${start.a===a?' selected':''}>${pageLabel(a,b)}　${esc(title)}</option>`).join('')
  const heading=collection?'<button type="button" data-hide-volume>收起课件</button>':`<a href="${u}appendix/slides/">资料索引 ${icon('arrow',15)}</a>`

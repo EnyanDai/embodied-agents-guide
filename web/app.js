@@ -512,7 +512,6 @@ if(deckRoot){
    for(const row of $$('.section-line',map)){
     const here=!map.hidden&&Number(row.dataset.at)===current.a
     row.classList.toggle('is-here',here)
-    $('[data-part]',row).setAttribute('aria-current',here?'location':'false')
    }
    for(const bt of $$('[data-for-concept]',map)){
     const point=places.find(p=>p.number===bt.dataset.forConcept)
@@ -608,7 +607,6 @@ if(deckRoot){
    if(d===deckRoot&&pic.getBoundingClientRect().top<40)d.closest(".lecture-reader").scrollIntoView({block:'start'})
   }
   $('[data-cover]',d).onclick=()=>{go(1);revealPage()}
-  $$('[data-part]',d).forEach(btn=>btn.onclick=()=>{go(Number(btn.dataset.part));revealPage()})
   $$('[data-for-concept]',d).forEach(btn=>btn.onclick=()=>{
    const n=btn.dataset.forConcept
    selectLesson(n,true);revealPage()
