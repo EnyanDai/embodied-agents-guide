@@ -1,0 +1,157 @@
+[
+  {
+    "id": "01-openarmx",
+    "title": "OpenArmX 抓瓶",
+    "credit": "课题组实机录像",
+    "duration": "00:22",
+    "question": "只看合拢这一帧，能断定瓶子已经拿稳吗？",
+    "section": "1.1",
+    "cues": [
+      {
+        "time": 0,
+        "label": "接近",
+        "note": "记录手和瓶子的相对位置。模型里把这一步记为 A。"
+      },
+      {
+        "time": 8,
+        "label": "对准",
+        "note": "此时合拢还是先调整？固定这项选择，用 MRP 评价抓法。允许两种动作，就进入 §1.2 的 MDP。"
+      },
+      {
+        "time": 17,
+        "label": "合拢",
+        "note": "想验证“离开桌面并保持两秒”，还需要看到哪些画面？这一判断决定 §1.4 的评测标准。"
+      }
+    ]
+  },
+  {
+    "id": "02-eureka",
+    "title": "Eureka 转笔",
+    "credit": "仿真录像",
+    "duration": "00:12",
+    "question": "一支笔一直在动，怎样判断它转得好？",
+    "section": "1.4",
+    "cues": [
+      {
+        "time": 0,
+        "label": "确定目标",
+        "note": "先规定想观察的转动方向。单次成功演示无法给出训练成功率。"
+      },
+      {
+        "time": 4,
+        "label": "辨别动作",
+        "note": "如果只奖励瞬时角速度，笔被甩出去会怎样计分？"
+      },
+      {
+        "time": 8,
+        "label": "检查结果",
+        "note": "如果要求转过一定角度后仍在手中，评测还需记录笔与手的相对位置。"
+      }
+    ],
+    "source": "https://eureka-research.github.io/"
+  },
+  {
+    "id": "03-openvla",
+    "title": "OpenVLA 按颜色取杯",
+    "credit": "两段实机录像并排，左侧片段结束后定格",
+    "duration": "00:04.5",
+    "question": "指令只换一个颜色词，夹爪会伸向哪里？",
+    "section": "2.1",
+    "cues": [
+      {
+        "time": 0,
+        "label": "看指令",
+        "note": "左边要求把粉杯放到盘子上，右边要求放蓝杯。先看两幅图里杯子的位置。"
+      },
+      {
+        "time": 1,
+        "label": "比方向",
+        "note": "观察夹爪向哪边移动。语言给出属性，图像决定目标所在的位置。"
+      },
+      {
+        "time": 3,
+        "label": "换位置",
+        "note": "若交换两只杯子的位置并保持指令不变，该怎样判断模型究竟在用颜色还是方位？见选题 B1。"
+      }
+    ],
+    "source": "https://openvla.github.io/"
+  },
+  {
+    "id": "04-pusht",
+    "title": "Diffusion Policy 推动 T 形块",
+    "credit": "Push-T 实验录像",
+    "duration": "00:09",
+    "question": "推一下，T 形块的位置和朝向为什么会同时变？",
+    "section": "2.4",
+    "cues": [
+      {
+        "time": 0,
+        "label": "找目标",
+        "note": "区分要移动的物块、目标轮廓和接触点。"
+      },
+      {
+        "time": 1.8,
+        "label": "看接触",
+        "note": "接触点偏离中心时，推力会让物块转动。观察下一段路径如何随之变化。"
+      },
+      {
+        "time": 5.6,
+        "label": "看修正",
+        "note": "图 2.4 能告诉你一次执行几步。单靠视频能看见修正动作，却无法精确读出模型调用次数。"
+      }
+    ],
+    "source": "https://diffusion-policy.cs.columbia.edu/"
+  },
+  {
+    "id": "05-inner-monologue",
+    "title": "Inner Monologue 开抽屉与取罐",
+    "credit": "原片为 4 倍速 · 人为设置干扰",
+    "duration": "00:54",
+    "question": "两次干扰之后，需要从同一步重来吗？",
+    "section": "3.1",
+    "cues": [
+      {
+        "time": 4,
+        "label": "读任务",
+        "note": "目标是把可乐放进最上面的抽屉。列出本轮调用需要的技能名和参数。"
+      },
+      {
+        "time": 15,
+        "label": "抽屉受阻",
+        "note": "发出过“开抽屉”的命令，但观测仍是关闭。该重试哪一项技能？"
+      },
+      {
+        "time": 36,
+        "label": "可乐被挪动",
+        "note": "抽屉已经打开，可乐却被放回台面。哪些旧信息仍然有效，哪个位置需要重新确认？"
+      }
+    ],
+    "source": "https://innermonologue.github.io/"
+  },
+  {
+    "id": "06-saycan",
+    "title": "SayCan 清理洒出的饮料",
+    "credit": "实机录像",
+    "duration": "00:59",
+    "question": "机器人为什么要先去找能用的物品？",
+    "section": "3.2",
+    "cues": [
+      {
+        "time": 8,
+        "label": "读任务",
+        "note": "从用户请求写下最终要达到的状态，列出两项可能有用的技能。"
+      },
+      {
+        "time": 16,
+        "label": "读分数",
+        "note": "看任务相关性和当下可行性如何改变技能排序。下文用另一组简化数字重算。"
+      },
+      {
+        "time": 38,
+        "label": "看下一步",
+        "note": "一项技能完成后，场景发生了变化。下一轮要重新评价哪些候选动作？"
+      }
+    ],
+    "source": "https://say-can.github.io/"
+  }
+]

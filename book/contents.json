@@ -1,0 +1,281 @@
+[
+  {
+    "title": "开始阅读",
+    "name": "guide",
+    "pages": [
+      {
+        "path": "guide/schedule",
+        "title": "十二周学习计划"
+      },
+      {
+        "path": "guide/preface",
+        "title": "前言"
+      }
+    ]
+  },
+  {
+    "title": "强化学习",
+    "name": "rl",
+    "pages": [
+      {
+        "path": "rl/return",
+        "title": "固定抓法的评价",
+        "number": "1.1",
+        "week": "1",
+        "question": "同一套抓法允许重试，第一次成功率能代表最终得分吗？",
+        "focus": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "path": "rl/decisions",
+        "title": "动作选择与价值学习",
+        "number": "1.2",
+        "week": "2",
+        "question": "同样对准了瓶子，多花一步调整手腕值得吗？",
+        "focus": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "path": "rl/control",
+        "title": "连续动作与控制策略",
+        "number": "1.3",
+        "week": "2",
+        "question": "瓶子在合拢前滚动了，机械臂还能修正吗？",
+        "focus": [
+          10,
+          11
+        ]
+      },
+      {
+        "path": "rl/rewards",
+        "title": "训练中的奖励设计",
+        "number": "1.4",
+        "week": "3",
+        "question": "模型写的奖励函数，怎样改变机器人学到的动作？",
+        "focus": [
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "path": "rl/reading",
+        "title": "课程与文献导读",
+        "number": "1.5",
+        "week": "1–3",
+        "question": "怎样用同一个抓取例子读懂价值、控制和奖励？",
+        "focus": [
+          1,
+          8,
+          13
+        ]
+      },
+      {
+        "path": "rl/projects",
+        "title": "研究选题",
+        "number": "1.6",
+        "week": "8–12",
+        "question": "怎样把一次抓瓶实验变成可检验的研究问题？"
+      }
+    ],
+    "number": "1"
+  },
+  {
+    "title": "生成式模型",
+    "name": "generative",
+    "pages": [
+      {
+        "path": "generative/language",
+        "title": "语言模型的预测对象",
+        "number": "2.1",
+        "week": "4",
+        "question": "模型在续写一句话和生成一次动作时，分别预测什么？",
+        "focus": [
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      {
+        "path": "generative/vla",
+        "title": "视觉、语言与动作",
+        "number": "2.2",
+        "week": "4",
+        "question": "指令说“蓝色”，模型怎样决定夹爪向哪边移动？",
+        "focus": [
+          21,
+          23,
+          24
+        ]
+      },
+      {
+        "path": "generative/diffusion",
+        "title": "扩散模型",
+        "number": "2.3",
+        "week": "5",
+        "question": "一条有序的动作轨迹为什么可以从随机噪声开始生成？",
+        "focus": [
+          25,
+          26,
+          27
+        ]
+      },
+      {
+        "path": "generative/policy",
+        "title": "动作序列的生成与执行",
+        "number": "2.4",
+        "week": "5",
+        "question": "两条轨迹都能到达终点，为什么它们的平均会撞上障碍物？",
+        "focus": [
+          28,
+          10
+        ]
+      },
+      {
+        "path": "generative/reading",
+        "title": "课程与文献导读",
+        "number": "2.5",
+        "week": "4–5",
+        "question": "从语言模型读到动作生成，哪几张图最重要？",
+        "focus": [
+          16,
+          21,
+          25
+        ]
+      },
+      {
+        "path": "generative/projects",
+        "title": "研究选题",
+        "number": "2.6",
+        "week": "8–12",
+        "question": "换一条指令或一条路径，目标还能保持不变吗？"
+      }
+    ],
+    "number": "2"
+  },
+  {
+    "title": "智能体",
+    "name": "agents",
+    "pages": [
+      {
+        "path": "agents/loop",
+        "title": "观测、工具与执行循环",
+        "number": "3.1",
+        "week": "6",
+        "question": "抽屉没有打开，下一次调用应该改变什么？",
+        "focus": [
+          29,
+          30,
+          32,
+          33
+        ]
+      },
+      {
+        "path": "agents/skills",
+        "title": "语言模型与已学技能的协同",
+        "number": "3.2",
+        "week": "6",
+        "question": "一句正确的指令，为什么还可能选出执行不了的动作？",
+        "focus": [
+          35,
+          36
+        ]
+      },
+      {
+        "path": "agents/evaluation",
+        "title": "从动作结果到任务结果",
+        "number": "3.3",
+        "week": "7",
+        "question": "夹爪每次都能合拢，为什么用户还是没拿到饮料？",
+        "focus": [
+          37,
+          38,
+          51
+        ]
+      },
+      {
+        "path": "agents/harness",
+        "title": "智能体系统与运行框架",
+        "number": "3.4",
+        "week": "7",
+        "question": "两次定位的结果先后返回，控制器应该相信哪一条？",
+        "focus": [
+          33,
+          39,
+          40
+        ]
+      },
+      {
+        "path": "agents/reading",
+        "title": "课程与文献导读",
+        "number": "3.5",
+        "week": "6–7",
+        "question": "遇到一次失败，应该回到哪一篇论文？",
+        "focus": [
+          30,
+          35,
+          38
+        ]
+      },
+      {
+        "path": "agents/projects",
+        "title": "研究选题",
+        "number": "3.6",
+        "week": "8–12",
+        "question": "什么时候值得多问一句或再看一眼？"
+      }
+    ],
+    "number": "3"
+  },
+  {
+    "title": "项目与协作",
+    "name": "projects",
+    "pages": [
+      {
+        "path": "guide/project",
+        "title": "个人项目指南",
+        "week": "8–12"
+      },
+      {
+        "path": "guide/contribute",
+        "title": "提问与共同修订"
+      }
+    ]
+  },
+  {
+    "title": "资料与索引",
+    "name": "appendix",
+    "pages": [
+      {
+        "path": "references",
+        "title": "参考资料"
+      },
+      {
+        "path": "appendix/media",
+        "title": "案例录像与图版"
+      },
+      {
+        "path": "appendix/math",
+        "title": "数学与编程补读索引",
+        "short": "数学与编程补读"
+      },
+      {
+        "path": "appendix/symbols",
+        "title": "主要符号"
+      },
+      {
+        "path": "appendix/glossary",
+        "title": "中英文术语索引"
+      }
+    ]
+  }
+]
