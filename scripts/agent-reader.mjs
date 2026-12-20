@@ -2,16 +2,6 @@ import {esc,external,icon} from './ui.mjs'
 import {termId,recap} from './learning.mjs'
 
 import {resourceLinks} from './study.mjs'
-export function chapterDeck(items,env,deck){
- items=items.filter(t=>env.readings[t.number])
- const catalog={},ranges={}
- for(const t of items){
-  const r=env.readings[t.number],c=env.publicCatalog[r.key]
-  catalog[r.key]={...c,file:c.slug+'.pdf'}
-  ranges[t.number]=[[r.key,r.a,r.b,r.read]]
- }
- return deck(items,catalog,ranges,env.u,true)
-}
 export function caseConcept(t,definition,material,env,renderInline,first){
  const id=termId(t)
  env.term=t.number

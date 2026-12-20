@@ -70,9 +70,6 @@
 .prose .reading-title h2,.reading-title h2.sources-heading{padding:0;margin:0;font-size:23px;font-weight:700;letter-spacing:0}
 .lecture-reader{margin-top:1.65em}
 .deck{margin-top:15px;font-family:var(--sans);font-size:14px}
-.lecture-control{display:flex;flex-wrap:wrap;gap:9px 19px;margin:4px 0 11px}
-.lecture-control label{display:flex;align-items:center;gap:7px;color:var(--muted);flex:1 1 255px;min-width:0;font-size:13.5px}
-.lecture-control select{cursor:pointer;min-width:0;background:white;border:1px solid #c3c7ce;border-radius:3px;padding:8px 4px;color:var(--ink);flex:1;max-width:100%;font-size:14px;text-overflow:ellipsis}
 .deck-bar{flex-wrap:wrap;gap:3px 13px}
 .deck-bar strong{font-size:15px;color:#213e66}
 .deck-bar span{font-size:13.5px}
@@ -102,9 +99,7 @@
 @media(pointer:coarse){.page-track{height:44px}.page-slider::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px}}
 
 .lecture-note{font-size:13px;color:var(--muted);margin:12px 0 0;line-height:1.55}
-.lecture-note button{color:var(--teal);text-decoration:underline}
 #viewer:has(.deck){padding:15px 21px 14px;width:min(97vw,calc(163dvh - 350px),1600px);min-width:min(96vw,570px);max-height:96dvh}
-#viewer .lecture-control{margin-right:37px}
 #viewer .deck-img img{max-height:calc(96dvh - 208px)}
 #viewer .deck.zoomed .deck-img{overflow:auto;cursor:zoom-out;max-height:calc(96dvh - 208px)}
 #viewer .deck.zoomed .deck-img img{min-width:1550px;max-height:none}
@@ -134,9 +129,7 @@ section.bibsection{border:none;padding:0;display:block;margin-top:1.8rem}
  .deck-actions{width:auto}.deck-nav{gap:6px 10px}.deck-nav .get-pdf span{display:none}
  .deck-nav a{font-size:13px}.deck-nav .get-pdf{margin-left:auto}
  .deck-nav .page-counter input{width:37px}.page-counter{font-size:13px}.deck-nav .deck-actions button{width:30px}
- .lecture-control label{flex-basis:100%}.lecture-control{gap:6px}
  #viewer:has(.deck){padding:12px}
- #viewer .lecture-control{margin-right:32px}
  #viewer .deck-img img{max-height:none}
  .sequence .roles b{font-size:14px}.prose .sequence li{font-size:13px}
  .measure svg{font-size:21px}.trial button{padding:6px 12px}
@@ -144,7 +137,7 @@ section.bibsection{border:none;padding:0;display:block;margin-top:1.8rem}
  .bibsection .entry{grid-template-columns:38px minmax(0,1fr)}
  .loc-row{grid-template-columns:100%;gap:4px}
 }
-@media print{.term-row,.sequence,.boundary,.entry{break-inside:avoid}.study-trail,.term-main figcaption{font-size:10pt}.get-pdf,.lecture-control,.page-track,.lecture-note,.goto-ref{display:none!important}.term-main{display:grid;grid-template-columns:60% 36%}}
+@media print{.term-row,.sequence,.boundary,.entry{break-inside:avoid}.study-trail,.term-main figcaption{font-size:10pt}.get-pdf,.deck-directory,.deck-book,.page-track,.lecture-note,.goto-ref{display:none!important}.term-main{display:grid;grid-template-columns:60% 36%}}
 .bibsection .compact-refs .ref-text>p{display:block;margin:4px 0 5px}
 .prose .cite,.study-trail .cite{position:static;vertical-align:super;line-height:1.1}
 .study-trail .cite{vertical-align:baseline}
@@ -224,22 +217,13 @@ input[type="checkbox"]{accent-color:var(--accent)}
 }
 .lecture-reader{position:relative}
 .lesson-target{display:block;position:absolute;inset:0 auto auto 0;height:1px;width:1px;pointer-events:none}
-.concept-tabs{display:flex;align-items:center;flex-wrap:wrap;column-gap:21px;row-gap:3px;margin:0 0 15px;border-bottom:1px solid var(--rule)}
-.concept-tabs button{border-bottom:2px solid transparent;color:var(--muted);font:500 15px/1.65 var(--sans);padding:7px 0 8px;margin:0 0 -1px}
-.concept-tabs button span{font-variant-numeric:tabular-nums;margin-right:.15em}
-.concept-tabs button:hover{color:var(--ink);border-color:#b4becd}
-.concept-tabs button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:650}
-#viewer .concept-tabs{margin-right:34px}
-.concept-tabs+.deck-bar{justify-content:space-between;align-items:baseline;column-gap:9px}
 .prose .reading-pair a .icon{display:inline;vertical-align:middle}
 @media(max-width:640px){
- .concept-tabs{column-gap:15px;row-gap:4px;margin-bottom:10px}
- .concept-tabs button{font-size:14px;padding:7px 0}
  .prose .reading-pair a{margin-right:0}
  .prose .reading-pair .icon{width:11px}
 }
 .reading-pair a em{white-space:nowrap;font-style:normal;font-weight:400}
-.lesson-jump{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font:14px/1.7 var(--sans);margin:-2px 0 12px}.lesson-jump button{cursor:pointer;text-decoration:underline;text-underline-offset:4px;color:var(--accent);white-space:nowrap}.lesson-jump button[aria-pressed=true]{font-weight:650}.lesson-jump span{color:var(--muted);flex:1 1 16em}.reading-guide{color:var(--muted)}.reading-pair .reading-guide a{white-space:nowrap;margin-right:.5em!important;font-weight:600}.reading-pair a em{white-space:nowrap}
+.reading-guide{color:var(--muted)}.reading-pair .reading-guide a{white-space:nowrap;margin-right:.5em!important;font-weight:600}.reading-pair a em{white-space:nowrap}
 .prose .reading-pair{line-height:1.65;border:0;border-top:1px solid #dce0e6;padding:14px 0 0;gap:9px;margin:18px 0 0}
 .reading-pair>div{grid-template-columns:3em minmax(0,1fr);gap:4px}
 .reading-pair>div>b,.reading-pair>div+div>b{color:#283448;font-weight:600}
@@ -278,3 +262,63 @@ html[data-page="appendix/slides"] .prose>p:last-child{font:15px/1.9 var(--sans)}
 @media(max-width:880px) and (min-width:621px){.home-content .chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.home-content .chapters section{padding:0;min-height:0}.home-content .teaser-media{position:static;width:100%;height:auto;aspect-ratio:1.75}.home-content .teaser h3{font-size:16px;gap:7px}.home-content .teaser h3 span{font-size:15px}}
 @media(max-width:620px){.home-content .chapters{grid-template-columns:1fr;gap:18px}.home-content .teaser{display:flex;align-items:center;gap:15px}.home-content .teaser-media{width:35%;aspect-ratio:1.6;flex-shrink:0}.home-content .teaser h3{font-size:17px;margin:0;gap:6px}.home-index{font-size:15px;gap:1.4em}.home-content .sections{margin:22px 0}.home-content .cover-art{max-width:315px}.home-content .foot{gap:12px}}
 @media(max-width:620px){.home-content .chapters section{min-height:0}.home-content .chapters{gap:20px}.home-content .teaser h3{font-size:clamp(15px,4.2vw,18px)}}
+/* One syllabus per PDF. A numbered bookmark names a page in a section. */
+.lecture-reader .deck-bar{justify-content:space-between;align-items:baseline}
+.lesson-target,.deck-directory{scroll-margin-top:14px}
+.deck-book,.deck-directory label,.deck-directory{display:flex;align-items:center;gap:12px;min-width:0}
+.deck-book,.deck-directory label{flex:1;color:var(--muted);white-space:nowrap}
+.deck-book{margin:0 0 13px}
+.deck-directory{margin:12px 0}
+.deck-directory select,.deck-book select{flex:1;min-width:0;width:0;border:1px solid #c5cdd7;border-radius:2px;padding:7px 8px;background:#fff;color:#193452;font:14px/1.5 var(--sans);text-overflow:ellipsis}
+.deck-directory button{font:14px/1.6 var(--sans);color:var(--accent);padding:7px 2px}
+.section-map{border-top:1px solid #d7dfe9;font:14px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+.section-line{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:0 12px;align-items:center;border-bottom:1px solid #dfe4eb;padding:6px 9px 6px 11px}
+.section-line.is-here{box-shadow:inset 3px 0 var(--accent);background:#f5f7fa}
+.section-line button{text-align:left;cursor:pointer;color:#263a54;line-height:1.65;padding:2px 0}
+.section-line>[data-part]{display:grid;grid-template-columns:7.1em 1fr;align-items:baseline;font-weight:550}
+.section-line>[data-part] span,.page-stops small,.page-stops button span{color:#586676;font-weight:400}
+.section-line>div{display:flex;flex-wrap:wrap;gap:2px 16px}
+.page-stops{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 .32em;color:#566175}
+.page-stops small{font-size:13px;white-space:nowrap}
+.page-stops [aria-current=page]{color:var(--accent);font-weight:650}
+.section-line button:hover,.deck-directory button:hover{text-decoration:underline;text-underline-offset:3px}
+#viewer .section-map,#viewer .deck-book{display:none}
+#viewer .deck-directory{margin:0 0 7px}
+@media(max-width:760px){
+ .section-line{grid-template-columns:1fr;padding:5px 10px}
+ .section-line>[data-part]{grid-template-columns:6.8em 1fr}
+ .section-line>div{padding-left:6.8em}
+ .deck-book,.deck-directory label,.deck-directory{gap:7px}
+}
+@media(max-width:540px){
+ .section-line>div{padding-left:0;gap:0 10px}
+ .section-line>[data-part]{display:block}
+ .section-line>[data-part] span{display:inline;margin-right:.8em}
+ .section-line .page-stops button{font-size:13px}
+ .deck-directory label,.deck-book,.deck-directory select,.deck-book select,.deck-directory button{font-size:13px}
+ .deck-directory select,.deck-book select{padding:7px 2px}
+}
+.lecture-note{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 1.2em;font-variant-numeric:tabular-nums}
+.lecture-note a{color:var(--accent);text-decoration:underline;text-decoration-color:#adb8c7;text-underline-offset:3px}
+html[data-page="appendix/slides"] .prose .volume-list li{align-items:baseline;gap:11px}
+.volume-list .browse-volume{display:grid;align-items:baseline;grid-template-columns:4em minmax(0,1fr) max-content;gap:4px;flex:1}
+.volume-week{white-space:nowrap;font-variant-numeric:tabular-nums}
+.volume-name{text-wrap:balance}
+.prose .deck-book+.deck-bar strong{display:none}
+.prose .deck-book{margin-bottom:5px}
+.volume-list .browse-volume[aria-expanded=true]{font-weight:650}
+.browse-volume[aria-expanded=true] .icon{transform:rotate(180deg)}
+.browse-volume small,.prose .volume-list li a.grab-volume{white-space:nowrap;font:13px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.browse-volume small{color:var(--muted)}
+html[data-page="appendix/slides"] .prose .grab-volume{font-size:13px;white-space:nowrap;min-width:5.5em;text-align:right}
+#course-preview{scroll-margin-top:10px}
+#course-preview .reading-title{margin-top:14px}
+#course-preview .reading-title h2{margin-top:0}
+[data-hide-volume]{font:14px/1.5 var(--sans);color:var(--accent)}
+[data-hide-volume]:hover{text-decoration:underline}
+html[data-page="appendix/slides"] article>.prose{container:references / inline-size}
+@container references (max-width:780px){html[data-page="appendix/slides"] .prose .volume-list{display:block}}
+@media(max-width:440px){
+ html[data-page="appendix/slides"] .prose .volume-list li{gap:8px}
+ html[data-page="appendix/slides"] .prose .volume-list .browse-volume{font-size:14px}
+}

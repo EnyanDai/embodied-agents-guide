@@ -15,9 +15,9 @@
 <!-- study 2.9 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.4　马尔可夫决策过程](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#34-马尔可夫决策过程)　对照两种马尔可夫过程，找出引入动作后转移和奖励发生的变化。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 10–23 页](../media/aiaa5032/week-05.pdf#page=10)　沿网格世界的例子，分清动作选择、转移概率和奖励。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[网格世界、MDP 的要素与马尔可夫性 · 第 12–16 页](../media/aiaa5032/week-05.pdf#page=12)　[定位第 14 页](../media/aiaa5032/week-05.pdf#page=14)　对照网格世界，找出状态、动作、转移规律和奖励。
 
-***视频***　[斯坦福 CS224R 第 1 讲 · 用状态、动作、转移和奖励建立决策模型 · 15:17 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=917s)
+***视频***　[斯坦福 CS234（2024） 第 2 讲 · 在马尔可夫奖励过程中引入动作 · 12:49–14:43](https://www.youtube.com/watch?v=gHdsUUGcBC0&t=769s)
 <!-- /study -->
 
 <a name="concept-2-10"></a>
@@ -29,11 +29,11 @@
 <a name="lecture-2-10-focus"></a>
 
 <!-- study 2.10 -->
-***讲义***　[《动手学强化学习》 第 7 章 §7.2　CartPole 环境](https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境)　查表 7-1，想一想只知道小车的位置，为什么还难预测它下一刻在哪里。
+***讲义***　[《动手学强化学习》 第 7 章 §7.2　CartPole 环境](https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境)　看表 7-1 的四个状态分量。若只给出小车位置，缺少哪些预测运动所需的信息？
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 10–23 页](../media/aiaa5032/week-05.pdf#page=10)　沿网格世界的例子，分清动作选择、转移概率和奖励。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[状态与动作、转移概率和撞墙自环 · 第 22–27 页](../media/aiaa5032/week-05.pdf#page=22)　[定位第 24 页](../media/aiaa5032/week-05.pdf#page=24)　红鸟的位置表示状态。向北移动后，哪些结果会让状态改变？
 
-***视频***　[斯坦福 CS224R 第 1 讲 · 状态与观测有什么区别 · 15:17 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=917s)
+***视频***　[斯坦福 CS224R 第 1 讲 · 如何定义任务里的状态和观测 · 15:17–20:13](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=917s)
 <!-- /study -->
 
 <a name="concept-2-11"></a>
@@ -47,9 +47,9 @@
 <!-- study 2.11 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.2.2　马尔可夫性质](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#322-马尔可夫性质)　重点读“充分统计量”，理解预测下一步时何以不必再翻查全部历史。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 12–30 页](../media/aiaa5032/week-05.pdf#page=12)　对照转移树，判断预测下一步需要保留哪些信息。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[网格世界、MDP 的要素与马尔可夫性 · 第 12–16 页](../media/aiaa5032/week-05.pdf#page=12)　[定位第 15 页](../media/aiaa5032/week-05.pdf#page=15)　已知当前位置和下一步动作，还需要知道来时的路径吗？
 
-***视频***　[斯坦福 CS224R 第 1 讲 · 预测下一步需要哪些历史信息 · 20:13 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1213s)
+***视频***　[斯坦福 CS224R 第 1 讲 · 预测下一步需要哪些历史信息 · 20:13–23:24](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1213s)
 <!-- /study -->
 
 ## 动作会带来什么后果？
@@ -63,11 +63,9 @@
 <a name="lecture-2-12-focus"></a>
 
 <!-- study 2.12 -->
-***讲义***　[《动手学强化学习》 第 3 章 §3.4.4　贝尔曼期望方程](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#344-贝尔曼期望方程)　沿图 3-4 中“概率前往”的三条虚线，核对到达各状态的概率之和。
+***讲义***　[《动手学强化学习》 第 3 章 §3.4.4　贝尔曼期望方程](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#344-贝尔曼期望方程)　图 3-4 给出转移实例。固定一个动作，把三条虚线对应的 0.2、0.4、0.4 相加。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 10–23 页](../media/aiaa5032/week-05.pdf#page=10)　沿网格世界的例子，分清动作选择、转移概率和奖励。
-
-***视频***　[斯坦福 CS224R 第 1 讲 · 给定状态与动作后的转移分布 · 20:13 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1213s)
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[状态与动作、转移概率和撞墙自环 · 第 22–27 页](../media/aiaa5032/week-05.pdf#page=22)　[定位第 25 页](../media/aiaa5032/week-05.pdf#page=25)　把向北时的三种结果加起来，再看撞墙时怎样合并概率。
 <!-- /study -->
 
 <a name="concept-2-13"></a>
@@ -81,9 +79,9 @@
 <!-- study 2.13 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.3　马尔可夫奖励过程](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#33-马尔可夫奖励过程)　对照折扣因子接近零和接近一的情形，判断远期奖励各占多大分量。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 32–51 页](../media/aiaa5032/week-05.pdf#page=32)　沿迷宫中的一条路径，逐步检查回报和价值的计算。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[折扣因子与整条轨迹的回报 · 第 32–37 页](../media/aiaa5032/week-05.pdf#page=32)　[定位第 34 页](../media/aiaa5032/week-05.pdf#page=34)　比较同一笔奖励现在收到和两步后收到的权重。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 折扣因子怎样改变远期奖励的权重 · 52:03 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=3123s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 折扣因子怎样改变远期奖励的权重 · 52:03–56:20](https://www.youtube.com/watch?v=oejFZShW9hU&t=3123s)
 <!-- /study -->
 
 ## 同一个任务可以怎样建模？
@@ -97,9 +95,9 @@
 <a name="lecture-2-14-focus"></a>
 
 <!-- study 2.14 -->
-***讲义***　[《动手学强化学习》 第 7 章 §7.2　CartPole 环境](https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境)　把表 7-1 和表 7-2 并排看，分辨车杆的连续状态与两个离散动作。
+***讲义***　[《动手学强化学习》 第 7 章 §7.2　CartPole 环境](https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境)　对照表 7-1 与表 7-2，分辨四维连续状态和向左、向右两个离散动作。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 10–23 页](../media/aiaa5032/week-05.pdf#page=10)　沿网格世界的例子，分清动作选择、转移概率和奖励。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[状态与动作、转移概率和撞墙自环 · 第 22–27 页](../media/aiaa5032/week-05.pdf#page=22)　[定位第 24 页](../media/aiaa5032/week-05.pdf#page=24)　列出可选方向，再区分「选择向北」和「实际走到北边」。
 <!-- /study -->
 
 <a name="concept-2-15"></a>
@@ -113,9 +111,7 @@
 <!-- study 2.15 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.4　马尔可夫决策过程](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#34-马尔可夫决策过程)　看本书如何按状态和动作定义奖励函数，再想想它与一次实得奖励的区别。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 10–23 页](../media/aiaa5032/week-05.pdf#page=10)　沿网格世界的例子，分清动作选择、转移概率和奖励。
-
-***视频***　[斯坦福 CS224R 第 1 讲 · 同一任务下如何为状态和动作打分 · 23:24 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1404s)
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[每步奖励怎样改变最优路线 · 第 17–21 页](../media/aiaa5032/week-05.pdf#page=17)　[定位第 17 页](../media/aiaa5032/week-05.pdf#page=17)　从一次移动的奖励开始，比较每步代价变化后最优路线怎样改变。
 <!-- /study -->
 
 <a name="concept-2-16"></a>
@@ -125,7 +121,7 @@
 <!-- study 2.16 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.3　马尔可夫奖励过程](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#33-马尔可夫奖励过程)　从状态转移矩阵出发，找出加入奖励函数和折扣因子后能多算什么。
 
-***视频***　[斯坦福 CS234 第 2 讲 · 给马尔可夫过程加入奖励 · 13:05 起](https://www.youtube.com/watch?v=E3f2Camj0Is&t=785s)
+***视频***　[斯坦福 CS234（2019） 第 2 讲 · 给马尔可夫过程加入奖励 · 13:05–14:37](https://www.youtube.com/watch?v=E3f2Camj0Is&t=785s)
 <!-- /study -->
 
 <a name="slides"></a>

@@ -1,3 +1,4 @@
+import {lectureIndex,pageLabel} from './lecture-index.mjs'
 import fs from 'node:fs'
 import {readRefs} from './widgets.mjs'
 import {citeText} from './citations.mjs'
@@ -11,7 +12,8 @@ function labelSources(s){
 import {lessonId,studyItems} from './study.mjs'
 const load=file=>JSON.parse(fs.readFileSync('book/'+file+'.json','utf8'))
 const books=load('study-books'),readings=load('agent-reading'),catalog=load('public-lectures')
-const groups=load('contents'),concepts=load('concepts'),slides=load('slides'),ranges=load('lecture-ranges')
+const groups=load('contents'),concepts=load('concepts'),slides=load('slides')
+const index=lectureIndex(load('lecture-ranges'),slides,catalog,concepts),ranges=index.ranges
 const checked=process.argv.includes('--check')
 function save(file,data){
  if(fs.readFileSync(file,'utf8')===data)return
@@ -21,13 +23,16 @@ function save(file,data){
 function anchors(n){
  return ['','-focus'].map(s=>'<'+'a name="'+lessonId(n)+s+'"></a>\n\n').join('')
 }
-const env={books,readings,publicCatalog:catalog,slides,ranges,courseVideo:load('course-video')}
+const env={books,readings,...index,courseVideo:load('course-video')}
 function asMarkdown(t){
  const list=studyItems(t,env),n=t.number
  const lines=list.map(x=>{
-  const full=x.count?'（全 '+x.count+' 页）':x.time?' · '+x.time+' 起':''
-  const span=x.count?'　[第 '+x.a+'–'+x.b+' 页]('+x.url+'#page='+x.a+')':''
-  return '***'+x.type+'***　['+x.title+full+']('+x.url+')'+span+(x.note?'　'+x.note:'')
+  const full=x.count?'（全 '+x.count+' 页）':x.time?' · '+x.time+(x.end?'–'+x.end:' 起'):''
+  if(x.count){
+   const focus=x.a===x.b?'':'　[定位第 '+x.focus+' 页]('+x.url+'#page='+x.focus+')'
+   return '***课件***　['+x.title+full+']('+x.url+')　['+x.section+' · '+pageLabel(x.a,x.b)+']('+x.url+'#page='+x.a+')'+focus+'　'+x.note
+  }
+  return '***'+x.type+'***　['+x.title+full+']('+x.url+')'+(x.note?'　'+x.note:'')
  })
  return (list.some(x=>x.count)?anchors(n):'')+'<!-- study '+n+' -->\n'+lines.join('\n\n')+'\n<!-- /study -->'
 }
@@ -70,4 +75,4 @@ const extra=`
 
 [案例录像](./media.md)　[术语](./glossary.md)　[符号](./symbols.md)　[数学与编程](./math.md)　[文献](../references.md)
 `
-save('book/appendix/slides.md',top+files+extra)
+save('book/appendix/slides.md',top+'<!-- library -->\n'+files+'\n<!-- /library -->'+extra)

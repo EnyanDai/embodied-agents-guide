@@ -28,9 +28,9 @@
 <!-- study 1.18 -->
 ***讲义***　[《Hello-Agents》 第 14 章 §14.2.1–14.2.2　什么是 TODO 驱动的研究](https://datawhalechina.github.io/hello-agents/#/chapter14/%E7%AC%AC%E5%8D%81%E5%9B%9B%E7%AB%A0%20%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6%E6%99%BA%E8%83%BD%E4%BD%93?id=_1421-%e4%bb%80%e4%b9%88%e6%98%af-todo-%e9%a9%b1%e5%8a%a8%e7%9a%84%e7%a0%94%e7%a9%b6)　看研究助手怎样把一个宽泛问题拆成可以分别查证的待办项。
 
-***课件***　[斯坦福 CS329Z · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[第 8–30 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=8)　从固定工作流读到动态分解，把任务顺序和可并行步骤标出来。
+***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[工作流、任务分解与并行调度 · 第 8–30 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=8)　[定位第 19 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=19)　看调度者怎样把大任务分派给多个执行者，再同预先写好的工作流比较。
 
-***视频***　[斯坦福 CS329Z · 如何分解任务、安排先后与并行步骤 · 06:57 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=417s)
+***视频***　[斯坦福 CS329Z 第 6 讲 · 如何分解任务、安排先后与并行步骤 · 06:57 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=417s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -52,9 +52,9 @@
 <!-- study 1.19 -->
 ***讲义***　[《Hello-Agents》 第 4 章 §4.3.1–4.3.4　Plan-and-Solve 的工作原理](https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_431-plan-and-solve-%e7%9a%84%e5%b7%a5%e4%bd%9c%e5%8e%9f%e7%90%86)　对照图 4.2 和运行实例，找出规划器交给执行器的信息。
 
-***课件***　[斯坦福 CS329Z · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[第 31–54 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=31)　对照逐步决策和先列出依赖关系再调度的做法。
+***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[先规划后执行与任务依赖 · 第 47–54 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=47)　[定位第 47 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=47)　在 ReWOO 和 LLMCompiler 中辨认预先确定的任务依赖与可并行步骤。
 
-***视频***　[斯坦福 CS329Z · LLMCompiler 怎样并行查询微软与苹果的市值 · 52:14 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=3134s)
+***视频***　[斯坦福 CS329Z 第 6 讲 · LLMCompiler 怎样并行查询微软与苹果的市值 · 52:14 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=3134s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -76,9 +76,9 @@
 <!-- study 1.20 -->
 ***讲义***　[《Hello-Agents》 第 6 章 §6.2.1–6.2.4　AutoGen 的核心机制](https://datawhalechina.github.io/hello-agents/#/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_621-autogen-%e7%9a%84%e6%a0%b8%e5%bf%83%e6%9c%ba%e5%88%b6)　先读 AutoGen 的角色和消息机制，再看软件开发团队怎样分工、交接和结束对话。
 
-***课件***　[斯坦福 CS329Z · 多智能体系统（全 92 页）](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf)　[第 7–40 页](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=7)　先判断何时需要多个角色，再比较几种分工和通信方式。
+***课件***　[斯坦福 CS329Z 第 8 讲 · 多智能体系统（全 92 页）](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf)　[单智能体与多智能体的适用条件 · 第 7–15 页](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=7)　[定位第 10 页](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf#page=10)　先看多个角色怎样构成一个系统，再到第 16 页比较不同的调度方式。
 
-***视频***　[斯坦福 CS329Z · 多智能体的角色分工与调度方式 · 16:54 起](https://www.youtube.com/watch?v=TlX_ft_PQIM&t=1014s)
+***视频***　[斯坦福 CS329Z 第 8 讲 · 多智能体的角色分工与调度方式 · 16:54 起](https://www.youtube.com/watch?v=TlX_ft_PQIM&t=1014s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -100,9 +100,9 @@
 <!-- study 1.21 -->
 ***讲义***　[《Hello-Agents》 第 4 章 §4.4.1–4.4.2　Reflection 机制的核心思想](https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_441-reflection-%e6%9c%ba%e5%88%b6%e7%9a%84%e6%a0%b8%e5%bf%83%e6%80%9d%e6%83%b3)　从图 4.3 找出评价结果怎样进入下一次尝试。再比较自我反思与外部测试。
 
-***课件***　[斯坦福 CS329Z · 评测与基准设计（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf)　[第 30–51 页](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=30)　对照任务、执行环境和验证条件，分析哪些证据足以判定成功。
+***课件***　[斯坦福 CS329Z 第 13 讲 · 评测与基准设计（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf)　[智能体任务、环境与验证方法 · 第 29–51 页](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=29)　[定位第 36 页](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf#page=36)　将验证条件与前两页的任务和环境对照，判断哪些证据足以证明任务成功。
 
-***视频***　[斯坦福 CS329Z · 任务结果怎样验证 · 39:33 起](https://www.youtube.com/watch?v=_iVIugwpiUI&t=2373s)
+***视频***　[斯坦福 CS329Z 第 13 讲 · 任务结果怎样验证 · 39:33 起](https://www.youtube.com/watch?v=_iVIugwpiUI&t=2373s)
 <!-- /study -->
 
 <!-- /concept -->

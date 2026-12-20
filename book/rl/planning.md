@@ -21,7 +21,9 @@
 <!-- study 2.17 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.3.1　回报](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#331-回报)　沿图 3-2 的示例序列手算回报，检查每笔奖励应乘几次折扣因子。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 32–51 页](../media/aiaa5032/week-05.pdf#page=32)　沿迷宫中的一条路径，逐步检查回报和价值的计算。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[折扣因子与整条轨迹的回报 · 第 32–37 页](../media/aiaa5032/week-05.pdf#page=32)　[定位第 35 页](../media/aiaa5032/week-05.pdf#page=35)　用三笔奖励算一次回报，再把它拆成首步奖励和剩余回报。
+
+***视频***　[斯坦福 CS234（2019） 第 2 讲 · 一条路径的回报与起点的价值 · 14:37–16:32](https://www.youtube.com/watch?v=E3f2Camj0Is&t=877s)
 <!-- /study -->
 
 <a name="concept-2-18"></a>
@@ -35,9 +37,9 @@
 <!-- study 2.18 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.4.2　状态价值函数](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#342-状态价值函数)　读定义时先固定起点和策略，再想想求期望时哪些量还会变化。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 32–51 页](../media/aiaa5032/week-05.pdf#page=32)　沿迷宫中的一条路径，逐步检查回报和价值的计算。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[固定策略的价值与贝尔曼期望方程 · 第 62–66 页](../media/aiaa5032/week-05.pdf#page=62)　[定位第 63 页](../media/aiaa5032/week-05.pdf#page=63)　固定向东的策略，比较从不同格子出发能得到多少回报。
 
-***视频***　[斯坦福 CS224R 第 1 讲 · 从指定状态出发的期望回报 · 47:09 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2829s)
+***视频***　[斯坦福 CS224R 第 1 讲 · 从指定状态出发的期望回报 · 47:09–48:48](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2829s)
 <!-- /study -->
 
 <a name="concept-2-19"></a>
@@ -51,9 +53,9 @@
 <!-- study 2.19 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.4.3　动作价值函数](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#343-动作价值函数)　先指定第一步动作，再看怎样按策略概率把各个动作的价值加权成状态价值。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 32–51 页](../media/aiaa5032/week-05.pdf#page=32)　沿迷宫中的一条路径，逐步检查回报和价值的计算。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[策略改进与完整的策略迭代 · 第 67–70 页](../media/aiaa5032/week-05.pdf#page=67)　[定位第 67 页](../media/aiaa5032/week-05.pdf#page=67)　只把第一步换成向北，后面仍按原策略行动。第 68 页比较四种动作。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 先固定一个动作，价值怎样改变 · 04:22 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=262s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 先固定一个动作，价值怎样改变 · 04:22–09:48](https://www.youtube.com/watch?v=oejFZShW9hU&t=262s)
 <!-- /study -->
 
 <a name="concept-2-20"></a>
@@ -67,9 +69,9 @@
 <!-- study 2.20 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.4.4　贝尔曼期望方程](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#344-贝尔曼期望方程)　对照图 3-4，看动作选择和环境转移这两种随机性如何进入期望。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 32–51 页](../media/aiaa5032/week-05.pdf#page=32)　沿迷宫中的一条路径，逐步检查回报和价值的计算。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[固定策略的价值与贝尔曼期望方程 · 第 62–66 页](../media/aiaa5032/week-05.pdf#page=62)　[定位第 65 页](../media/aiaa5032/week-05.pdf#page=65)　固定向东的策略，按转移概率对即时奖励和后续价值加权。对照第 45 页，看看换成最优方程时多了哪一步。
 
-***视频***　[斯坦福 CS224R 第 6 讲 · 从贝尔曼方程到最优性方程 · 20:57 起](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1257s)
+***视频***　[斯坦福 CS234（2019） 第 2 讲 · 马尔可夫奖励过程的贝尔曼方程 · 23:19–26:52](https://www.youtube.com/watch?v=E3f2Camj0Is&t=1399s)
 <!-- /study -->
 
 <a name="retry"></a>
@@ -90,9 +92,9 @@
 <!-- study 2.21 -->
 ***讲义***　[《动手学强化学习》 第 4 章 §4.1　简介](https://hrl.boyuai.com/chapter/1/动态规划算法/#41-简介)　比较两种迭代方法，找出它们都要预先知道哪些环境信息。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 53–72 页](../media/aiaa5032/week-05.pdf#page=53)　对照价值迭代与策略迭代，追踪网格中的数值和箭头。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[价值迭代、有限步递推与策略提取 · 第 55–61 页](../media/aiaa5032/week-05.pdf#page=55)　[定位第 56 页](../media/aiaa5032/week-05.pdf#page=56)　比较还剩一步和还剩两步的价值表，找出哪些计算可以复用。
 
-***视频***　[斯坦福 CS234 第 3 讲 · 用动态规划评估策略 · 03:32 起](https://www.youtube.com/watch?v=dRIhrn8cc9w&t=212s)
+***视频***　[斯坦福 CS234（2019） 第 3 讲 · 用动态规划评估策略 · 03:32–05:53](https://www.youtube.com/watch?v=dRIhrn8cc9w&t=212s)
 <!-- /study -->
 
 <a name="concept-2-22"></a>
@@ -106,9 +108,9 @@
 <!-- study 2.22 -->
 ***讲义***　[《动手学强化学习》 第 4 章 §4.3.3　策略迭代算法](https://hrl.boyuai.com/chapter/1/动态规划算法/#433-策略迭代算法)　跟着伪代码走一轮，分辨哪一步估计价值、哪一步改变策略。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 53–72 页](../media/aiaa5032/week-05.pdf#page=53)　对照价值迭代与策略迭代，追踪网格中的数值和箭头。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[策略改进与完整的策略迭代 · 第 67–70 页](../media/aiaa5032/week-05.pdf#page=67)　[定位第 70 页](../media/aiaa5032/week-05.pdf#page=70)　对照前后的箭头和数值表，分清哪一步评价旧策略、哪一步改进策略。
 
-***视频***　[斯坦福 CS234 第 2 讲 · 反复评估并改进策略 · 23:20 起](https://www.youtube.com/watch?v=gHdsUUGcBC0&t=1400s)
+***视频***　[斯坦福 CS234（2024） 第 2 讲 · 反复评估并改进策略 · 23:20–34:03](https://www.youtube.com/watch?v=gHdsUUGcBC0&t=1400s)
 <!-- /study -->
 
 <a name="concept-2-23"></a>
@@ -122,9 +124,9 @@
 <!-- study 2.23 -->
 ***讲义***　[《动手学强化学习》 第 4 章 §4.4　价值迭代算法](https://hrl.boyuai.com/chapter/1/动态规划算法/#44-价值迭代算法)　注意取最大值的位置，想想为什么无需先把某个策略完整评估一遍。
 
-***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[第 53–72 页](../media/aiaa5032/week-05.pdf#page=53)　对照价值迭代与策略迭代，追踪网格中的数值和箭头。
+***课件***　[AIAA5032 第 5 周 · 马尔可夫决策过程（全 72 页）](../media/aiaa5032/week-05.pdf)　[价值迭代、有限步递推与策略提取 · 第 55–61 页](../media/aiaa5032/week-05.pdf#page=55)　[定位第 55 页](../media/aiaa5032/week-05.pdf#page=55)　从全零的价值表开始，逐轮更新，最后再从价值表选动作。
 
-***视频***　[斯坦福 CS234 第 2 讲 · 用价值迭代求最优策略 · 36:57 起](https://www.youtube.com/watch?v=gHdsUUGcBC0&t=2217s)
+***视频***　[斯坦福 CS234（2024） 第 2 讲 · 用价值迭代求最优策略 · 36:57–47:04](https://www.youtube.com/watch?v=gHdsUUGcBC0&t=2217s)
 <!-- /study -->
 
 <a name="slides"></a>

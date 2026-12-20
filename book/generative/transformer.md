@@ -15,9 +15,9 @@
 <!-- study 3.8 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.3.3　一个完整的 Transformer](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_233-一个完整的-transformer)　沿图 2.7 追踪两条输入路径，找出编码器的输出在哪里交给解码器。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 101–119 页](../media/aiaa5032/week-10.pdf#page=101)　沿 Transformer 结构图分辨多头、掩码和交叉注意力。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[Transformer 的层结构与前馈网络 · 第 105–107 页](../media/aiaa5032/week-10.pdf#page=105)　[定位第 106 页](../media/aiaa5032/week-10.pdf#page=106)　从左侧编码器读到右侧解码器，辨认重复出现的注意力和前馈层。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 编码器和解码器的整体结构 · 69:35 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4175s)
+***视频***　[斯坦福 CME295 第 1 讲 · Transformer 的整体结构与注意力机制 · 1:09:35–1:12:19](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4175s)
 <!-- /study -->
 
 <a name="concept-3-9"></a>
@@ -27,7 +27,7 @@
 <!-- study 3.9 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.3.2　位置编码](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_232-位置编码)　交换“我喜欢你”里的主语和宾语，想想如何让模型分辨两句话。
 
-***视频***　[斯坦福 CME295 第 2 讲 · 如何让模型识别词元顺序 · 45:36 起](https://www.youtube.com/watch?v=GaIeu3npx04&t=2736s)
+***视频***　[斯坦福 CME295 第 2 讲 · 如何让模型识别词元顺序 · 45:36–49:35](https://www.youtube.com/watch?v=GaIeu3npx04&t=2736s)
 
 ***论文***　[Vaswani et al., 2017 · §3.5](https://arxiv.org/pdf/1706.03762#page=6)　看位置向量怎样与词嵌入相加。
 <!-- /study -->
@@ -41,11 +41,11 @@
 <a name="lecture-3-10-focus"></a>
 
 <!-- study 3.10 -->
-***讲义***　[《Happy-LLM》 第 2 章 §2.1.6　多头注意力](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_216-多头注意力)　对照图 2.4 中的两个头，看看它们关注哪些词，输出又如何拼接。
+***讲义***　[《Happy-LLM》 第 2 章 §2.1.6　多头注意力](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_216-多头注意力)　先看各个头如何分别投影和拼接输出，再看图 2.4 中不同注意力头关注的词。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 101–119 页](../media/aiaa5032/week-10.pdf#page=101)　沿 Transformer 结构图分辨多头、掩码和交叉注意力。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[多头注意力与输出拼接 · 第 101–104 页](../media/aiaa5032/week-10.pdf#page=101)　[定位第 101 页](../media/aiaa5032/week-10.pdf#page=101)　比较各个头使用的投影矩阵，再看第 103 页怎样拼接各头的结果。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 不同的注意力头学习不同的投影 · 84:32 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5072s)
+***视频***　[斯坦福 CME295 第 1 讲 · 不同的注意力头学习不同的投影 · 1:24:32–1:25:41](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5072s)
 <!-- /study -->
 
 <a name="concept-3-11"></a>
@@ -59,9 +59,9 @@
 <!-- study 3.11 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.1.5　掩码自注意力](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_215-掩码自注意力)　沿着例句逐行看掩码，判断预测 you 时模型能看到哪些词。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 101–119 页](../media/aiaa5032/week-10.pdf#page=101)　沿 Transformer 结构图分辨多头、掩码和交叉注意力。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[自回归解码中的因果掩码 · 第 108–109 页](../media/aiaa5032/week-10.pdf#page=108)　[定位第 108 页](../media/aiaa5032/week-10.pdf#page=108)　逐行看解码器在预测当前词时能够读到哪些位置。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 如何限制每个词元的可见范围 · 97:53 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5873s)
+***视频***　[斯坦福 CME295 第 1 讲 · 如何限制每个词元的可见范围 · 1:37:53–1:38:10](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5873s)
 <!-- /study -->
 
 ## 沿着一列读完网络层
@@ -77,9 +77,9 @@
 <!-- study 3.12 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.2.2　前馈神经网络](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_222-前馈神经网络)　沿着两次线性变换找出特征维数的变化，看看激活函数插在哪里。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 101–119 页](../media/aiaa5032/week-10.pdf#page=101)　沿 Transformer 结构图分辨多头、掩码和交叉注意力。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[Transformer 的层结构与前馈网络 · 第 105–107 页](../media/aiaa5032/week-10.pdf#page=105)　[定位第 107 页](../media/aiaa5032/week-10.pdf#page=107)　比较非线性变换和旁边的残差通路，追踪一个位置的输入怎样变成输出。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 线性变换与非线性激活 · 77:38 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4658s)
+***视频***　[斯坦福 CME295 第 1 讲 · 线性变换与非线性激活 · 1:17:38–1:18:02](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4658s)
 <!-- /study -->
 
 <a name="concept-3-13"></a>
@@ -93,9 +93,9 @@
 <!-- study 3.13 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.2.4　残差连接](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_224-残差连接)　在两行加法中分别圈出绕过注意力层和前馈网络的输入。
 
-***课件***　[AIAA5032 第 9 周 · 深度学习（全 144 页）](../media/aiaa5032/week-09.pdf)　[第 132–138 页](../media/aiaa5032/week-09.pdf#page=132)　用残差网络的例子看跨层连接如何传递信息。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[残差连接与恒等通路 · 第 6 页](../media/aiaa5032/week-10.pdf#page=6)　先看相加的两条通路，再到第 107 页辨认前馈网络外的残差连接。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 让输入特征直接传到后层 · 82:21 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4941s)
+***视频***　[斯坦福 CME295 第 1 讲 · 让输入特征直接传到后层 · 1:22:21–1:23:08](https://www.youtube.com/watch?v=114i2Kz-LZA&t=4941s)
 <!-- /study -->
 
 <a name="concept-3-14"></a>
@@ -105,7 +105,7 @@
 <!-- study 3.14 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.2.3　层归一化](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_223-层归一化)　对照批归一化，找出单个词元计算均值和方差时用到哪些数。
 
-***视频***　[斯坦福 CME295 第 2 讲 · 层归一化与均方根归一化 · 79:41 起](https://www.youtube.com/watch?v=GaIeu3npx04&t=4781s)
+***视频***　[斯坦福 CME295 第 2 讲 · 层归一化与均方根归一化 · 1:19:41–1:21:09](https://www.youtube.com/watch?v=GaIeu3npx04&t=4781s)
 
 ***论文***　[Vaswani et al., 2017 · 图 1 与 §3.1](https://arxiv.org/pdf/1706.03762#page=3)　在图里找到 Add & Norm，再读正文怎样描述残差连接后的归一化。
 <!-- /study -->

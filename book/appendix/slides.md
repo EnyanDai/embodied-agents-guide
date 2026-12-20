@@ -8,6 +8,7 @@
 
 ## AIAA5032 完整课件
 
+<!-- library -->
 - [第 4 周　智能体与搜索](../media/aiaa5032/week-04.pdf)　78 页
 - [第 5 周　马尔可夫决策过程](../media/aiaa5032/week-05.pdf)　72 页
 - [第 6 周　强化学习](../media/aiaa5032/week-06.pdf)　161 页
@@ -18,5 +19,6 @@
 - [第 11 周　生成式模型](../media/aiaa5032/week-11.pdf)　165 页
 - [第 12 周　大语言模型与人工智能安全](../media/aiaa5032/week-12.pdf)　121 页
 - [补充　工具调用与技能](../media/aiaa5032/tool-use-to-skills.pdf)　23 页
+<!-- /library -->
 
 [案例录像](./media.md)　[术语](./glossary.md)　[符号](./symbols.md)　[数学与编程](./math.md)　[文献](../references.md)

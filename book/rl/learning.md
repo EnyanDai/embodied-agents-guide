@@ -15,9 +15,9 @@
 <!-- study 2.24 -->
 ***讲义***　[《动手学强化学习》 第 1 章 §1.2　什么是强化学习](https://hrl.boyuai.com/chapter/1/初探强化学习/#12-什么是强化学习)　从图 1-1 追到“奖励”一段，弄清多轮试错最终要提高哪个量。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 4–24 页](../media/aiaa5032/week-06.pdf#page=4)　从试错的例子读到规划与学习的区别。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[规划与学习，在线与离线采样 · 第 17–21 页](../media/aiaa5032/week-06.pdf#page=17)　[定位第 18 页](../media/aiaa5032/week-06.pdf#page=18)　比较已知模型下的规划和通过交互学习，后者需要从经验中获得什么？
 
-***视频***　[斯坦福 CS224R 第 1 讲 · 为什么强化学习优化期望累积奖励 · 38:32 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2312s)
+***视频***　[斯坦福 CS224R 第 1 讲 · 为什么强化学习优化期望累积奖励 · 38:32–41:57](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2312s)
 <!-- /study -->
 
 <a name="concept-2-25"></a>
@@ -29,11 +29,11 @@
 <a name="lecture-2-25-focus"></a>
 
 <!-- study 2.25 -->
-***讲义***　[《动手学强化学习》 第 3 章 §3.5　蒙特卡洛方法](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#35-蒙特卡洛方法)　看同一状态在一局里出现两次时，首次访问与每次访问怎样分别计数。
+***讲义***　[《动手学强化学习》 第 3 章 §3.5　蒙特卡洛方法](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#35-蒙特卡洛方法)　同一个状态在一局中出现两次。分别只算第一次和两次都算，比较回报平均值的分母。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 31–54 页](../media/aiaa5032/week-06.pdf#page=31)　对照完整回报和一步估计，找出价值何时发生更新。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[蒙特卡洛法与整条轨迹的回报 · 第 31–37 页](../media/aiaa5032/week-06.pdf#page=31)　[定位第 33 页](../media/aiaa5032/week-06.pdf#page=33)　跟完一局再回看访问过的状态，把各次观测到的回报取平均。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 用多条轨迹的实际回报估计价值 · 33:43 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=2023s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 用多条轨迹的实际回报估计价值 · 33:43–39:02](https://www.youtube.com/watch?v=oejFZShW9hU&t=2023s)
 <!-- /study -->
 
 <a name="concept-2-26"></a>
@@ -47,9 +47,9 @@
 <!-- study 2.26 -->
 ***讲义***　[《动手学强化学习》 第 5 章 §5.2　时序差分方法](https://hrl.boyuai.com/chapter/1/时序差分算法/#52-时序差分方法)　并排读两条更新式，找出时序差分怎样用下一状态的估值提前更新。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 31–54 页](../media/aiaa5032/week-06.pdf#page=31)　对照完整回报和一步估计，找出价值何时发生更新。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[时序差分与一步更新 · 第 45–54 页](../media/aiaa5032/week-06.pdf#page=45)　[定位第 45 页](../media/aiaa5032/week-06.pdf#page=45)　在一次转移里，区分刚收到的奖励和下一状态的价值估计。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 用下一状态估值构造时序差分目标 · 31:19 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=1879s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 用下一状态估值构造时序差分目标 · 31:19–33:43](https://www.youtube.com/watch?v=oejFZShW9hU&t=1879s)
 <!-- /study -->
 
 ## 训练时还能试抓吗？
@@ -65,9 +65,9 @@
 <!-- study 2.27 -->
 ***讲义***　[《动手学强化学习》 第 18 章 §18.1　简介](https://hrl.boyuai.com/chapter/3/离线强化学习/#181-简介)　先看开头两类算法的共同点，判断训练中能否继续向环境取得新数据。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 17–30 页](../media/aiaa5032/week-06.pdf#page=17)　区分能否继续采样，以及是否学习环境模型。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[规划与学习，在线与离线采样 · 第 17–21 页](../media/aiaa5032/week-06.pdf#page=17)　[定位第 19 页](../media/aiaa5032/week-06.pdf#page=19)　看训练过程中能否让当前策略再次进入环境采样。
 
-***视频***　[斯坦福 CS224R 第 3 讲 · 采集新轨迹、更新策略、再去交互 · 03:03 起](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=183s)
+***视频***　[斯坦福 CS224R 第 3 讲 · 采集新轨迹、更新策略、再去交互 · 03:03–04:41](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=183s)
 <!-- /study -->
 
 <a name="concept-2-28"></a>
@@ -81,9 +81,9 @@
 <!-- study 2.28 -->
 ***讲义***　[《动手学强化学习》 第 18 章 §18.1　简介](https://hrl.boyuai.com/chapter/3/离线强化学习/#181-简介)　从自动驾驶的例子看，训练为何有时只能使用事先收集好的数据。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 17–30 页](../media/aiaa5032/week-06.pdf#page=17)　区分能否继续采样，以及是否学习环境模型。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[规划与学习，在线与离线采样 · 第 17–21 页](../media/aiaa5032/week-06.pdf#page=17)　[定位第 20 页](../media/aiaa5032/week-06.pdf#page=20)　区分使用历史日志训练和部署后在线执行，第 21 页给出游戏实例。
 
-***视频***　[斯坦福 CS224R 第 7 讲 · 如何从已有数据中学习策略 · 07:41 起](https://www.youtube.com/watch?v=lRDaXnPIzks&t=461s)
+***视频***　[斯坦福 CS224R 第 7 讲 · 如何从已有数据中学习策略 · 07:41–13:55](https://www.youtube.com/watch?v=lRDaXnPIzks&t=461s)
 <!-- /study -->
 
 ## 是否需要预测环境？
@@ -99,9 +99,9 @@
 <!-- study 2.29 -->
 ***讲义***　[《动手学强化学习》 第 6 章 §6.2　Dyna-Q](https://hrl.boyuai.com/chapter/1/dyna-q算法/#62-dyna-q)　顺着图 6-1 追踪一次模拟更新，找出下一状态和奖励由谁预测。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 17–30 页](../media/aiaa5032/week-06.pdf#page=17)　区分能否继续采样，以及是否学习环境模型。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[用交互记录估计转移与奖励 · 第 25–30 页](../media/aiaa5032/week-06.pdf#page=25)　[定位第 26 页](../media/aiaa5032/week-06.pdf#page=26)　先由样本估计环境模型，再用估计出的模型求价值。
 
-***视频***　[斯坦福 CS224R 第 11 讲 · 学会预测动作后果，再用模型做决策 · 04:49 起](https://www.youtube.com/watch?v=PvqyGnOirgA&t=289s)
+***视频***　[斯坦福 CS224R 第 11 讲 · 学会预测动作后果，再用模型做决策 · 04:49–08:43](https://www.youtube.com/watch?v=PvqyGnOirgA&t=289s)
 <!-- /study -->
 
 <a name="concept-2-30"></a>
@@ -115,7 +115,7 @@
 <!-- study 2.30 -->
 ***讲义***　[《动手学强化学习》 第 6 章 §6.1　简介](https://hrl.boyuai.com/chapter/1/dyna-q算法/#61-简介)　对照两类方法，看看没有环境模型时怎样直接用交互样本估计价值。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 17–30 页](../media/aiaa5032/week-06.pdf#page=17)　区分能否继续采样，以及是否学习环境模型。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[基于模型与无模型的学习方法 · 第 22–24 页](../media/aiaa5032/week-06.pdf#page=22)　[定位第 22 页](../media/aiaa5032/week-06.pdf#page=22)　比较两条路线，找出直接从经验更新价值或策略的那一条。
 <!-- /study -->
 
 <a name="slides"></a>

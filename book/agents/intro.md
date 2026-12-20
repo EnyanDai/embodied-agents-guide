@@ -25,9 +25,9 @@
 <!-- study 1.1 -->
 ***讲义***　[《Hello-Agents》 第 1 章 §1.1　什么是智能体？](https://datawhalechina.github.io/hello-agents/#/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93?id=_11-%e4%bb%80%e4%b9%88%e6%98%af%e6%99%ba%e8%83%bd%e4%bd%93%ef%bc%9f)　看图 1.1，找出观测从哪里来、行动又改变了什么。接着读恒温器的例子。
 
-***课件***　[斯坦福 CS329Z · 智能体系统导论（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)　[第 18–31 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=18)　从感知与行动出发，比较强化学习和大模型怎样选择动作。
+***课件***　[斯坦福 CS329Z 第 1 讲 · 智能体系统导论（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)　[从感知和行动到强化学习、大模型智能体 · 第 18–28 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=18)　[定位第 22 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=22)　顺着动作和反馈两条箭头，再比较下一页的大模型怎样参与决策。
 
-***视频***　[斯坦福 CS329Z · 智能体的发展与交互方式 · 07:40 起](https://www.youtube.com/watch?v=DGI4vucR71w&t=460s)
+***视频***　[斯坦福 CS329Z 第 1 讲 · 智能体的发展与交互方式 · 07:40 起](https://www.youtube.com/watch?v=DGI4vucR71w&t=460s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -51,9 +51,9 @@
 <!-- study 1.2 -->
 ***讲义***　[《Hello-Agents》 第 1 章 §1.1.2　大语言模型驱动的新范式](https://datawhalechina.github.io/hello-agents/#/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93?id=_112-%e5%a4%a7%e8%af%ad%e8%a8%80%e6%a8%a1%e5%9e%8b%e9%a9%b1%e5%8a%a8%e7%9a%84%e6%96%b0%e8%8c%83%e5%bc%8f)　对照表 1.1，跟着旅行助手看天气预报怎样改变原先的计划。
 
-***课件***　[斯坦福 CS329Z · 智能体系统导论（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)　[第 29–53 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29)　顺着系统图，辨认推理、记忆、工具各自承担的工作。
+***课件***　[斯坦福 CS329Z 第 1 讲 · 智能体系统导论（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)　[大模型智能体的组成 · 第 29–32 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29)　[定位第 30 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=30)　沿系统图辨认推理、记忆、工具和环境。第 53 页把它们放进一次完整交互。
 
-***视频***　[斯坦福 CS329Z · 大模型智能体的组成 · 22:05 起](https://www.youtube.com/watch?v=DGI4vucR71w&t=1325s)
+***视频***　[斯坦福 CS329Z 第 1 讲 · 大模型智能体的组成 · 22:05 起](https://www.youtube.com/watch?v=DGI4vucR71w&t=1325s)
 <!-- /study -->
 
 <!-- /concept -->

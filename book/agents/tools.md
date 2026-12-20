@@ -26,9 +26,9 @@
 <!-- study 1.12 -->
 ***讲义***　[《Hello-Agents》 第 4 章 §4.2.2　工具的定义与实现](https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_422-%e5%b7%a5%e5%85%b7%e7%9a%84%e5%ae%9a%e4%b9%89%e4%b8%8e%e5%ae%9e%e7%8e%b0)　看搜索工具的名称、用途和实现，找出模型与外部程序各做了哪一步。
 
-***课件***　[斯坦福 CS329Z · 工具与函数调用（全 68 页）](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf)　[第 13–31 页](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=13)　先看模型为什么需要工具，再跟踪 Toolformer 怎样筛选调用记录。
+***课件***　[斯坦福 CS329Z 第 4 讲 · 工具与函数调用（全 68 页）](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf)　[工具接口与 Toolformer 的调用筛选 · 第 14–31 页](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=14)　[定位第 18 页](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf#page=18)　先区分模型生成的请求与工具执行的操作，再看 Toolformer 怎样筛选调用记录。
 
-***视频***　[斯坦福 CS329Z · 工具的定义与调用方式 · 20:54 起](https://www.youtube.com/watch?v=s0S38lz6O7M&t=1254s)
+***视频***　[斯坦福 CS329Z 第 4 讲 · 工具的定义与调用方式 · 20:54 起](https://www.youtube.com/watch?v=s0S38lz6O7M&t=1254s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -48,9 +48,9 @@
 <a name="lecture-1-13-focus"></a>
 
 <!-- study 1.13 -->
-***课件***　[斯坦福 CS329Z · 智能体的记忆架构（全 103 页）](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)　[第 23–41 页](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=23)　追踪 Voyager 的技能从验证、写入到再次检索的过程。
+***课件***　[斯坦福 CS329Z 第 7 讲 · 智能体的记忆架构（全 103 页）](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)　[Voyager 技能库与程序记忆 · 第 30–41 页](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=30)　[定位第 33 页](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=33)　沿着 Voyager 技能库的写入和检索路径，追踪验证过的程序怎样被再次调用。
 
-***视频***　[斯坦福 CS329Z · Voyager 怎样存储技能并检索制作铁镐的程序 · 33:33 起](https://www.youtube.com/watch?v=qh5tP6PBZ6U&t=2013s)
+***视频***　[斯坦福 CS329Z 第 7 讲 · Voyager 怎样存储技能并检索制作铁镐的程序 · 33:33 起](https://www.youtube.com/watch?v=qh5tP6PBZ6U&t=2013s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -72,9 +72,9 @@
 <!-- study 1.14 -->
 ***讲义***　[《Hello-Agents》 第 1 章 §1.3.3–1.3.4　执行行动循环](https://datawhalechina.github.io/hello-agents/#/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93?id=_133-%e6%89%a7%e8%a1%8c%e8%a1%8c%e5%8a%a8%e5%be%aa%e7%8e%af)　把代码和运行记录逐轮对照，找到观测写回历史和退出循环的位置。
 
-***课件***　[斯坦福 CS329Z · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[第 55–83 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=55)　看执行记录如何进入下一轮输入，再对照 Pi 的循环和停止条件。
+***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[Pi 的执行循环与上下文管理 · 第 76–86 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=76)　[定位第 80 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=80)　顺着 Pi 的循环看工具结果何时写回上下文，以及什么条件会触发下一次调用。
 
-***视频***　[斯坦福 CS329Z · Pi 如何在执行循环中推理并调用工具 · 73:11 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=4391s)
+***视频***　[斯坦福 CS329Z 第 6 讲 · Pi 如何在执行循环中推理并调用工具 · 1:13:11 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=4391s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -96,9 +96,9 @@
 <!-- study 1.15 -->
 ***讲义***　[《Hello-Agents》 第 4 章 §4.2.1–4.2.4　ReAct 的工作流程](https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_421-react-%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b)　从图 4.1 看到调试一节，留意上一次观察如何改变下一次行动。
 
-***课件***　[斯坦福 CS329Z · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[第 31–54 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=31)　比较 ReAct、Reflexion 和先规划后执行的方式。
+***课件***　[斯坦福 CS329Z 第 6 讲 · 智能体设计模式（全 86 页）](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf)　[ReAct、反思与代码动作 · 第 31–46 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=31)　[定位第 33 页](https://web.stanford.edu/class/cs329z/slides/lecture06.pdf#page=33)　看推理和行动怎样交替，对照第 34 页找出下一次决策所依据的观测。
 
-***视频***　[斯坦福 CS329Z · 推理与行动交替进行 · 33:40 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=2020s)
+***视频***　[斯坦福 CS329Z 第 6 讲 · 推理与行动交替进行 · 33:40 起](https://www.youtube.com/watch?v=JC_pLC5EX_w&t=2020s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -120,9 +120,9 @@
 <!-- study 1.16 -->
 ***讲义***　[《Hello-Agents》 第 9 章 §9.6.1–9.6.2　场景设定与需求分析](https://datawhalechina.github.io/hello-agents/#/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B?id=_961-%e5%9c%ba%e6%99%af%e8%ae%be%e5%ae%9a%e4%b8%8e%e9%9c%80%e6%b1%82%e5%88%86%e6%9e%90)　看代码库维护助手怎样查文件、记笔记和恢复进度。想动手时再读 9.6.3。
 
-***课件***　[斯坦福 CS329Z · 编程智能体（全 84 页）](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf)　[第 35–72 页](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=35)　从一次性生成代码读到 SWE-agent 怎样编辑、测试和修正。
+***课件***　[斯坦福 CS329Z 第 18 讲 · 编程智能体（全 84 页）](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf)　[SWE-agent 与代码库操作界面 · 第 52–73 页](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=52)　[定位第 56 页](https://web.stanford.edu/class/cs329z/slides/lecture18.pdf#page=56)　看 SWE-agent 如何把编辑、运行和查看结果组织成反复执行的过程。
 
-***视频***　[斯坦福 CS329Z · SWE-agent 如何让模型在终端中编辑文件 · 49:27 起](https://www.youtube.com/watch?v=kx6314HoVPI&t=2967s)
+***视频***　[斯坦福 CS329Z 第 18 讲 · SWE-agent 如何让模型在终端中编辑文件 · 49:27 起](https://www.youtube.com/watch?v=kx6314HoVPI&t=2967s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -144,9 +144,9 @@
 <!-- study 1.17 -->
 ***讲义***　[《Hello-Agents》 第 9 章 §9.5.1–9.5.4　设计理念与安全机制](https://datawhalechina.github.io/hello-agents/#/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B?id=_951-%e8%ae%be%e8%ae%a1%e7%90%86%e5%bf%b5%e4%b8%8e%e5%ae%89%e5%85%a8%e6%9c%ba%e5%88%b6)　以终端工具为例，找出运行框架如何限制操作范围。这里只涉及工具执行这一环。
 
-***课件***　[斯坦福 CS329Z · 智能体框架与编排（全 132 页）](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf)　[第 77–100 页](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=77)　找出工具权限、运行状态和异常恢复分别由谁管理。
+***课件***　[斯坦福 CS329Z 第 5 讲 · 智能体框架与编排（全 132 页）](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf)　[运行框架与工具、状态管理 · 第 77–89 页](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=77)　[定位第 80 页](https://web.stanford.edu/class/cs329z/slides/lecture05.pdf#page=80)　从框架图出发，比较第 82–85 页的系统各自提供哪些工具、保存哪些记录。
 
-***视频***　[斯坦福 CS329Z · 运行框架的组成与职责 · 55:36 起](https://www.youtube.com/watch?v=q0Q-Hy8TTps&t=3336s)
+***视频***　[斯坦福 CS329Z 第 5 讲 · 运行框架的组成与职责 · 55:36 起](https://www.youtube.com/watch?v=q0Q-Hy8TTps&t=3336s)
 <!-- /study -->
 
 <!-- /concept -->

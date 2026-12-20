@@ -11,9 +11,9 @@
 <!-- study 2.54 -->
 ***讲义***　[《动手学强化学习》 第 14 章 §14.4　SAC](https://hrl.boyuai.com/chapter/2/sac算法/#144-sac)　对照策略与两个价值网络的损失，找出历史数据和策略熵分别用在哪里。
 
-***视频***　[斯坦福 CS224R 第 5 讲 · SAC 如何复用过去的交互数据 · 64:34 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3874s)
+***视频***　[斯坦福 CS224R 第 5 讲 · SAC 在异策略演员–评论家方法中的位置 · 1:04:34–1:05:52](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3874s)
 
-***论文***　[Haarnoja et al., 2018 · 算法 1](https://arxiv.org/pdf/1812.05905#page=8)　在两条价值更新公式中找出两个 Q 估计分别在哪里参与计算。
+***论文***　[Haarnoja et al., 2018 · 算法 1](https://arxiv.org/pdf/1812.05905#page=8)　在算法 1 中找到采集经验、更新两个价值网络、更新策略和温度系数四个步骤。
 <!-- /study -->
 
 <a name="concept-2-55"></a>
@@ -21,27 +21,21 @@
 **概念 2.55　异策略学习**　异策略学习允许采集经验的策略与正在学习的目标策略不同。昨天的策略偏爱侧抓，今天的策略更常正抓。只要环境的转移与奖励规律没变，旧记录仍能说明在当时的状态下侧抓会有什么后果。估计接下来会怎样时，却要考虑今天的策略。因此 SAC 可以一边继续试抓，一边从旧记录中学习，同时具备在线学习与异策略学习的特点。
 
 <!-- study 2.55 -->
-***讲义***　[《动手学强化学习》 第 5 章 §5.5　在线策略算法与离线策略算法](https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法)　书中称“离线策略”。看图 5-1，分清采样策略和目标策略的角色。
+***讲义***　[《动手学强化学习》 第 5 章 §5.5　在线策略算法与离线策略算法](https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法)　教材称 off-policy 为「离线策略」。图 5-1 关注谁收集数据、谁接受更新，区别于概念 2.28 的离线训练。
 
-***视频***　[斯坦福 CS224R 第 5 讲 · 学习时怎样使用其他策略采集的数据 · 46:42 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2802s)
+***视频***　[斯坦福 CS224R 第 5 讲 · 学习时怎样使用其他策略采集的数据 · 46:42–47:42](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2802s)
 
-***论文***　[Haarnoja et al., 2018 · 第 5–6 页](https://arxiv.org/pdf/1812.05905#page=5)　对照采集数据的过程和更新使用的经验分布。
+***论文***　[Haarnoja et al., 2018 · 第 8 页](https://arxiv.org/pdf/1812.05905#page=8)　读算法 1 下方关于回放池的说明，找出旧策略采集的经验怎样用于当前更新。
 <!-- /study -->
 
 <a name="concept-2-56"></a>
 
 **概念 2.56　经验回放池**　经验回放池保存不同时期的交互记录。每条记录通常包括当前状态、实际执行的动作、获得的奖励、下一状态和任务是否结束。抽到昨天的侧抓记录时，评论家按记录修正这次侧抓的估值。计算后续价值时，则让当前策略根据记录里的下一状态重新选择动作。读论文算法 1，分别找出向池中写入新经验和从池中抽样的位置[(Haarnoja et al., 2018)](../references.md#r97)。
 
-<a name="lecture-2-56"></a>
-
-<a name="lecture-2-56-focus"></a>
-
 <!-- study 2.56 -->
-***讲义***　[《动手学强化学习》 第 7 章 §7.4　DQN 代码实践](https://hrl.boyuai.com/chapter/2/dqn算法/#74-dqn-代码实践)　读回放池的添加和采样函数，核对每条记录保存了哪些信息。
+***讲义***　[《动手学强化学习》 第 7 章 §7.4　DQN 代码实践](https://hrl.boyuai.com/chapter/2/dqn算法/#74-dqn-代码实践)　借 DQN 的 ReplayBuffer 实现看添加和随机抽样两个操作。SAC 如何使用回放池，见概念 2.54。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 80–95 页](../media/aiaa5032/week-06.pdf#page=80)　看经验回放和目标网络分别解决什么问题。
-
-***视频***　[斯坦福 CS224R 第 5 讲 · 经验如何存入回放池并重新抽样 · 47:42 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2862s)
+***视频***　[斯坦福 CS224R 第 5 讲 · 经验如何存入回放池并重新抽样 · 47:42–50:14](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2862s)
 <!-- /study -->
 
 ## 怎样同时评价回报与探索？
@@ -53,7 +47,7 @@
 <!-- study 2.57 -->
 ***讲义***　[《动手学强化学习》 第 14 章 §14.2　最大熵强化学习](https://hrl.boyuai.com/chapter/2/sac算法/#142-最大熵强化学习)　先读熵的含义，再比较图 14-1 中不同策略选择动作的随机程度。
 
-***论文***　[Haarnoja et al., 2018 · 第 3–4 页](https://arxiv.org/pdf/1812.05905#page=3)　对照奖励项和熵项，判断策略什么时候愿意保留多种选择。
+***论文***　[Haarnoja et al., 2018 · 式 (1)](https://arxiv.org/pdf/1812.05905#page=4)　在同一状态下比较两种动作分布，哪种分布对应的熵更高？
 <!-- /study -->
 
 <a name="concept-2-58"></a>
@@ -63,7 +57,7 @@
 <!-- study 2.58 -->
 ***讲义***　[《动手学强化学习》 第 14 章 §14.4　SAC](https://hrl.boyuai.com/chapter/2/sac算法/#144-sac)　跟着价值目标的计算，找出两个估值在哪一步取较小值，以及这样做的原因。
 
-***论文***　[Haarnoja et al., 2018 · 算法 1](https://arxiv.org/pdf/1812.05905#page=8)　在两条价值更新公式中找出两个 Q 估计分别在哪里参与计算。
+***论文***　[Haarnoja et al., 2018 · 第 8 页](https://arxiv.org/pdf/1812.05905#page=8)　读算法 1 下方对两个 Q 函数的说明，找出取较小估计值的原因。
 <!-- /study -->
 
 <a name="concept-2-59"></a>
@@ -73,7 +67,7 @@
 <!-- study 2.59 -->
 ***讲义***　[《动手学强化学习》 第 14 章 §14.2　最大熵强化学习](https://hrl.boyuai.com/chapter/2/sac算法/#142-最大熵强化学习)　在优化目标中分别圈出奖励项与熵项，看看鼓励探索怎样影响策略选择。
 
-***论文***　[Haarnoja et al., 2018 · 第 3–4 页](https://arxiv.org/pdf/1812.05905#page=3)　对照奖励项和熵项，判断策略什么时候愿意保留多种选择。
+***论文***　[Haarnoja et al., 2018 · 式 (1)](https://arxiv.org/pdf/1812.05905#page=4)　比较两个回报相近的策略，温度系数增大后，哪种策略的目标值更高？
 <!-- /study -->
 
 <a name="concept-2-60"></a>
@@ -83,15 +77,10 @@
 <!-- study 2.60 -->
 ***讲义***　[《动手学强化学习》 第 14 章 §14.4　自动调整熵正则项](https://hrl.boyuai.com/chapter/2/sac算法/#自动调整熵正则项)　比较实际熵低于和高于目标熵时，温度系数分别朝哪个方向调整。
 
-***论文***　[Haarnoja et al., 2018 · 第 6–8 页](https://arxiv.org/pdf/1812.05905#page=6)　顺着目标熵的约束，找出温度参数在算法中怎样更新。
+***论文***　[Haarnoja et al., 2018 · 第 7–8 页](https://arxiv.org/pdf/1812.05905#page=7)　从最小期望熵约束读到下一页的温度更新，找出目标熵怎样影响 α。
 <!-- /study -->
 
 <a name="entropy"></a>
 
 <!-- lab entropy -->
 [互动算例 · 两种抓法的估值不变，温度会怎样改变选择？](https://enyandai.github.io/embodied-agents-guide/rl/sac/#entropy)
-
-<a name="slides"></a>
-
-<!-- slides -->
-[完整课件下载](../appendix/slides.md)

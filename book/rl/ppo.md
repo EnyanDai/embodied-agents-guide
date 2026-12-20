@@ -15,9 +15,9 @@
 <!-- study 2.47 -->
 ***讲义***　[《动手学强化学习》 第 12 章 §12.1　简介](https://hrl.boyuai.com/chapter/2/ppo算法/#121-简介)　先看限制策略变化的动机，再分清本章介绍的惩罚和截断两种做法。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 130–148 页](../media/aiaa5032/week-06.pdf#page=130)　先看两步轨迹上的优势估计，再跟着四个算例读 PPO 的截断目标。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[PPO 的动机与新旧策略概率比 · 第 133–136 页](../media/aiaa5032/week-06.pdf#page=133)　[定位第 133 页](../media/aiaa5032/week-06.pdf#page=133)　比较 PPO 与演员–评论家方法的训练目标，再顺着下一节读截断规则。
 
-***视频***　[斯坦福 CS224R 第 5 讲 · PPO 为什么要重复利用一批样本 · 06:06 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=366s)
+***视频***　[斯坦福 CS224R 第 5 讲 · PPO 为什么要重复利用一批样本 · 06:06–10:01](https://www.youtube.com/watch?v=cRGKc-nAWho&t=366s)
 <!-- /study -->
 
 <a name="concept-2-48"></a>
@@ -29,11 +29,11 @@
 <a name="lecture-2-48-focus"></a>
 
 <!-- study 2.48 -->
-***讲义***　[《动手学强化学习》 第 5 章 §5.5　在线策略算法与离线策略算法](https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法)　书中称“在线策略”。看图 5-1，比较负责采样和要改进的策略。
+***讲义***　[《动手学强化学习》 第 5 章 §5.5　在线策略算法与离线策略算法](https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法)　教材称 on-policy 为「在线策略」。图 5-1 比较采样策略与目标策略，注意与概念 2.27 的在线采样区分。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 130–148 页](../media/aiaa5032/week-06.pdf#page=130)　先看两步轨迹上的优势估计，再跟着四个算例读 PPO 的截断目标。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[PPO 的采样、重复更新与策略刷新 · 第 140–148 页](../media/aiaa5032/week-06.pdf#page=140)　[定位第 147 页](../media/aiaa5032/week-06.pdf#page=147)　看完一批样本后，PPO 怎样用更新后的策略重新采样？区分同一批内的多轮更新和下一批的重新采集。
 
-***视频***　[斯坦福 CS224R 第 3 讲 · 同一策略负责采样与学习 · 54:12 起](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=3252s)
+***视频***　[斯坦福 CS224R 第 3 讲 · 同一策略负责采样与学习 · 54:12–56:17](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=3252s)
 <!-- /study -->
 
 <a name="concept-2-49"></a>
@@ -47,9 +47,9 @@
 <!-- study 2.49 -->
 ***讲义***　[《动手学强化学习》 第 11 章 §11.2　策略目标](https://hrl.boyuai.com/chapter/2/trpo算法/#112-策略目标)　找到重要性采样那一步，核对同一个动作的新旧概率分别在分子还是分母。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 130–148 页](../media/aiaa5032/week-06.pdf#page=130)　先看两步轨迹上的优势估计，再跟着四个算例读 PPO 的截断目标。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[PPO 的动机与新旧策略概率比 · 第 133–136 页](../media/aiaa5032/week-06.pdf#page=133)　[定位第 135 页](../media/aiaa5032/week-06.pdf#page=135)　对同一状态和动作，比较更新后与采样时的概率，辨认分子和分母。
 
-***视频***　[斯坦福 CS224R 第 5 讲 · 新旧策略的动作概率比如何进入目标 · 26:06 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=1566s)
+***视频***　[斯坦福 CS224R 第 5 讲 · 新旧策略的动作概率比如何进入目标 · 26:06–28:18](https://www.youtube.com/watch?v=cRGKc-nAWho&t=1566s)
 <!-- /study -->
 
 ## 怎样读截断曲线？
@@ -65,9 +65,9 @@
 <!-- study 2.50 -->
 ***讲义***　[《动手学强化学习》 第 12 章 §12.3　PPO-截断](https://hrl.boyuai.com/chapter/2/ppo算法/#123-ppo-截断)　按优势的正负分读图 12-1，找出继续改变概率比也不能提高目标的区间。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 130–148 页](../media/aiaa5032/week-06.pdf#page=130)　先看两步轨迹上的优势估计，再跟着四个算例读 PPO 的截断目标。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[截断目标与四种优势、概率比组合 · 第 137–139 页](../media/aiaa5032/week-06.pdf#page=137)　[定位第 137 页](../media/aiaa5032/week-06.pdf#page=137)　先看两个分支如何取较小值，再用正负优势分别验算第 139 页的例子。
 
-***视频***　[斯坦福 CS224R 第 5 讲 · 比较截断前后的目标并取较小值 · 31:34 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=1894s)
+***视频***　[斯坦福 CS224R 第 5 讲 · 比较截断前后的目标并取较小值 · 31:34–37:46](https://www.youtube.com/watch?v=cRGKc-nAWho&t=1894s)
 <!-- /study -->
 
 <a name="clip"></a>
@@ -88,9 +88,9 @@
 <!-- study 2.51 -->
 ***讲义***　[《动手学强化学习》 第 12 章 §12.4　PPO 代码实践](https://hrl.boyuai.com/chapter/2/ppo算法/#124-ppo-代码实践)　看旧对数概率为何在训练循环前保存，而新对数概率要在每轮重算。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 130–148 页](../media/aiaa5032/week-06.pdf#page=130)　先看两步轨迹上的优势估计，再跟着四个算例读 PPO 的截断目标。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[PPO 的采样、重复更新与策略刷新 · 第 140–148 页](../media/aiaa5032/week-06.pdf#page=140)　[定位第 140 页](../media/aiaa5032/week-06.pdf#page=140)　找出采样时保存的概率，跟到第 147 页，看看旧策略何时换成新快照。
 
-***视频***　[斯坦福 CS224R 第 5 讲 · 采样时的策略怎样用在后续多轮更新中 · 42:08 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2528s)
+***视频***　[斯坦福 CS224R 第 5 讲 · 采样时的策略怎样用在后续多轮更新中 · 42:08–43:05](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2528s)
 <!-- /study -->
 
 <a name="concept-2-52"></a>
@@ -104,23 +104,19 @@
 <!-- study 2.52 -->
 ***讲义***　[《动手学强化学习》 第 11 章 §11.6　广义优势估计](https://hrl.boyuai.com/chapter/2/trpo算法/#116-广义优势估计)　对照加权公式和倒序循环，看后续各步的时序差分误差怎样逐渐衰减。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 130–148 页](../media/aiaa5032/week-06.pdf#page=130)　先看两步轨迹上的优势估计，再跟着四个算例读 PPO 的截断目标。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[多步反馈与广义优势估计 · 第 130–132 页](../media/aiaa5032/week-06.pdf#page=130)　[定位第 131 页](../media/aiaa5032/week-06.pdf#page=131)　看 λ 如何给不同步长的时序差分误差加权，再算第 132 页的两步例子。
 
-***视频***　[斯坦福 CS224R 第 5 讲 · 将不同步数的优势估计加权组合 · 39:16 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2356s)
+***视频***　[斯坦福 CS224R 第 5 讲 · 将不同步数的优势估计加权组合 · 39:16–42:08](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2356s)
 <!-- /study -->
 
 <a name="concept-2-53"></a>
 
 **概念 2.53　小批量更新**　小批量更新把采集到的一批样本分成若干小份，每次用一份调整参数[(Schulman et al., 2017)](../references.md#r67)。假设收集了 128 个决策时刻的记录，每份取 32 条，完整遍历一次就能更新四次。再打乱顺序遍历一轮，仍复用原来的动作概率和预先算好的优势，当前策略的概率却要重新计算。算法把采样与更新分开，既能多用几次经验，也能定期换入新轨迹。
 
-<a name="lecture-2-53"></a>
-
-<a name="lecture-2-53-focus"></a>
-
 <!-- study 2.53 -->
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 130–148 页](../media/aiaa5032/week-06.pdf#page=130)　先看两步轨迹上的优势估计，再跟着四个算例读 PPO 的截断目标。
+***视频***　[斯坦福 CS224R 第 5 讲 · 区分采样总量、训练轮次与小批量大小 · 43:05–43:52](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2585s)
 
-***视频***　[斯坦福 CS224R 第 5 讲 · 区分采样总量、训练轮次与小批量大小 · 43:05 起](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2585s)
+***论文***　[Schulman et al., 2017 · 第 5 页算法 1](https://arxiv.org/pdf/1707.06347#page=5)　区分每轮采样总量、每个小批量的样本数和使用同一批数据的训练轮数。
 <!-- /study -->
 
 <a name="slides"></a>

@@ -21,9 +21,9 @@
 <!-- study 3.1 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.1.1　什么是注意力机制](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_211-什么是注意力机制)　从新闻里查日期时，哪些词该占更大的权重？读本节末尾的例子。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 65–100 页](../media/aiaa5032/week-10.pdf#page=65)　先看注意力怎样分配权重，再对照 Q、K、V 的矩阵计算。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[图像描述中的注意力 · 第 65–75 页](../media/aiaa5032/week-10.pdf#page=65)　[定位第 71 页](../media/aiaa5032/week-10.pdf#page=71)　对照图像区域和生成的词，观察预测下一个词时各区域的权重如何改变。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 词元之间如何建立直接联系 · 55:18 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3318s)
+***视频***　[斯坦福 CME295 第 1 讲 · 词元之间如何建立直接联系 · 55:18–57:16](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3318s)
 <!-- /study -->
 
 <a name="concept-3-2"></a>
@@ -35,11 +35,11 @@
 <a name="lecture-3-2-focus"></a>
 
 <!-- study 3.2 -->
-***讲义***　[《Happy-LLM》 第 2 章 §2.1.2　深入理解注意力机制](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制)　把查询从苹果换成水果，看看为什么会同时匹配多个键。
+***讲义***　[《Happy-LLM》 第 2 章 §2.1.2　深入理解注意力机制](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制)　读开头的字典例子，把查询从 apple 换成 fruit，看看为什么会同时匹配多个键。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 65–100 页](../media/aiaa5032/week-10.pdf#page=65)　先看注意力怎样分配权重，再对照 Q、K、V 的矩阵计算。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[查询、键和值的逐步计算 · 第 88–95 页](../media/aiaa5032/week-10.pdf#page=88)　[定位第 88 页](../media/aiaa5032/week-10.pdf#page=88)　沿着代词 it 发出的连线，辨认当前位置的查询向量从哪里来。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 查询向量要找什么 · 60:07 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3607s)
+***视频***　[斯坦福 CME295 第 1 讲 · 查询向量要找什么 · 1:00:07–1:00:45](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3607s)
 <!-- /study -->
 
 <a name="concept-3-3"></a>
@@ -53,9 +53,9 @@
 <!-- study 3.3 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.1.2　深入理解注意力机制](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制)　把苹果、香蕉、椅子的键向量按行排好，看看三个得分各对应谁。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 65–100 页](../media/aiaa5032/week-10.pdf#page=65)　先看注意力怎样分配权重，再对照 Q、K、V 的矩阵计算。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[查询、键和值的逐步计算 · 第 88–95 页](../media/aiaa5032/week-10.pdf#page=88)　[定位第 92 页](../media/aiaa5032/week-10.pdf#page=92)　固定第一个词的查询，比较它和前两个位置的键分别怎样得到分数。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 查询怎样匹配各位置的键 · 60:45 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3645s)
+***视频***　[斯坦福 CME295 第 1 讲 · 查询怎样匹配各位置的键 · 1:00:45–1:01:00](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3645s)
 <!-- /study -->
 
 <a name="concept-3-4"></a>
@@ -69,9 +69,9 @@
 <!-- study 3.4 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.1.2　深入理解注意力机制](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制)　用书中给定的三个权重，把三个值加权求和，检查结果为何是 8。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 65–100 页](../media/aiaa5032/week-10.pdf#page=65)　先看注意力怎样分配权重，再对照 Q、K、V 的矩阵计算。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[查询、键和值的逐步计算 · 第 88–95 页](../media/aiaa5032/week-10.pdf#page=88)　[定位第 95 页](../media/aiaa5032/week-10.pdf#page=95)　沿最下面的加权和读一遍，区分决定权重的键和实际被汇总的值。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 对值向量加权求和 · 61:00 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3660s)
+***视频***　[斯坦福 CME295 第 1 讲 · 对值向量加权求和 · 1:01:00–1:02:08](https://www.youtube.com/watch?v=114i2Kz-LZA&t=3660s)
 <!-- /study -->
 
 ## 信息从哪里来，权重怎样算？
@@ -85,11 +85,11 @@
 <a name="lecture-3-5-focus"></a>
 
 <!-- study 3.5 -->
-***讲义***　[《Happy-LLM》 第 2 章 §2.1.4　自注意力](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_214-自注意力)　跟着三个词元的例子，找出同一份输入生成的三组不同向量。
+***讲义***　[《Happy-LLM》 第 2 章 §2.1.4　自注意力](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_214-自注意力)　找出三组投影各自使用的输入，解释为什么输入相同，查询、键和值仍可不同。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 65–100 页](../media/aiaa5032/week-10.pdf#page=65)　先看注意力怎样分配权重，再对照 Q、K、V 的矩阵计算。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[自注意力与代词指代 · 第 81–87 页](../media/aiaa5032/week-10.pdf#page=81)　[定位第 82 页](../media/aiaa5032/week-10.pdf#page=82)　看同一句话里的代词如何与不同名词建立联系。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 同一序列如何生成查询、键和值 · 90:30 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5430s)
+***视频***　[斯坦福 CME295 第 1 讲 · 同一序列如何生成查询、键和值 · 1:30:30–1:31:32](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5430s)
 <!-- /study -->
 
 <a name="concept-3-6"></a>
@@ -103,9 +103,9 @@
 <!-- study 3.6 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.1.2　深入理解注意力机制](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制)　比较本节末尾的两个公式，找出缩放因子加在计算的哪一步。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 65–100 页](../media/aiaa5032/week-10.pdf#page=65)　先看注意力怎样分配权重，再对照 Q、K、V 的矩阵计算。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[缩放点积注意力的矩阵形式 · 第 96–100 页](../media/aiaa5032/week-10.pdf#page=96)　[定位第 96 页](../media/aiaa5032/week-10.pdf#page=96)　按公式依次找出点积、缩放、按行归一化和对值的加权求和。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 为何要缩放查询与键的点积 · 95:00 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5700s)
+***视频***　[斯坦福 CME295 第 1 讲 · 为何要缩放查询与键的点积 · 1:35:00–1:35:37](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5700s)
 <!-- /study -->
 
 <a name="concept-3-7"></a>
@@ -119,9 +119,9 @@
 <!-- study 3.7 -->
 ***讲义***　[《Happy-LLM》 第 2 章 §2.2.6　Decoder](https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_226-decoder)　在解码器第二个注意力层中，找出查询来自哪里，键和值又来自哪里。
 
-***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[第 101–119 页](../media/aiaa5032/week-10.pdf#page=101)　沿 Transformer 结构图分辨多头、掩码和交叉注意力。
+***课件***　[AIAA5032 第 10 周 · 注意力与 Transformer（全 120 页）](../media/aiaa5032/week-10.pdf)　[交叉注意力与编码、解码 · 第 110–116 页](../media/aiaa5032/week-10.pdf#page=110)　[定位第 110 页](../media/aiaa5032/week-10.pdf#page=110)　沿两条输入路径读图，查询来自解码器，键和值来自编码器输出。
 
-***视频***　[斯坦福 CME295 第 1 讲 · 解码器如何读取编码器输出 · 98:10 起](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5890s)
+***视频***　[斯坦福 CME295 第 1 讲 · 解码器如何读取编码器输出 · 1:38:10–1:38:45](https://www.youtube.com/watch?v=114i2Kz-LZA&t=5890s)
 <!-- /study -->
 
 下一步看 [Transformer](./transformer.md) 如何把多组注意力计算组织在同一层里。

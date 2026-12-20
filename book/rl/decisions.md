@@ -15,9 +15,9 @@
 <!-- study 2.31 -->
 ***讲义***　[《动手学强化学习》 第 2 章 §2.3　探索与利用的平衡](https://hrl.boyuai.com/chapter/1/多臂老虎机/#23-探索与利用的平衡)　想象还有几根拉杆从没试过，试拉一次能为以后的选择提供什么信息？
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 65–79 页](../media/aiaa5032/week-06.pdf#page=65)　看探索怎样改变收集到的经验。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[探索、利用与 ε 贪心策略 · 第 76–79 页](../media/aiaa5032/week-06.pdf#page=76)　[定位第 76 页](../media/aiaa5032/week-06.pdf#page=76)　只试过向东，能否断定向东最好？先看其他动作的估计来自哪里。
 
-***视频***　[斯坦福 CS224R 第 14 讲 · 为什么要尝试还不熟悉的动作 · 05:41 起](https://www.youtube.com/watch?v=4tlSKdi8teU&t=341s)
+***视频***　[斯坦福 CS224R 第 14 讲 · 为什么要尝试还不熟悉的动作 · 05:41–10:33](https://www.youtube.com/watch?v=4tlSKdi8teU&t=341s)
 <!-- /study -->
 
 <a name="concept-2-32"></a>
@@ -31,9 +31,9 @@
 <!-- study 2.32 -->
 ***讲义***　[《动手学强化学习》 第 2 章 §2.3　探索与利用的平衡](https://hrl.boyuai.com/chapter/1/多臂老虎机/#23-探索与利用的平衡)　找出当前估值最高的拉杆，思考有限次观测为何可能让你选错。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 65–79 页](../media/aiaa5032/week-06.pdf#page=65)　看探索怎样改变收集到的经验。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[探索、利用与 ε 贪心策略 · 第 76–79 页](../media/aiaa5032/week-06.pdf#page=76)　[定位第 77 页](../media/aiaa5032/week-06.pdf#page=77)　看不随机探索时，智能体如何利用已有的 Q 值选择动作。
 
-***视频***　[斯坦福 CS224R 第 14 讲 · 多臂老虎机中如何利用已有估计 · 10:33 起](https://www.youtube.com/watch?v=4tlSKdi8teU&t=633s)
+***视频***　[斯坦福 CS224R 第 14 讲 · 多臂老虎机中的探索与利用 · 10:33–20:30](https://www.youtube.com/watch?v=4tlSKdi8teU&t=633s)
 <!-- /study -->
 
 ## 用一步经验修正估值
@@ -49,9 +49,9 @@
 <!-- study 2.33 -->
 ***讲义***　[《动手学强化学习》 第 5 章 §5.5　Q-learning 算法](https://hrl.boyuai.com/chapter/1/时序差分算法/#55-q-learning-算法)　对照两条时序差分更新式，找出 Q 学习在下一状态怎样选择动作价值。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 57–79 页](../media/aiaa5032/week-06.pdf#page=57)　沿着 Q 表追踪一条新记录如何改变动作选择。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[Q 学习的更新式与迷宫训练 · 第 63–75 页](../media/aiaa5032/week-06.pdf#page=63)　[定位第 64 页](../media/aiaa5032/week-06.pdf#page=64)　一次转移只更新表里的一项。找出目标值中下一状态的最大 Q 值。
 
-***视频***　[斯坦福 CS224R 第 6 讲 · Q 学习怎样利用下一状态的最大估值 · 16:48 起](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1008s)
+***视频***　[斯坦福 CS224R 第 6 讲 · Q 学习怎样利用下一状态的最大估值 · 16:48–20:57](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1008s)
 <!-- /study -->
 
 <a name="concept-2-34"></a>
@@ -65,9 +65,9 @@
 <!-- study 2.34 -->
 ***讲义***　[《动手学强化学习》 第 7 章 §7.3.1　经验回放](https://hrl.boyuai.com/chapter/2/dqn算法/#731-经验回放)　跟踪一条经验从存入到再次抽出的过程，想想随机取样有什么好处。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 80–95 页](../media/aiaa5032/week-06.pdf#page=80)　看经验回放和目标网络分别解决什么问题。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[从 Q 表到神经网络与经验回放 · 第 80–85 页](../media/aiaa5032/week-06.pdf#page=80)　[定位第 84 页](../media/aiaa5032/week-06.pdf#page=84)　对比写入记录的顺序和抽取样本的顺序，理解随机回放的作用。
 
-***视频***　[斯坦福 CS224R 第 6 讲 · 从回放池中反复抽取转移样本 · 33:50 起](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2030s)
+***视频***　[斯坦福 CS224R 第 6 讲 · 从回放池中反复抽取转移样本 · 33:50–37:08](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2030s)
 <!-- /study -->
 
 <a name="concept-2-35"></a>
@@ -81,7 +81,7 @@
 <!-- study 2.35 -->
 ***讲义***　[《动手学强化学习》 第 7 章 §7.1　简介](https://hrl.boyuai.com/chapter/2/dqn算法/#71-简介)　先画出按状态和动作查值的表，再想想把图像当状态时表会有多大。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 57–79 页](../media/aiaa5032/week-06.pdf#page=57)　沿着 Q 表追踪一条新记录如何改变动作选择。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[从状态价值到动作价值表 · 第 56–62 页](../media/aiaa5032/week-06.pdf#page=56)　[定位第 60 页](../media/aiaa5032/week-06.pdf#page=60)　读同一状态下不同动作的估计值，找出当前表里最大的那一项。
 <!-- /study -->
 
 <a name="concept-2-36"></a>
@@ -95,9 +95,9 @@
 <!-- study 2.36 -->
 ***讲义***　[《动手学强化学习》 第 2 章 §2.4　ϵ-贪心算法](https://hrl.boyuai.com/chapter/1/多臂老虎机/#24-ϵ-贪心算法)　分清随机尝试与选当前最优动作的两个分支，注意探索概率怎样衰减。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 65–79 页](../media/aiaa5032/week-06.pdf#page=65)　看探索怎样改变收集到的经验。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[探索、利用与 ε 贪心策略 · 第 76–79 页](../media/aiaa5032/week-06.pdf#page=76)　[定位第 77 页](../media/aiaa5032/week-06.pdf#page=77)　把随机选择和贪心选择的概率相加，算出最终向东的概率。
 
-***视频***　[斯坦福 CS224R 第 6 讲 · ε 贪心如何兼顾探索和利用 · 29:58 起](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1798s)
+***视频***　[斯坦福 CS224R 第 6 讲 · ε 贪心如何兼顾探索和利用 · 29:58–33:50](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1798s)
 <!-- /study -->
 
 ## 从表格到图像
@@ -113,7 +113,7 @@
 <!-- study 2.37 -->
 ***讲义***　[《动手学强化学习》 第 7 章 §7.3　DQN](https://hrl.boyuai.com/chapter/2/dqn算法/#73-dqn)　比较网络的两种输入方式，弄清离散动作下为何能一次输出全部动作的估值。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 80–95 页](../media/aiaa5032/week-06.pdf#page=80)　看经验回放和目标网络分别解决什么问题。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[从 Q 表到神经网络与经验回放 · 第 80–85 页](../media/aiaa5032/week-06.pdf#page=80)　[定位第 81 页](../media/aiaa5032/week-06.pdf#page=81)　网络一次输出各个动作的价值。第 87 页再把回放和目标网络接入训练。
 <!-- /study -->
 
 <a name="concept-2-38"></a>
@@ -127,9 +127,9 @@
 <!-- study 2.38 -->
 ***讲义***　[《动手学强化学习》 第 7 章 §7.3.2　目标网络](https://hrl.boyuai.com/chapter/2/dqn算法/#732-目标网络)　分别找出训练网络和目标网络的更新时机，理解暂时固定目标的用意。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 80–95 页](../media/aiaa5032/week-06.pdf#page=80)　看经验回放和目标网络分别解决什么问题。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[DQN 的目标网络、损失与训练实例 · 第 86–95 页](../media/aiaa5032/week-06.pdf#page=86)　[定位第 86 页](../media/aiaa5032/week-06.pdf#page=86)　找出计算目标值的冻结网络，下一页说明何时复制参数。
 
-***视频***　[斯坦福 CS224R 第 6 讲 · 为什么暂时冻结目标网络 · 40:52 起](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2452s)
+***视频***　[斯坦福 CS224R 第 6 讲 · 为什么暂时冻结目标网络 · 40:52–43:46](https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2452s)
 <!-- /study -->
 
 ![机器人重新观察物体并调整抓取](../media/qtc.png)

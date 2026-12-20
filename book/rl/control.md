@@ -15,9 +15,9 @@
 <!-- study 2.39 -->
 ***讲义***　[《动手学强化学习》 第 10 章 §10.2　Actor-Critic](https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic)　沿图 10-1 追踪交互数据和价值估计，看两张网络如何互相帮助。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 115–129 页](../media/aiaa5032/week-06.pdf#page=115)　用同一条转移记录对照策略更新和价值估计。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[演员、评论家、优势与基线 · 第 115–122 页](../media/aiaa5032/week-06.pdf#page=115)　[定位第 115 页](../media/aiaa5032/week-06.pdf#page=115)　对照两条分支，辨认谁选动作、谁预测回报，以及评价怎样影响策略。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 用价值估计指导策略学习 · 03:22 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=202s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 演员与评论家怎样分工 · 03:22–04:22](https://www.youtube.com/watch?v=oejFZShW9hU&t=202s)
 <!-- /study -->
 
 <a name="concept-2-40"></a>
@@ -31,9 +31,9 @@
 <!-- study 2.40 -->
 ***讲义***　[《动手学强化学习》 第 9 章 §9.2　策略梯度](https://hrl.boyuai.com/chapter/2/策略梯度算法/#92-策略梯度)　从优化目标读到图 9-1，观察动作的估值怎样影响策略的更新方向。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 98–116 页](../media/aiaa5032/week-06.pdf#page=98)　从策略的动作概率读到 REINFORCE 的更新步骤。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[从采样轨迹估计策略梯度 · 第 104–108 页](../media/aiaa5032/week-06.pdf#page=104)　[定位第 108 页](../media/aiaa5032/week-06.pdf#page=108)　看每次动作的对数概率梯度怎样被后续回报加权。
 
-***视频***　[斯坦福 CS224R 第 3 讲 · 策略梯度公式中的动作概率与回报 · 13:06 起](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=786s)
+***视频***　[斯坦福 CS224R 第 3 讲 · 策略梯度公式中的动作概率与回报 · 13:06–15:26](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=786s)
 <!-- /study -->
 
 <a name="concept-2-41"></a>
@@ -45,11 +45,11 @@
 <a name="lecture-2-41-focus"></a>
 
 <!-- study 2.41 -->
-***讲义***　[《动手学强化学习》 第 10 章 §10.2　Actor-Critic](https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic)　对照第（4）和第（5）种写法，弄清减去状态价值后还剩什么信息。
+***讲义***　[《动手学强化学习》 第 10 章 §10.2　Actor-Critic](https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic)　对照形式 (4) 和 (5)，看动作价值减去当前状态的价值以后，正负号各意味着什么。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 115–129 页](../media/aiaa5032/week-06.pdf#page=115)　用同一条转移记录对照策略更新和价值估计。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[演员、评论家、优势与基线 · 第 115–122 页](../media/aiaa5032/week-06.pdf#page=115)　[定位第 117 页](../media/aiaa5032/week-06.pdf#page=117)　把某个动作的预期回报与在同一状态下通常能得到的回报作比较。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 动作表现比当前状态的平均水平好多少 · 18:23 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=1103s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 动作表现比当前状态的平均水平好多少 · 18:23–21:59](https://www.youtube.com/watch?v=oejFZShW9hU&t=1103s)
 <!-- /study -->
 
 ## 两个学习任务怎样配合？
@@ -65,9 +65,9 @@
 <!-- study 2.42 -->
 ***讲义***　[《动手学强化学习》 第 10 章 §10.3　Actor-Critic 代码实践](https://hrl.boyuai.com/chapter/2/actor-critic算法/#103-actor-critic-代码实践)　从策略网络的输出追到动作采样，看车杆向左或向右的概率怎样变成选择。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 115–129 页](../media/aiaa5032/week-06.pdf#page=115)　用同一条转移记录对照策略更新和价值估计。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[演员与评论家的一轮数值更新 · 第 123–129 页](../media/aiaa5032/week-06.pdf#page=123)　[定位第 127 页](../media/aiaa5032/week-06.pdf#page=127)　保持优势估计不变，追踪一次更新后向东的概率如何变化。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 演员怎样选择动作并更新策略 · 12:04 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=724s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 演员使用的输入与更新信号 · 12:04–15:48](https://www.youtube.com/watch?v=oejFZShW9hU&t=724s)
 <!-- /study -->
 
 <a name="concept-2-43"></a>
@@ -81,9 +81,9 @@
 <!-- study 2.43 -->
 ***讲义***　[《动手学强化学习》 第 10 章 §10.2　Actor-Critic](https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic)　看图 10-1 下方的更新式，弄清评论家如何借助下一状态来修正估值。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 115–129 页](../media/aiaa5032/week-06.pdf#page=115)　用同一条转移记录对照策略更新和价值估计。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[演员、评论家、优势与基线 · 第 115–122 页](../media/aiaa5032/week-06.pdf#page=115)　[定位第 119 页](../media/aiaa5032/week-06.pdf#page=119)　找出评论家预测的量，再看它如何从一次转移中修正预测。
 
-***视频***　[斯坦福 CS224R 第 4 讲 · 评论家怎样拟合状态价值 · 25:51 起](https://www.youtube.com/watch?v=oejFZShW9hU&t=1551s)
+***视频***　[斯坦福 CS224R 第 4 讲 · 评论家怎样拟合状态价值 · 25:51–31:19](https://www.youtube.com/watch?v=oejFZShW9hU&t=1551s)
 <!-- /study -->
 
 <a name="concept-2-44"></a>
@@ -97,9 +97,9 @@
 <!-- study 2.44 -->
 ***讲义***　[《动手学强化学习》 第 3 章 §3.4.1　策略](https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#341-策略)　比较确定性和随机性策略，分清给出动作分布与实际抽出一个动作。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 98–116 页](../media/aiaa5032/week-06.pdf#page=98)　从策略的动作概率读到 REINFORCE 的更新步骤。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[从动作价值转向随机策略 · 第 98–103 页](../media/aiaa5032/week-06.pdf#page=98)　[定位第 103 页](../media/aiaa5032/week-06.pdf#page=103)　看两个动作的分数怎样变成概率，再回看随机化如何帮助智能体摆脱困境。
 
-***视频***　[斯坦福 CS224R 第 1 讲 · 为什么同一状态下也要随机选动作 · 41:57 起](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2517s)
+***视频***　[斯坦福 CS224R 第 1 讲 · 为什么同一状态下也要随机选动作 · 41:57–47:09](https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2517s)
 <!-- /study -->
 
 ## 怎样从回报估计梯度？
@@ -115,9 +115,9 @@
 <!-- study 2.45 -->
 ***讲义***　[《动手学强化学习》 第 9 章 §9.3　REINFORCE](https://hrl.boyuai.com/chapter/2/策略梯度算法/#93-reinforce)　逐行读伪代码，找出一条轨迹中不同时刻各自使用哪一段回报。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 98–116 页](../media/aiaa5032/week-06.pdf#page=98)　从策略的动作概率读到 REINFORCE 的更新步骤。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[REINFORCE 的采样与更新 · 第 109–114 页](../media/aiaa5032/week-06.pdf#page=109)　[定位第 109 页](../media/aiaa5032/week-06.pdf#page=109)　按采样、计算后续回报、更新策略的顺序读一轮算法。
 
-***视频***　[斯坦福 CS224R 第 3 讲 · 用采样轨迹实现 REINFORCE · 15:26 起](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=926s)
+***视频***　[斯坦福 CS224R 第 3 讲 · 用采样轨迹实现 REINFORCE · 15:26–18:40](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=926s)
 <!-- /study -->
 
 <a name="concept-2-46"></a>
@@ -129,11 +129,11 @@
 <a name="lecture-2-46-focus"></a>
 
 <!-- study 2.46 -->
-***讲义***　[《动手学强化学习》 第 10 章 §10.2　Actor-Critic](https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic)　从第（3）种写法读起，看引入基线怎样减小策略梯度估计的波动。
+***讲义***　[《动手学强化学习》 第 10 章 §10.2　Actor-Critic](https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic)　读形式 (3) 后的说明，区分基线怎样影响估计的方差，以及优势函数选了哪种基线。
 
-***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[第 115–129 页](../media/aiaa5032/week-06.pdf#page=115)　用同一条转移记录对照策略更新和价值估计。
+***课件***　[AIAA5032 第 6 周 · 强化学习（全 161 页）](../media/aiaa5032/week-06.pdf)　[演员、评论家、优势与基线 · 第 115–122 页](../media/aiaa5032/week-06.pdf#page=115)　[定位第 118 页](../media/aiaa5032/week-06.pdf#page=118)　看为什么即使回报为正，减去基线以后也可能得到负值。
 
-***视频***　[斯坦福 CS224R 第 3 讲 · 减去基线怎样减小梯度估计的波动 · 37:23 起](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=2243s)
+***视频***　[斯坦福 CS224R 第 3 讲 · 减去基线怎样减小梯度估计的波动 · 37:23–43:16](https://www.youtube.com/watch?v=KCAOXd4IO9o&t=2243s)
 <!-- /study -->
 
 <a name="slides"></a>

@@ -19,9 +19,11 @@
 <a name="lecture-3-27-focus"></a>
 
 <!-- study 3.27 -->
-***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[第 126–149 页](../media/aiaa5032/week-11.pdf#page=126)　逐步对照前向加噪、训练目标和反向采样。
+***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[扩散模型的加噪与去噪过程 · 第 126–129 页](../media/aiaa5032/week-11.pdf#page=126)　[定位第 128 页](../media/aiaa5032/week-11.pdf#page=128)　并排看正向与反向过程，分清哪条路径预先规定，哪条路径需要学习。
 
-***视频***　[斯坦福 CME295 第 8 讲 · 图像扩散与逐步去噪 · 22:05 起](https://www.youtube.com/watch?v=rkByitBwAQo&t=1325s)
+***视频***　[斯坦福 CME295 第 8 讲 · 图像扩散与逐步去噪 · 22:05–23:59](https://www.youtube.com/watch?v=rkByitBwAQo&t=1325s)
+
+***论文***　[Ho et al., 2020 · 图 2](https://arxiv.org/pdf/2006.11239#page=2)　沿时间轴分别读正向加噪和反向去噪，比较两个方向中需要学习的量。
 <!-- /study -->
 
 <a name="concept-3-28"></a>
@@ -33,9 +35,11 @@
 <a name="lecture-3-28-focus"></a>
 
 <!-- study 3.28 -->
-***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[第 126–149 页](../media/aiaa5032/week-11.pdf#page=126)　逐步对照前向加噪、训练目标和反向采样。
+***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[前向加噪与直接采样 · 第 130–133 页](../media/aiaa5032/week-11.pdf#page=130)　[定位第 130 页](../media/aiaa5032/week-11.pdf#page=130)　比较单步加噪和第 132 页的直接采样，找出两种写法里的信号和噪声。
 
-***视频***　[斯坦福 CME295 第 8 讲 · 从干净图像逐步加入高斯噪声 · 23:59 起](https://www.youtube.com/watch?v=rkByitBwAQo&t=1439s)
+***视频***　[斯坦福 CME295 第 8 讲 · 从干净图像逐步加入高斯噪声 · 23:59–24:55](https://www.youtube.com/watch?v=rkByitBwAQo&t=1439s)
+
+***论文***　[Ho et al., 2020 · 式 (2) 与 (4)](https://arxiv.org/pdf/2006.11239#page=2)　对照单步加噪与从原图直接得到某一步带噪样本的公式。
 <!-- /study -->
 
 <a name="concept-3-29"></a>
@@ -47,9 +51,11 @@
 <a name="lecture-3-29-focus"></a>
 
 <!-- study 3.29 -->
-***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[第 126–149 页](../media/aiaa5032/week-11.pdf#page=126)　逐步对照前向加噪、训练目标和反向采样。
+***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[噪声预测目标与训练循环 · 第 134–138 页](../media/aiaa5032/week-11.pdf#page=134)　[定位第 134 页](../media/aiaa5032/week-11.pdf#page=134)　先找出训练时已知的噪声，再看第 136 页怎样计算预测误差。
 
-***视频***　[斯坦福 CME295 第 8 讲 · 用损失函数训练模型预测噪声 · 25:18 起](https://www.youtube.com/watch?v=rkByitBwAQo&t=1518s)
+***视频***　[斯坦福 CME295 第 8 讲 · 用损失函数训练模型预测噪声 · 25:18–26:02](https://www.youtube.com/watch?v=rkByitBwAQo&t=1518s)
+
+***论文***　[Ho et al., 2020 · 算法 1](https://arxiv.org/pdf/2006.11239#page=4)　看每次训练怎样抽取时间步和噪声，再找出预测值与训练目标。
 <!-- /study -->
 
 ## 从随机起点生成新样本
@@ -63,9 +69,11 @@
 <a name="lecture-3-30-focus"></a>
 
 <!-- study 3.30 -->
-***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[第 126–149 页](../media/aiaa5032/week-11.pdf#page=126)　逐步对照前向加噪、训练目标和反向采样。
+***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[反向转移与逐步采样 · 第 143–149 页](../media/aiaa5032/week-11.pdf#page=143)　[定位第 148 页](../media/aiaa5032/week-11.pdf#page=148)　从随机噪声开始读采样循环，区分网络预测的噪声和下一步实际得到的样本。
 
-***视频***　[斯坦福 CME295 第 8 讲 · 从随机噪声逐步得到清晰的图像 · 12:31 起](https://www.youtube.com/watch?v=rkByitBwAQo&t=751s)
+***视频***　[斯坦福 CME295 第 8 讲 · 从随机噪声逐步去噪的直观过程 · 12:31–13:10](https://www.youtube.com/watch?v=rkByitBwAQo&t=751s)
+
+***论文***　[Ho et al., 2020 · 算法 2](https://arxiv.org/pdf/2006.11239#page=4)　按反向时间顺序读循环，观察最后一步和前面各步有什么不同。
 <!-- /study -->
 
 <a name="concept-3-31"></a>
@@ -77,9 +85,9 @@
 <a name="lecture-3-31-focus"></a>
 
 <!-- study 3.31 -->
-***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[第 126–149 页](../media/aiaa5032/week-11.pdf#page=126)　逐步对照前向加噪、训练目标和反向采样。
+***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[时间步条件与重建的不确定性 · 第 139–142 页](../media/aiaa5032/week-11.pdf#page=139)　[定位第 139 页](../media/aiaa5032/week-11.pdf#page=139)　比较相同网络在不同时间步的输入，理解为什么要告诉网络当前噪声等级。
 
-***论文***　[Ho et al., 2020 · 第 3–4 页](https://arxiv.org/pdf/2006.11239#page=3)　看加噪与采样怎样共用时间步。
+***论文***　[Ho et al., 2020 · 式 (4)](https://arxiv.org/pdf/2006.11239#page=2)　比较原图和噪声前的两个系数，思考同一时间步在不同加噪方案下是否有相同噪声强度。
 <!-- /study -->
 
 <a name="concept-3-32"></a>
@@ -91,7 +99,9 @@
 <a name="lecture-3-32-focus"></a>
 
 <!-- study 3.32 -->
-***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[第 143–165 页](../media/aiaa5032/week-11.pdf#page=143)　看文字条件如何影响每一步去噪。
+***课件***　[AIAA5032 第 11 周 · 生成式模型（全 165 页）](../media/aiaa5032/week-11.pdf)　[条件扩散与图像到图像生成 · 第 150–153 页](../media/aiaa5032/week-11.pdf#page=150)　[定位第 152 页](../media/aiaa5032/week-11.pdf#page=152)　比较加入条件前后的去噪输入，再看第 153 页的上色和修补任务。
+
+***论文***　[Nichol et al., 2022 · GLIDE §4.1](https://arxiv.org/pdf/2112.10741#page=6)　以文本生成图像为例，找出文本条件如何进入去噪网络，再和本章的动作生成比较。
 <!-- /study -->
 
 <a name="slides"></a>

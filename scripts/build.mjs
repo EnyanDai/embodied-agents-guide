@@ -1,6 +1,7 @@
+import {lectureIndex,pageLabel} from './lecture-index.mjs'
 import {citeText,citeLabel} from './citations.mjs'
-import {caseConcept,chapterDeck} from './agent-reader.mjs'
-import {concept,deck} from './lectures.mjs'
+import {caseConcept} from './agent-reader.mjs'
+import {concept,deck,library} from './lectures.mjs'
 import {dialogue,boundary} from './agent-lab.mjs'
 import {conceptMap,comparison,toolExperiment} from './learning.mjs'
 import fs from 'node:fs'
@@ -20,13 +21,14 @@ const readings=JSON.parse(read('book/agent-reading.json'))
 const publicCatalog=JSON.parse(read('book/public-lectures.json'))
 const selected=Object.fromEntries(groups.find(g=>g.name==='agents').pages.map(p=>[p.path,true]))
 const films=JSON.parse(read('book/videos.json'))
-const ranges=JSON.parse(read('book/lecture-ranges.json'))
+const sections=JSON.parse(read('book/lecture-ranges.json'))
 const pictures=JSON.parse(read('book/figure-captions.json'))
 const courseVideo=JSON.parse(read("book/course-video.json"))
 const slides=JSON.parse(read('book/slides.json'))
 const concepts=JSON.parse(read('book/concepts.json'))
+const {ranges,catalog}=lectureIndex(sections,slides,publicCatalog,concepts)
 // Named anchors and plain Markdown fallback links also work in GitHub's file view.
-const cleanSource=s=>s.replace(/\n\n<!-- study [\d.]+ -->[\s\S]*?<!-- \/study -->/g,'').replace(/^<a name="[a-z0-9-]+"><\/a>\n\n/gm,'')
+const cleanSource=s=>s.replace(/<!-- library -->[\s\S]*?<!-- \/library -->/g,'::: library').replace(/\n\n<!-- study [\d.]+ -->[\s\S]*?<!-- \/study -->/g,'').replace(/^<a name="[a-z0-9-]+"><\/a>\n\n/gm,'')
   .replace(/^<!-- (video [\w-]+|lab [\w-]+|calendar|comparison|conceptlist [a-z]+|slides|dialogue|boundary|locator|library) -->\n\[.+$/gm,(_,spec)=>'::: '+spec)
 const refsText=read('book/references.md')
 const refs=readRefs(refsText)
@@ -138,8 +140,7 @@ function render(s,env){
      else chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+)$/gm,(_,no,name,body)=>{
        const t=concepts[p.path].find(v=>v.number===no)
        if(!t||t.name!==name)throw Error('Check concept '+no+' '+name)
-       const ctx={env,catalog:slides,ranges,refs}
-       return keep(concept(t,body,pictures[no],ctx,s=>md.renderInline(s,env),t===concepts[p.path][0]))
+       return keep(concept(t,body,pictures[no],env,s=>md.renderInline(s,env),t===concepts[p.path][0]))
      })
     }
     if(index===0&&p.focus){
@@ -151,8 +152,8 @@ function render(s,env){
         if(!f||(f.path?f.path!==p.path:f.section!==p.number))throw Error('Unknown video '+k+' in '+p.path)
         return keep(video(f,u))
       }
-      if(type==='slides'&&selected[p.path])return keep(chapterDeck(concepts[p.path],env,deck))
-      if(type==='slides')return keep(deck(concepts[p.path].filter(t=>ranges[t.number]),slides,ranges,u,true))
+      if(type==='library')return keep(library(env))
+      if(type==='slides')return keep(deck(concepts[p.path],env))
       if(type==='dialogue')return keep(dialogue())
       if(type==='boundary')return keep(boundary())
       if(type==='comparison')return keep(comparison(u))
@@ -182,7 +183,7 @@ for(const p of pages){
  if(p.path!=='index'&&p.raw.split('\n')[0]!=='# '+p.title)throw Error('Incorrect title: '+p.path)
  if(p.path==='references')body=body.split('\n## ')[0]
  p.u=p.path==='index'?'./':'../'.repeat(p.path.split('/').length)
- const env={p,u:p.u,heads:[],used:new Set(),books,readings,publicCatalog,courseVideo,ranges,slides}
+ const env={p,u:p.u,heads:[],used:new Set(),books,readings,courseVideo,ranges,catalog}
  p.heads=env.heads
  p.html=p.path==='index'?home(p.u,groups):render(body,env)
  if(p.focus)for (const n of p.focus)if(!env.used.has(n)){
@@ -216,17 +217,22 @@ for(const p of pages){
      search.push([p.path+'/#concept-'+t.number.replace('.','-'),'概念 '+t.number+'　'+t.name,t.en,t.meaning+' '+p.title])
     }
    }
+   if(p.path==='appendix/slides'){
+    for(const [key,info] of Object.entries(catalog)){
+     if(info.school)continue
+     for(const {a,b,title} of info.sections)
+      search.push([p.path+'/#slides-'+key+'-p'+a,info.label+' · '+info.zh,title,pageLabel(a,b)])
+    }
+   }
    if(p.html.includes('id="slides"')){
-    const label='推荐课件'
+    const label='本节课件'
     p.heads.push({id:'slides',label,depth:2})
-    if(selected[p.path]){
-     for(const t of concepts[p.path]){
-      const rec=readings[t.number]
-      if(!rec)continue
-      const source=publicCatalog[rec.key]
-      search.push([p.path+'/#lecture-'+t.number.replace('.','-'),label+' · '+t.name,source.school+' · '+source.zh,source.author+' '+rec.read])
-     }
-    }else if(concepts[p.path])search.push([p.path+'/#slides',labelFor(p),label,concepts[p.path].flatMap(t=>(ranges[t.number]||[]).map(q=>q[3])).join(' ')])
+    for(const t of concepts[p.path]||[]){
+     const q=ranges[t.number]
+     if(!q)continue
+     const file=catalog[q.key]
+     search.push([p.path+'/#lecture-'+t.number.replace('.','-')+'-focus',label+' · '+t.name,file.label+' · '+q.title+' · '+pageLabel(q.focus),file.zh+' '+q.note])
+    }
    }
    if(!concepts[p.path]&&p.refs.length)p.heads.push({id:'sources',label:'本节参考文献',depth:2})
  }

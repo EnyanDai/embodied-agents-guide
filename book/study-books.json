@@ -192,7 +192,7 @@
         "section": "第 1 章 §1.2",
         "title": "什么是强化学习",
         "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#12-什么是强化学习",
-        "note": "读“感知”一段，找出机器狗从摄像头和脚底传感器分别获得什么信息。",
+        "note": "看「感知」段的机器狗。相机和足底传感器测到的信息，能否完全描述周围环境？",
         "kind": "direct"
       },
       "2.6": {
@@ -206,7 +206,7 @@
         "section": "第 3 章 §3.5",
         "title": "蒙特卡洛方法",
         "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#35-蒙特卡洛方法",
-        "note": "找到采样函数，按顺序读出每一步的状态、动作、奖励和下一状态。",
+        "note": "在 sample 函数中找 episode.append，看一次转移怎样接到上一条记录后面。",
         "kind": "direct"
       },
       "2.8": {
@@ -227,7 +227,7 @@
         "section": "第 7 章 §7.2",
         "title": "CartPole 环境",
         "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境",
-        "note": "查表 7-1，想一想只知道小车的位置，为什么还难预测它下一刻在哪里。",
+        "note": "看表 7-1 的四个状态分量。若只给出小车位置，缺少哪些预测运动所需的信息？",
         "kind": "direct"
       },
       "2.11": {
@@ -241,7 +241,7 @@
         "section": "第 3 章 §3.4.4",
         "title": "贝尔曼期望方程",
         "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#344-贝尔曼期望方程",
-        "note": "沿图 3-4 中“概率前往”的三条虚线，核对到达各状态的概率之和。",
+        "note": "图 3-4 给出转移实例。固定一个动作，把三条虚线对应的 0.2、0.4、0.4 相加。",
         "kind": "direct"
       },
       "2.13": {
@@ -255,7 +255,7 @@
         "section": "第 7 章 §7.2",
         "title": "CartPole 环境",
         "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境",
-        "note": "把表 7-1 和表 7-2 并排看，分辨车杆的连续状态与两个离散动作。",
+        "note": "对照表 7-1 与表 7-2，分辨四维连续状态和向左、向右两个离散动作。",
         "kind": "direct"
       },
       "2.15": {
@@ -332,7 +332,7 @@
         "section": "第 3 章 §3.5",
         "title": "蒙特卡洛方法",
         "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#35-蒙特卡洛方法",
-        "note": "看同一状态在一局里出现两次时，首次访问与每次访问怎样分别计数。",
+        "note": "同一个状态在一局中出现两次。分别只算第一次和两次都算，比较回报平均值的分母。",
         "kind": "direct"
       },
       "2.26": {
@@ -444,7 +444,7 @@
         "section": "第 10 章 §10.2",
         "title": "Actor-Critic",
         "url": "https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic",
-        "note": "对照第（4）和第（5）种写法，弄清减去状态价值后还剩什么信息。",
+        "note": "对照形式 (4) 和 (5)，看动作价值减去当前状态的价值以后，正负号各意味着什么。",
         "kind": "direct"
       },
       "2.42": {
@@ -479,7 +479,7 @@
         "section": "第 10 章 §10.2",
         "title": "Actor-Critic",
         "url": "https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic",
-        "note": "从第（3）种写法读起，看引入基线怎样减小策略梯度估计的波动。",
+        "note": "读形式 (3) 后的说明，区分基线怎样影响估计的方差，以及优势函数选了哪种基线。",
         "kind": "direct"
       },
       "2.47": {
@@ -493,7 +493,7 @@
         "section": "第 5 章 §5.5",
         "title": "在线策略算法与离线策略算法",
         "url": "https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法",
-        "note": "书中称“在线策略”。看图 5-1，比较负责采样和要改进的策略。",
+        "note": "教材称 on-policy 为「在线策略」。图 5-1 比较采样策略与目标策略，注意与概念 2.27 的在线采样区分。",
         "kind": "direct"
       },
       "2.49": {
@@ -535,14 +535,14 @@
         "section": "第 5 章 §5.5",
         "title": "在线策略算法与离线策略算法",
         "url": "https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法",
-        "note": "书中称“离线策略”。看图 5-1，分清采样策略和目标策略的角色。",
+        "note": "教材称 off-policy 为「离线策略」。图 5-1 关注谁收集数据、谁接受更新，区别于概念 2.28 的离线训练。",
         "kind": "direct"
       },
       "2.56": {
         "section": "第 7 章 §7.4",
         "title": "DQN 代码实践",
         "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#74-dqn-代码实践",
-        "note": "读回放池的添加和采样函数，核对每条记录保存了哪些信息。",
+        "note": "借 DQN 的 ReplayBuffer 实现看添加和随机抽样两个操作。SAC 如何使用回放池，见概念 2.54。",
         "kind": "direct"
       },
       "2.57": {
@@ -573,6 +573,46 @@
         "note": "比较实际熵低于和高于目标熵时，温度系数分别朝哪个方向调整。",
         "kind": "direct"
       },
+      "2.61": {
+        "section": "第 8 章 §8.1.2",
+        "title": "从 PPO 到 GRPO",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_812-从-ppo-到-grpo",
+        "note": "对照 PPO 训练的价值模型与 GRPO 使用的组内基线，找出省掉的模型和增加的采样。",
+        "kind": "direct",
+        "book": "3"
+      },
+      "2.62": {
+        "section": "第 8 章 §8.1.2",
+        "title": "从 PPO 到 GRPO",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_812-从-ppo-到-grpo",
+        "note": "看同一个问题下的四份回答，想想为什么不能把另一个问题的回答也混进这一组。",
+        "kind": "direct",
+        "book": "3"
+      },
+      "2.63": {
+        "section": "第 8 章 §8.1.2",
+        "title": "从 PPO 到 GRPO",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_812-从-ppo-到-grpo",
+        "note": "从四个奖励算出组内均值，判断哪些回答的相对优势为正。",
+        "kind": "direct",
+        "book": "3"
+      },
+      "2.65": {
+        "section": "第 8 章 §8.1.3",
+        "title": "奖励与可验证强化学习",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_813-奖励与可验证强化学习",
+        "note": "看数学题的规则判分器，区分最终答案正确、格式正确和每一步推理正确。",
+        "kind": "direct",
+        "book": "3"
+      },
+      "2.66": {
+        "section": "第 8 章 §8.1.2",
+        "title": "从 PPO 到 GRPO",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_812-从-ppo-到-grpo",
+        "note": "对照原始 GRPO 的标准化公式和书中只减均值的简化代码，比较两种优势的尺度。",
+        "kind": "direct",
+        "book": "3"
+      },
       "2.70": {
         "section": "第 17 章 §17.2",
         "title": "MBPO 算法",
@@ -582,52 +622,60 @@
       }
     },
     "topics": {
+      "2.53": [
+        {
+          "type": "论文",
+          "title": "Schulman et al., 2017 · 第 5 页算法 1",
+          "url": "https://arxiv.org/pdf/1707.06347#page=5",
+          "note": "区分每轮采样总量、每个小批量的样本数和使用同一批数据的训练轮数。"
+        }
+      ],
       "2.54": [
         {
           "type": "论文",
           "title": "Haarnoja et al., 2018 · 算法 1",
           "url": "https://arxiv.org/pdf/1812.05905#page=8",
-          "note": "在两条价值更新公式中找出两个 Q 估计分别在哪里参与计算。"
-        }
-      ],
-      "2.58": [
-        {
-          "type": "论文",
-          "title": "Haarnoja et al., 2018 · 算法 1",
-          "url": "https://arxiv.org/pdf/1812.05905#page=8",
-          "note": "在两条价值更新公式中找出两个 Q 估计分别在哪里参与计算。"
+          "note": "在算法 1 中找到采集经验、更新两个价值网络、更新策略和温度系数四个步骤。"
         }
       ],
       "2.55": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 第 5–6 页",
-          "url": "https://arxiv.org/pdf/1812.05905#page=5",
-          "note": "对照采集数据的过程和更新使用的经验分布。"
+          "title": "Haarnoja et al., 2018 · 第 8 页",
+          "url": "https://arxiv.org/pdf/1812.05905#page=8",
+          "note": "读算法 1 下方关于回放池的说明，找出旧策略采集的经验怎样用于当前更新。"
         }
       ],
       "2.57": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 第 3–4 页",
-          "url": "https://arxiv.org/pdf/1812.05905#page=3",
-          "note": "对照奖励项和熵项，判断策略什么时候愿意保留多种选择。"
+          "title": "Haarnoja et al., 2018 · 式 (1)",
+          "url": "https://arxiv.org/pdf/1812.05905#page=4",
+          "note": "在同一状态下比较两种动作分布，哪种分布对应的熵更高？"
+        }
+      ],
+      "2.58": [
+        {
+          "type": "论文",
+          "title": "Haarnoja et al., 2018 · 第 8 页",
+          "url": "https://arxiv.org/pdf/1812.05905#page=8",
+          "note": "读算法 1 下方对两个 Q 函数的说明，找出取较小估计值的原因。"
         }
       ],
       "2.59": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 第 3–4 页",
-          "url": "https://arxiv.org/pdf/1812.05905#page=3",
-          "note": "对照奖励项和熵项，判断策略什么时候愿意保留多种选择。"
+          "title": "Haarnoja et al., 2018 · 式 (1)",
+          "url": "https://arxiv.org/pdf/1812.05905#page=4",
+          "note": "比较两个回报相近的策略，温度系数增大后，哪种策略的目标值更高？"
         }
       ],
       "2.60": [
         {
           "type": "论文",
-          "title": "Haarnoja et al., 2018 · 第 6–8 页",
-          "url": "https://arxiv.org/pdf/1812.05905#page=6",
-          "note": "顺着目标熵的约束，找出温度参数在算法中怎样更新。"
+          "title": "Haarnoja et al., 2018 · 第 7–8 页",
+          "url": "https://arxiv.org/pdf/1812.05905#page=7",
+          "note": "从最小期望熵约束读到下一页的温度更新，找出目标熵怎样影响 α。"
         }
       ],
       "2.64": [
@@ -635,7 +683,15 @@
           "type": "论文",
           "title": "Shao et al., 2024 · 第 13–14 页",
           "url": "https://arxiv.org/pdf/2402.03300#page=13",
-          "note": "看图 4 和下方的 KL 项，区分旧策略与参考策略。"
+          "note": "在 GRPO 目标中找到 KL 项，再看下一页如何利用采样到的词元估计这项惩罚。"
+        }
+      ],
+      "2.65": [
+        {
+          "type": "论文",
+          "title": "Shao et al., 2024 · §4.1.2",
+          "url": "https://arxiv.org/pdf/2402.03300#page=14",
+          "note": "读结果监督的定义。若一个答案只获得一个分数，它的各个词元如何分配优势？"
         }
       ],
       "2.67": [
@@ -643,31 +699,31 @@
           "type": "论文",
           "title": "Shao et al., 2024 · 第 13–14 页",
           "url": "https://arxiv.org/pdf/2402.03300#page=13",
-          "note": "看图 4 和下方的 KL 项，区分旧策略与参考策略。"
+          "note": "对照图 4 两条训练路径中的参考模型，再区分目标公式中的旧策略和参考策略。"
         }
       ],
       "2.68": [
         {
           "type": "论文",
-          "title": "Liao et al., 2026 · 第 3–5 页",
-          "url": "https://arxiv.org/pdf/2610.28480#page=3",
-          "note": "对照图 2，区分参考动作、仿真运动和模型预测。"
+          "title": "Liao et al., 2026 · 图 2 与 §3.1",
+          "url": "https://arxiv.org/pdf/2610.28480#page=4",
+          "note": "沿着参考动作和仿真状态两条路径，分清跟踪的目标和机器人实际走出的动作。"
         }
       ],
       "2.69": [
         {
           "type": "论文",
-          "title": "Liao et al., 2026 · 第 3–5 页",
-          "url": "https://arxiv.org/pdf/2610.28480#page=3",
-          "note": "对照图 2，区分参考动作、仿真运动和模型预测。"
+          "title": "Liao et al., 2026 · §3.2",
+          "url": "https://arxiv.org/pdf/2610.28480#page=5",
+          "note": "看下一状态由哪些量预测，模型的可微性如何让跟踪误差影响策略。"
         }
       ],
       "2.70": [
         {
           "type": "论文",
-          "title": "Liao et al., 2026 · 图 2 与 §3.3",
-          "url": "https://arxiv.org/pdf/2610.28480#page=4",
-          "note": "从一个状态开始，跟踪模型的输出怎样成为下一步输入。"
+          "title": "Liao et al., 2026 · §3.2–3.3",
+          "url": "https://arxiv.org/pdf/2610.28480#page=5",
+          "note": "从第一个预测状态出发，追踪它怎样进入下一步模型计算，再回看第 4 页的图 2。"
         }
       ],
       "2.71": [
@@ -675,15 +731,23 @@
           "type": "论文",
           "title": "Liao et al., 2026 · 表 A.2",
           "url": "https://arxiv.org/pdf/2610.28480#page=14",
-          "note": "比较位置、姿态、速度等误差怎样影响跟踪得分。"
+          "note": "对照位置、朝向和速度的误差项，说明只看最终站姿会漏掉什么。"
+        }
+      ],
+      "2.72": [
+        {
+          "type": "论文",
+          "title": "Liao et al., 2026 · §3.3",
+          "url": "https://arxiv.org/pdf/2610.28480#page=5",
+          "note": "沿预测轨迹反向追踪梯度，从后续回报一直找到产生动作的策略参数。"
         }
       ],
       "2.73": [
         {
           "type": "论文",
-          "title": "Liao et al., 2026 · 图 2",
+          "title": "Liao et al., 2026 · 图 2 与算法 A.1",
           "url": "https://arxiv.org/pdf/2610.28480#page=4",
-          "note": "先读第 4–5 页，再对照第 15 页算法 A.1，分清两个阶段各更新哪组参数。"
+          "note": "先读第 4–5 页的训练循环，再对照第 15 页算法 A.1，分清世界模型更新和策略更新。"
         }
       ]
     }
@@ -704,7 +768,7 @@
         "section": "第 2 章 §2.1.2",
         "title": "深入理解注意力机制",
         "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制",
-        "note": "把查询从苹果换成水果，看看为什么会同时匹配多个键。",
+        "note": "读开头的字典例子，把查询从 apple 换成 fruit，看看为什么会同时匹配多个键。",
         "kind": "direct"
       },
       "3.3": {
@@ -725,7 +789,7 @@
         "section": "第 2 章 §2.1.4",
         "title": "自注意力",
         "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_214-自注意力",
-        "note": "跟着三个词元的例子，找出同一份输入生成的三组不同向量。",
+        "note": "找出三组投影各自使用的输入，解释为什么输入相同，查询、键和值仍可不同。",
         "kind": "direct"
       },
       "3.6": {
@@ -760,7 +824,7 @@
         "section": "第 2 章 §2.1.6",
         "title": "多头注意力",
         "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_216-多头注意力",
-        "note": "对照图 2.4 中的两个头，看看它们关注哪些词，输出又如何拼接。",
+        "note": "先看各个头如何分别投影和拼接输出，再看图 2.4 中不同注意力头关注的词。",
         "kind": "direct"
       },
       "3.11": {
@@ -823,7 +887,7 @@
         "section": "第 2 章 §2.1.2",
         "title": "深入理解注意力机制",
         "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制",
-        "note": "从三个键的点积出发，看看指数和分母怎样把分数变成总和为一的权重。",
+        "note": "用书中注意力权重的例子看归一化。语言生成时，归一化的对象换成了整个词表的分数。",
         "kind": "direct"
       },
       "3.20": {
@@ -832,6 +896,13 @@
         "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_811-从语言模型到强化学习策略",
         "note": "只读开头的乘积公式，写出三个词元的回答各步依赖哪些上文。",
         "kind": "direct"
+      },
+      "3.21": {
+        "section": "第 2 章 §2.3.3",
+        "title": "一个完整的 Transformer",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_233-一个完整的-transformer",
+        "note": "读完整模型的 forward 方法，找到 F.cross_entropy。把每个位置的输出分数和该位置应当预测的词元一一对应。",
+        "kind": "implementation"
       },
       "3.22": {
         "section": "第 4 章 §4.2.1",
@@ -844,7 +915,7 @@
         "section": "第 4 章 §4.2",
         "title": "如何训练一个 LLM",
         "url": "https://datawhalechina.github.io/happy-llm/#/chapter4/第四章%20大语言模型?id=_42-如何训练一个-llm",
-        "note": "看图 4.1，比较这条训练路线中预训练之后的两个阶段各用什么反馈。",
+        "note": "对照图 4.1 中预训练之后的两个阶段，分别找出人类示范和偏好反馈。",
         "kind": "direct"
       },
       "3.24": {
@@ -862,10 +933,10 @@
         "kind": "direct"
       },
       "3.26": {
-        "section": "第 8 章 §8.1.2",
-        "title": "从 PPO 到 GRPO",
-        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_812-从-ppo-到-grpo",
-        "note": "用同一道题四份答案的奖励减去组内均值，判断哪些回答会受到鼓励。",
+        "section": "第 8 章 §8.1.1",
+        "title": "从语言模型到强化学习策略",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_811-从语言模型到强化学习策略",
+        "note": "把前缀、下一个词元和回答得分分别对应到状态、动作和奖励，再看策略更新的目标。",
         "kind": "direct"
       },
       "3.33": {
@@ -908,12 +979,60 @@
           "note": "看第一步人类示范如何成为训练样本。"
         }
       ],
+      "3.27": [
+        {
+          "type": "论文",
+          "title": "Ho et al., 2020 · 图 2",
+          "url": "https://arxiv.org/pdf/2006.11239#page=2",
+          "note": "沿时间轴分别读正向加噪和反向去噪，比较两个方向中需要学习的量。"
+        }
+      ],
+      "3.28": [
+        {
+          "type": "论文",
+          "title": "Ho et al., 2020 · 式 (2) 与 (4)",
+          "url": "https://arxiv.org/pdf/2006.11239#page=2",
+          "note": "对照单步加噪与从原图直接得到某一步带噪样本的公式。"
+        }
+      ],
+      "3.29": [
+        {
+          "type": "论文",
+          "title": "Ho et al., 2020 · 算法 1",
+          "url": "https://arxiv.org/pdf/2006.11239#page=4",
+          "note": "看每次训练怎样抽取时间步和噪声，再找出预测值与训练目标。"
+        }
+      ],
+      "3.30": [
+        {
+          "type": "论文",
+          "title": "Ho et al., 2020 · 算法 2",
+          "url": "https://arxiv.org/pdf/2006.11239#page=4",
+          "note": "按反向时间顺序读循环，观察最后一步和前面各步有什么不同。"
+        }
+      ],
       "3.31": [
         {
           "type": "论文",
-          "title": "Ho et al., 2020 · 第 3–4 页",
-          "url": "https://arxiv.org/pdf/2006.11239#page=3",
-          "note": "看加噪与采样怎样共用时间步。"
+          "title": "Ho et al., 2020 · 式 (4)",
+          "url": "https://arxiv.org/pdf/2006.11239#page=2",
+          "note": "比较原图和噪声前的两个系数，思考同一时间步在不同加噪方案下是否有相同噪声强度。"
+        }
+      ],
+      "3.32": [
+        {
+          "type": "论文",
+          "title": "Nichol et al., 2022 · GLIDE §4.1",
+          "url": "https://arxiv.org/pdf/2112.10741#page=6",
+          "note": "以文本生成图像为例，找出文本条件如何进入去噪网络，再和本章的动作生成比较。"
+        }
+      ],
+      "3.34": [
+        {
+          "type": "论文",
+          "title": "Kim et al., 2024 · 第 4 页图 2",
+          "url": "https://arxiv.org/pdf/2406.09246#page=4",
+          "note": "从相机图像和指令两路读到输出端，找出三维平移、三维旋转和夹爪控制量。"
         }
       ],
       "3.35": [
@@ -921,7 +1040,7 @@
           "type": "论文",
           "title": "M. J. Kim et al., 2024 · 第 5 页",
           "url": "https://arxiv.org/pdf/2406.09246#page=5",
-          "note": "看每个动作分量怎样分成 256 档，再把档位转换成模型能预测的词元。"
+          "note": "读动作离散化的取值范围与 256 档的划分，注意论文怎样处理极端值。"
         }
       ],
       "3.36": [
@@ -929,15 +1048,15 @@
           "type": "论文",
           "title": "M. J. Kim et al., 2024 · 第 5 页",
           "url": "https://arxiv.org/pdf/2406.09246#page=5",
-          "note": "看每个动作分量怎样分成 256 档，再把档位转换成模型能预测的词元。"
+          "note": "看离散编号如何对应到原有词表中的低频词元，再找出哪些位置参与训练损失。"
         }
       ],
       "3.38": [
         {
-          "type": "论文",
-          "title": "M. J. Kim et al., 2024 · 第 5 页",
-          "url": "https://arxiv.org/pdf/2406.09246#page=5",
-          "note": "看每个动作分量怎样分成 256 档，再把档位转换成模型能预测的词元。"
+          "type": "代码",
+          "title": "OpenVLA · action_tokenizer.py 第 49–68 行",
+          "url": "https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/prismatic/vla/action_tokenizer.py#L49-L68",
+          "note": "看函数末尾三行，词元编号如何还原成区间索引，再取对应的中心值。"
         }
       ],
       "3.39": [
@@ -945,7 +1064,7 @@
           "type": "论文",
           "title": "Chi et al., 2024 · 第 3 页图 2",
           "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+          "note": "对照图 2 和 §2.3，找出观测条件与待去噪的动作序列分别从哪里进入网络。"
         }
       ],
       "3.40": [
@@ -953,7 +1072,7 @@
           "type": "论文",
           "title": "Chi et al., 2024 · 第 3 页图 2",
           "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+          "note": "顺着图 2 中预测动作的时间轴，辨认一次采样输出了哪些连续的动作。"
         }
       ],
       "3.41": [
@@ -961,31 +1080,7 @@
           "type": "论文",
           "title": "Chi et al., 2024 · 第 3 页图 2",
           "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
-        }
-      ],
-      "3.43": [
-        {
-          "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
-        }
-      ],
-      "3.44": [
-        {
-          "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
-        }
-      ],
-      "3.45": [
-        {
-          "type": "论文",
-          "title": "Chi et al., 2024 · 第 3 页图 2",
-          "url": "https://arxiv.org/pdf/2303.04137#page=3",
-          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+          "note": "看图 2 下方的滚动控制说明。执行一段后，新观测怎样改变下一次规划？"
         }
       ],
       "3.42": [
@@ -994,6 +1089,30 @@
           "title": "Chi et al., 2024 · 第 5 页图 3",
           "url": "https://arxiv.org/pdf/2303.04137#page=5",
           "note": "比较同一观测下的多种接近路线，思考取平均会发生什么。"
+        }
+      ],
+      "3.43": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "沿图 2 的观测时间轴读 Tₒ，数清当前帧和历史帧各占几个位置。"
+        }
+      ],
+      "3.44": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "沿图 2 找到预测时域 Tₚ 的终点，比较一次预测的长度与实际执行的长度。"
+        }
+      ],
+      "3.45": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "在图 2 中标出执行时域 Tₐ 的终点。机器人什么时候重新观测并规划？"
         }
       ]
     }

@@ -19,9 +19,9 @@
 <!-- study 1.4 -->
 ***讲义***　[《Hello-Agents》 第 3 章 §3.2.1　提示工程](https://datawhalechina.github.io/hello-agents/#/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80?id=_321-%e6%8f%90%e7%a4%ba%e5%b7%a5%e7%a8%8b)　读第（4）项，看看角色、示例和输出格式怎样影响回答。
 
-***课件***　[斯坦福 CS329Z · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[第 150–166 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=150)　对照输入字段、输出格式和系统提示，找出会随任务改变的内容。
+***课件***　[斯坦福 CS329Z 第 2 讲 · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[系统提示与结构化输入输出 · 第 149–159 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=149)　[定位第 156 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=156)　在系统提示中找出任务要求、输入字段和输出格式。
 
-***视频***　[斯坦福 CS329Z · 如何把输入消息和输出要求写成提示 · 67:11 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4031s)
+***视频***　[斯坦福 CS329Z 第 2 讲 · 如何把输入消息和输出要求写成提示 · 1:07:11 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4031s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -43,9 +43,9 @@
 <!-- study 1.5 -->
 ***讲义***　[《Hello-Agents》 第 9 章 §9.1–9.2.3　什么是上下文工程](https://datawhalechina.github.io/hello-agents/#/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B?id=_91-%e4%bb%80%e4%b9%88%e6%98%af%e4%b8%8a%e4%b8%8b%e6%96%87%e5%b7%a5%e7%a8%8b)　从图 9.1 开始，比较提示与上下文。重点看长任务怎样保留进度。
 
-***课件***　[斯坦福 CS329Z · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[第 160–175 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=160)　看历史记录、工具和文件怎样进入本轮输入，以及内容太多时如何取舍。
+***课件***　[斯坦福 CS329Z 第 2 讲 · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[上下文的选择、压缩与评测 · 第 160–176 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=160)　[定位第 162 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=162)　看历史记录和工具如何进入本轮输入，再比较不同的压缩办法。
 
-***视频***　[斯坦福 CS329Z · 上下文工程 · 1:10:12 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4212s)
+***视频***　[斯坦福 CS329Z 第 2 讲 · 上下文工程 · 1:10:12 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4212s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -67,9 +67,9 @@
 <!-- study 1.6 -->
 ***讲义***　[《Hello-Agents》 第 3 章 §3.2.1　提示工程](https://datawhalechina.github.io/hello-agents/#/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80?id=_321-%e6%8f%90%e7%a4%ba%e5%b7%a5%e7%a8%8b)　读第（2）项，对照零样本、单样本和少样本提示，观察示例改变了什么。
 
-***课件***　[斯坦福 CS329Z · 提示与模型优化（全 125 页）](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf)　[第 7–22 页](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=7)　比较示例的选择和排列顺序如何影响同一模型的回答。
+***课件***　[斯坦福 CS329Z 第 9 讲 · 提示与模型优化（全 125 页）](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf)　[少样本提示与示例顺序 · 第 12–22 页](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=12)　[定位第 14 页](https://web.stanford.edu/class/cs329z/slides/lecture09.pdf#page=14)　保持权重不变，比较示例排列顺序如何影响模型的回答。
 
-***视频***　[斯坦福 CS329Z · 提示中的少量示例如何让模型学会任务 · 10:38 起](https://www.youtube.com/watch?v=e_m99aR7_3Q&t=638s)
+***视频***　[斯坦福 CS329Z 第 9 讲 · 提示中的少量示例如何让模型学会任务 · 10:38 起](https://www.youtube.com/watch?v=e_m99aR7_3Q&t=638s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -91,9 +91,9 @@
 <!-- study 1.7 -->
 ***讲义***　[《Hello-Agents》 第 8 章 §8.3.1–8.3.2　RAG的基础知识](https://datawhalechina.github.io/hello-agents/#/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2?id=_831-rag%e7%9a%84%e5%9f%ba%e7%a1%80%e7%9f%a5%e8%af%86)　沿图 8.5 分两遍读，先看资料怎样入库，再看提问后怎样找回证据。
 
-***课件***　[斯坦福 CS329Z · 检索增强生成（全 63 页）](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)　[第 10–30 页](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=10)　沿着一个问题，看文档如何分块、建立索引，再进入回答。
+***课件***　[斯坦福 CS329Z 第 3 讲 · 检索增强生成（全 63 页）](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf)　[检索增强生成的动机与流程 · 第 10–21 页](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=10)　[定位第 16 页](https://web.stanford.edu/class/cs329z/slides/lecture03.pdf#page=16)　顺着问题看检索器返回的文档怎样进入生成模型。第 22 页起讲分块与索引。
 
-***视频***　[斯坦福 CS329Z · 沿原图追踪 RAG 的查询、检索与生成 · 11:13 起](https://www.youtube.com/watch?v=psLc-46GqY0&t=673s)
+***视频***　[斯坦福 CS329Z 第 3 讲 · 沿原图追踪 RAG 的查询、检索与生成 · 11:13 起](https://www.youtube.com/watch?v=psLc-46GqY0&t=673s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -121,9 +121,9 @@
 <!-- study 1.8 -->
 ***讲义***　[《Hello-Agents》 第 8 章 §8.2.1–8.2.5　记忆系统的工作流程](https://datawhalechina.github.io/hello-agents/#/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2?id=_821-%e8%ae%b0%e5%bf%86%e7%b3%bb%e7%bb%9f%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b)　先读图 8.4，再到 8.2.5 比较四类记忆。中间的接口实现可留到实践时看。
 
-***课件***　[斯坦福 CS329Z · 智能体的记忆架构（全 103 页）](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)　[第 9–41 页](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=9)　先区分四类记忆，再看 Voyager 怎样保存并复用技能。
+***课件***　[斯坦福 CS329Z 第 7 讲 · 智能体的记忆架构（全 103 页）](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf)　[工作记忆、情景记忆、语义记忆与程序记忆 · 第 14–22 页](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=14)　[定位第 17 页](https://web.stanford.edu/class/cs329z/slides/lecture07.pdf#page=17)　对照第 17–20 页，区分本轮输入、过往经历、事实和可复用的操作方法。
 
-***视频***　[斯坦福 CS329Z · 从工作记忆到情景、语义与程序性记忆 · 06:42 起](https://www.youtube.com/watch?v=qh5tP6PBZ6U&t=402s)
+***视频***　[斯坦福 CS329Z 第 7 讲 · 从工作记忆到情景、语义与程序性记忆 · 06:42 起](https://www.youtube.com/watch?v=qh5tP6PBZ6U&t=402s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -151,9 +151,9 @@
 <!-- study 1.9 -->
 ***讲义***　[《Hello-Agents》 第 4 章 §4.2.1　ReAct 的工作流程](https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_421-react-%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b)　先看图 4.1，分辨哪些信息来自模型的推断，哪些需要向环境求证。
 
-***课件***　[斯坦福 CS329Z · 智能体系统导论（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)　[第 29–43 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=29)　看同一道题只靠已有信息和查过资料再作答时，推理过程有何不同。
+***课件***　[斯坦福 CS329Z 第 1 讲 · 智能体系统导论（全 71 页）](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf)　[推理、行动与反思 · 第 33–43 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=33)　[定位第 35 页](https://web.stanford.edu/class/cs329z/slides/lecture01.pdf#page=35)　对比同一道题只凭已有信息和查过资料再作答时的推理过程。
 
-***视频***　[斯坦福 CS329Z · 推理、规划与外部证据 · 28:19 起](https://www.youtube.com/watch?v=DGI4vucR71w&t=1699s)
+***视频***　[斯坦福 CS329Z 第 1 讲 · 推理、规划与外部证据 · 28:19 起](https://www.youtube.com/watch?v=DGI4vucR71w&t=1699s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -175,9 +175,9 @@
 <!-- study 1.10 -->
 ***讲义***　[《Hello-Agents》 第 3 章 §3.2.1　提示工程](https://datawhalechina.github.io/hello-agents/#/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80?id=_321-%e6%8f%90%e7%a4%ba%e5%b7%a5%e7%a8%8b)　读第（5）项，比较同一道题直接回答与分步求解时使用的提示。
 
-***课件***　[斯坦福 CS329Z · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[第 137–149 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=137)　比较分步求解、增加推理计算和采样多种解法。
+***课件***　[斯坦福 CS329Z 第 2 讲 · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[思维链、推理模型与多次采样 · 第 137–148 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=137)　[定位第 139 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=139)　对照同一个问题的两种提示，找出示例中增加的中间步骤。
 
-***视频***　[斯坦福 CS329Z · 思维链与推理计算 · 59:56 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=3596s)
+***视频***　[斯坦福 CS329Z 第 2 讲 · 思维链与推理计算 · 59:56 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=3596s)
 <!-- /study -->
 
 <!-- /concept -->
@@ -199,9 +199,9 @@
 <!-- study 1.11 -->
 ***讲义***　[《Hello-Agents》 第 11 章 §11.2.1–11.2.2　GSM8K 数学推理数据集](https://datawhalechina.github.io/hello-agents/#/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL?id=_1121-gsm8k-%e6%95%b0%e5%ad%a6%e6%8e%a8%e7%90%86%e6%95%b0%e6%8d%ae%e9%9b%86)　读数学题和奖励函数的例子，理解训练时怎样检验答案。它只涉及推理模型的训练。
 
-***课件***　[斯坦福 CS329Z · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[第 112–148 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=112)　区分训练时的奖励信号与推理时用于复核的计算。
+***课件***　[斯坦福 CS329Z 第 2 讲 · 开发者的大语言模型基础（全 176 页）](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf)　[思维链、推理模型与多次采样 · 第 137–148 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=137)　[定位第 140 页](https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=140)　看推理模型如何为中间计算分配预算，再比较第 145 页的重复采样。
 
-***视频***　[斯坦福 CS329Z · 推理模型如何通过专门训练学会复核 · 60:45 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=3645s)
+***视频***　[斯坦福 CS329Z 第 2 讲 · 推理模型如何通过专门训练学会复核 · 1:00:45 起](https://www.youtube.com/watch?v=Vr1NzH8bT44&t=3645s)
 <!-- /study -->
 
 <!-- /concept -->

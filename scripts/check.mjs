@@ -1,3 +1,4 @@
+import {lectureIndex} from './lecture-index.mjs'
 import {createHash} from 'node:crypto'
 import {studyItems} from './study.mjs'
 import {citeText} from './citations.mjs'
@@ -82,7 +83,7 @@ assert.deepEqual(backlinks,citations,'Every reference needs a working return pat
 const terms=get('concepts'),decks=get('slides'),numbersSeen=new Set(),media=new Set()
 const map=read('dist/guide/concepts/index.html'),glossary=read('dist/appendix/glossary/index.html')
 const index=read('dist/appendix/slides/index.html'),home=read('dist/index.html')
-const env={books:get('study-books'),readings:get('agent-reading'),publicCatalog:get('public-lectures'),slides:decks,ranges:get('lecture-ranges'),courseVideo:get('course-video')}
+const env={books:get('study-books'),readings:get('agent-reading'),publicCatalog:get('public-lectures'),slides:decks,...lectureIndex(get('lecture-ranges'),decks,get('public-lectures'),terms),courseVideo:get('course-video')}
 let required=0,mapped=0,assignedVideos=0,assignedBooks=0
 assert.deepEqual(Object.keys(terms).sort(),pages.filter(p=>p.number).map(p=>p.path).sort())
 assert(!home.includes('guide/preface/')&&!home.includes('前言'))
@@ -95,7 +96,12 @@ for(const [location,items] of Object.entries(terms)){
  const local=ids.get(location+'/index.html')
  const html=read('dist/'+location+'/index.html')
  assert(local.has('concepts'))
- assert.equal(local.has('slides'),items.some(t=>env.ranges[t.number]||env.readings[t.number]),location+' lesson availability')
+ const bookmarks=items.map(t=>env.ranges[t.number]).filter(Boolean)
+ assert.equal(local.has('slides'),bookmarks.length>0,location+' lesson availability')
+ const parts=new Set(bookmarks.map(b=>b.key+':'+b.a))
+ assert.equal((html.match(/class="section-line"/g)||[]).length,parts.size,location+' duplicate or missing sections')
+ assert.equal((html.match(/class="deck"/g)||[]).length,Number(parts.size>0),location+' one reader per lesson')
+ if(!location.startsWith('agents/'))assert(!html.includes('class="book-choice"'),location+' should not change decks')
  assert(ids.get('guide/concepts/index.html').has('unit-'+page.number.replace('.','-')))
  assert.equal((html.match(/class="reading-pair/g)||[]).length,items.length,location)
  for(const t of items){
@@ -120,12 +126,12 @@ for(const [location,items] of Object.entries(terms)){
   assert.equal(local.has(lesson+'-focus'),!!slide,'Range anchor '+n)
   for(const x of material){
    if(x.type==='课件'){
-    assert(x.a>0&&x.a<x.b&&x.b<=x.count&&x.note,n+' page window')
-    assert(html.includes('data-lesson="'+n+'" data-start="'+x.a+'"'),n)
+    assert(x.a>0&&x.a<=x.b&&x.b<=x.count&&x.note,n+' page window')
+    assert(html.includes('data-lesson="'+n+'" data-start="'+x.focus+'"'),n)
     assert(html.includes('data-for-concept="'+n+'"'),n)
     const source=env.readings[n]
     if(source){
-     const d=env.publicCatalog[source.key]
+     const d=env.catalog[x.key]
      assert.equal(new URL(source.video).searchParams.get('v'),new URL(d.video).searchParams.get('v'),n+' lecture/recording mismatch')
     }else assert(x.url.startsWith('../media/aiaa5032/'))
     mapped++
@@ -142,7 +148,7 @@ for(const [location,items] of Object.entries(terms)){
     }else{
      assert(x.note,n+' reading cue')
      if(x.type==='讲义'){
-      assert(x.url.startsWith(env.books[n[0]].url)||x.url.startsWith('https://github.com/datawhalechina/happy-llm/'),n)
+      assert(x.url.startsWith(env.books[env.books[n[0]].terms[n].book||n[0]].url)||x.url.startsWith('https://github.com/datawhalechina/happy-llm/'),n)
       assignedBooks++
      }
     }
@@ -153,6 +159,50 @@ for(const [location,items] of Object.entries(terms)){
 for(const index of [env.readings,env.ranges,env.courseVideo,allIllustrations,...Object.values(env.books).flatMap(b=>[b.terms,b.topics])]){
  for(const n in index)assert(numbersSeen.has(n),'Unknown concept '+n)
 }
+// Each catalog covers the entire PDF once. Concept bookmarks can share a page.
+let chapterCount=0
+for(const [key,d] of Object.entries(env.catalog)){
+ let next=1
+ for(const {a,b,related} of d.sections){
+  assert.equal(a,next,'Gap or overlap in '+key+' at '+next)
+  assert(b>=a&&b<=d.count,d.file)
+  if(!d.school){
+   assert(index.includes('id="slides-'+key+'-p'+a+'"'),d.file+' missing index link '+a)
+   chapterCount++
+  }
+  for(const t of related){
+   assert(t.focus>=a&&t.focus<=b&&env.ranges[t.number].key===key,'Page outside current section '+t.number)
+   assert(ids.get(t.path+'/index.html')?.has('concept-'+t.number.replace('.','-')),'Bad return link '+t.number)
+  }
+  next=b+1
+ }
+ assert.equal(next,d.count+1,'Incomplete table of contents for '+key)
+ if(!d.school)assert(index.includes('data-volume="'+key+'"'),d.file+' missing preview')
+}
+// One recording can be used by several concepts. Two ranges may meet at an
+// endpoint, but should never replay a portion under a different concept name.
+const videosById=new Map(),recordingsByLecture=new Map()
+function timestamp(value,n){
+ assert.match(value,/^\d{2,}:[0-5]\d$/,n+' video timestamp')
+ const [min,sec]=value.split(':').map(Number)
+ return min*60+sec
+}
+for(const [n,v] of Object.entries(env.courseVideo)){
+ const source=v.source+'/'+v.lecture,id=new URL(v.url).searchParams.get('v')
+ const a=timestamp(v.time,n),b=timestamp(v.end,n)
+ assert(a<b,n+' video ends before it begins')
+ if(!recordingsByLecture.has(source))recordingsByLecture.set(source,id)
+ assert.equal(recordingsByLecture.get(source),id,n+' mismatch between lecture number and video ID')
+ if(!videosById.has(id))videosById.set(id,[])
+ videosById.get(id).push({n,a,b})
+}
+for(const entries of videosById.values()){
+ entries.sort((a,b)=>a.a-b.a)
+ for(let i=1;i<entries.length;i++){
+  assert(entries[i-1].b<=entries[i].a,'Video overlap '+entries[i-1].n+' / '+entries[i].n)
+ }
+}
+console.log(`Verified ${Object.keys(decks).length} full PDFs · ${chapterCount} sections · ${Object.keys(env.courseVideo).length} non-overlapping clips in ${videosById.size} recordings`)
 for(const [type,entries] of [['aiaa5032',decks],['lectures',env.publicCatalog]]){
  const dir='dist/media/'+type
  const expected=new Set()
@@ -168,7 +218,7 @@ for(const [type,entries] of [['aiaa5032',decks],['lectures',env.publicCatalog]])
    assert(index.includes('/'+d.file)&&index.includes('download="'+d.file+'"'),d.file)
   }else{
    assert(d.source.endsWith('.pdf')&&d.school==='斯坦福 CS329Z')
-   assert(Object.values(env.readings).some(r=>env.publicCatalog[r.key]===d),folder)
+   assert(Object.entries(env.readings).some(([n])=>env.catalog[env.ranges[n].key].source===d.source),folder)
   }
   assert.equal(fs.readdirSync(dir+'/'+folder).length,d.count,folder)
   for(let i=1;i<=d.count;i++){

@@ -417,38 +417,62 @@ for(const t of $$('.table-wrap table')){
  $$('tbody tr',t).forEach(tr=>$$('td',tr).forEach((td,i)=>td.dataset.caption=heads[i]||''))
  t.classList.add('labelled')
 }
-/* A range marks where to begin, never where the reader has to stop. */
+// Each reader keeps one position in the full PDF. Section and concept links
+// differ only in where they land. Turning a page never changes the document.
 const deckRoot=$('.deck'),viewer=$('#viewer')
+function fallbackBookmark(){
+ const m=location.hash.match(/^#lecture-(\d+)-(\d+)(?:-focus)?$/)
+ if(!m||document.getElementById(location.hash.slice(1)))return
+ const block=$('#concept-'+m[1]+'-'+m[2]+' .reading-pair')
+ if(block)requestAnimationFrame(()=>block.scrollIntoView({block:'center'}))
+}
+fallbackBookmark()
+addEventListener('hashchange',fallbackBookmark)
 if(deckRoot){
  const catalog=JSON.parse(deckRoot.dataset.catalog),places=JSON.parse(deckRoot.dataset.ranges)
- let pick=places[0]||null,key=pick?.key||'4',pos=1
+ const shelf=deckRoot.closest('#course-preview')
+ const volumes=$$('[data-volume]')
+ let key=deckRoot.dataset.initial,pos=places[0]?.a||1
+ function toggleShelf(open){
+  if(!shelf)return
+  shelf.hidden=!open
+  for(const a of volumes)a.setAttribute('aria-expanded',open&&a.dataset.volume===key?'true':'false')
+ }
+ const pages=s=>'第 '+s.a+(s.a===s.b?'':'–'+s.b)+' 页'
  function show(d){
   const info=catalog[key],url=info.source||d.dataset.dir+info.file
-  const img=$('img',d),current=pick?.key===key?pick:null
-  const title=(info.school||(key==='T'?'补充课件':'AIAA5032 第 '+key+' 周'))+' · '+info.zh
-  const active=current&&pos>=current.a&&pos<=current.b
+  const img=$('img',d),current=info.sections.find(s=>s.a<=pos&&pos<=s.b)
+  const title=info.label+' · '+info.zh
   const book=$('.book-choice',d)
   if(book)book.value=key
-  $$('[data-for-concept]',d).forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.forConcept===current?.number)))
-  const chooser=$('.range-choice',d)
-  if(chooser)chooser.value=String(places.indexOf(current))
+  const chooser=$('.part-choice',d)
+  if(chooser.dataset.key!==key){
+   chooser.replaceChildren(...info.sections.map(s=>new Option(pages(s)+'　'+s.title,s.a)))
+   chooser.dataset.key=key
+  }
+  chooser.value=String(current.a)
+  for(const map of $$('.section-map',d)){
+   map.hidden=map.dataset.book!==key
+   for(const row of $$('.section-line',map)){
+    const here=!map.hidden&&Number(row.dataset.at)===current.a
+    row.classList.toggle('is-here',here)
+    $('[data-part]',row).setAttribute('aria-current',here?'location':'false')
+   }
+   for(const bt of $$('[data-for-concept]',map)){
+    const point=places.find(p=>p.number===bt.dataset.forConcept)
+    bt.setAttribute('aria-current',!map.hidden&&pos===point.focus?'page':'false')
+   }
+  }
   const file=d.dataset.dir+info.file.replace('.pdf','/')+String(pos).padStart(3,'0')+'.webp'
   if(img.getAttribute('src')!==file)img.src=file
   img.style.aspectRatio=info.ratio||16/9
   img.alt=title+' · 第 '+pos+' 页'
   $('.deck-bar strong',d).textContent=title
   const r=$('.current-range',d)
-  r.textContent=current?(info.author||'戴恩炎')+'　·　全 '+info.count+' 页':'整份课件'
-  if(current&&$('[data-focus]',d)){
-   $('[data-cover]',d).setAttribute('aria-pressed',String(pos===1))
-   const focus=$('[data-focus]',d)
-   focus.textContent='第 '+current.a+'–'+current.b+' 页'
-   focus.setAttribute('aria-pressed',String(active))
-   $('.lesson-jump span',d).textContent=current.title
-  }
+  r.textContent=(info.author||'戴恩炎')+'　·　PDF 共 '+info.count+' 页，封面计为第 1 页'
   const block=$('.page-track span',d)
-  block.style.left=current?100*(current.a-1)/info.count+'%':'0'
-  block.style.width=current?100*(current.b-current.a+1)/info.count+'%':'0'
+  block.style.left=100*(current.a-1)/info.count+'%'
+  block.style.width=100*(current.b-current.a+1)/info.count+'%'
   const slider=$('.page-slider',d)
   const ratio=(pos-1)/Math.max(1,info.count-1)
   slider.max=info.count
@@ -466,24 +490,37 @@ if(deckRoot){
   $('.get-pdf span',d).textContent='（'+info.count+' 页）'
   $$('.open-pdf,.deck-img',d).forEach(a=>a.href=url+'#page='+pos)
   const note=$('.lecture-note',d)
-  note.replaceChildren()
-  if(current&&!active&&!$('[data-focus]',d)){
-   const link=node('button','回到第 '+current.a+'–'+current.b+' 页')
-   link.type='button';link.onclick=()=>go(current.a)
-   note.append('正在阅读相关页段以外的内容。',link)
-  }else note.textContent=(active&&!info.school?'本段第 '+(pos-current.a+1)+' / '+(current.b-current.a+1)+' 页。':'')+'拖动滑块或按 ← → 翻阅整份课件。'
+  const footer=info.footerRuns?.find(([a,b])=>a<=pos&&pos<=b)
+  const printed=footer?'（原页脚 '+(footer[2]+pos-footer[0])+'）':''
+  note.replaceChildren(node('span','PDF 第 '+pos+' 页'+printed))
+  const hits=current.related.filter(c=>c.focus===pos)
+  if(!hits.length)note.append(node('span',current.title))
+  for(const t of hits){
+   const a=node('a',t.number+' '+t.name)
+   a.href=(t.path===page?'':root+t.path+'/'+(offline?'index.html':''))+'#concept-'+t.number.replace('.','-')
+   a.title='阅读概念 '+t.number+' '+t.name
+   if(d!==deckRoot)a.onclick=()=>viewer.close()
+   note.append(a)
+  }
  }
- function go(n){
+ function go(n,bookmark=true){
   pos=Math.min(Math.max(Math.round(n)||1,1),catalog[key].count)
+  if(bookmark)rememberPage()
   show(deckRoot)
   const modal=$('.deck',viewer)
   if(modal)show(modal)
+ }
+ function rememberPage(){
+  const hash='#slides-'+key+'-p'+pos
+  if(!offline&&location.hash!==hash)history.replaceState(history.state,'',hash)
  }
  function bind(d){
   let finger
   $$('[data-turn]',d).forEach(b=>b.onclick=()=>go(pos+Number(b.dataset.turn)))
   const slider=$('.page-slider',d)
-  slider.oninput=()=>go(Number(slider.value))
+  // Scrubbing can fire more history updates than mobile browsers permit.
+  slider.oninput=()=>go(Number(slider.value),false)
+  slider.onchange=rememberPage
   slider.onpointerdown=()=>slider.classList.add('dragging')
   const released=()=>slider.classList.remove('dragging')
   slider.addEventListener('pointerup',released)
@@ -493,24 +530,19 @@ if(deckRoot){
   const input=$('.page-counter input',d)
   input.onchange=()=>go(input.value||pos)
   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}}
-  const cover=$('[data-cover]',d)
-  if(cover){
-    const jump=focus=>{
-     go(focus?pick.a:1)
-     if(!offline&&pick)history.replaceState(history.state,'','#lecture-'+pick.number.replace('.','-')+(focus?'-focus':''))
-    }
-    cover.onclick=()=>jump(false)
-    $('[data-focus]',d).onclick=()=>jump(true)
-  }
+  $('[data-cover]',d).onclick=()=>go(1)
+  $$('[data-part]',d).forEach(btn=>btn.onclick=()=>go(Number(btn.dataset.part)))
   $$('[data-for-concept]',d).forEach(btn=>btn.onclick=()=>{
    const n=btn.dataset.forConcept
    selectLesson(n,true)
    if(!offline)history.replaceState(history.state,'','#lecture-'+n.replace('.','-')+'-focus')
   })
   const book=$('.book-choice',d)
-  if(book)book.onchange=e=>{key=e.target.value;pick=null;go(1)}
-  const group=$('.range-choice',d)
-  if(group)group.onchange=e=>{pick=places[Number(e.target.value)]||null;if(pick){key=pick.key;go(pick.a)}else go(pos)}
+  if(book)book.onchange=e=>{
+   key=e.target.value
+   go(places.find(p=>p.key===key).a)
+  }
+  $('.part-choice',d).onchange=e=>go(Number(e.target.value))
   const pic=$('.deck-img',d)
   pic.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true})
   pic.addEventListener('touchend',e=>{
@@ -524,15 +556,9 @@ if(deckRoot){
     e.preventDefault();e.stopPropagation();go(pos+(e.key==='ArrowLeft'?-1:1))
   }
  }
- function enlarge(e,range){
+ function enlarge(e){
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
-  if(range){
-   const [id,ab]=range.dataset.range.split(':'),[a,b]=ab.split('-').map(Number)
-   key=id
-   pick=places.find(x=>x.key===key&&x.a===a&&x.b===b&&x.number===range.dataset.owner)||{key,a,b,number:range.dataset.owner,title:range.dataset.topic}
-   go(a)
-  }
   const modal=deckRoot.cloneNode(true)
   $('img',modal).loading='eager'
   $('.deck-img',modal).onclick=e=>{e.preventDefault();modal.classList.toggle('zoomed')}
@@ -545,31 +571,43 @@ if(deckRoot){
  function selectLesson(number,focus=false){
   const hit=places.find(loc=>loc.number===number)
   if(!hit)return false
-  pick=hit;key=hit.key;go(focus?hit.a:1)
+  key=hit.key;go(focus?hit.focus:hit.a,false)
   return true
  }
  function followLesson(){
   const hash=location.hash.match(/^#lecture-(\d+)-(\d+)(-focus)?$/)
-  if(hash&&hash[1]==='1'&&hash[2]==='3'&&$('#concept-1-3')){
-   const node=$('#concept-1-3 .topic-reading')
-   if(node){requestAnimationFrame(()=>node.scrollIntoView({block:'center'}));return}
-  }
   if(hash)selectLesson(hash[1]+'.'+hash[2],!!hash[3])
+  const page=location.hash.match(/^#slides-((?:cs)?\d+|T)-p(\d+)$/)
+  if(page&&catalog[page[1]]){
+   key=page[1];toggleShelf(true);go(Number(page[2]),false)
+   const top=shelf||$('.deck-directory',deckRoot)
+   requestAnimationFrame(()=>top.scrollIntoView({block:'start'}))
+  }else if(shelf)toggleShelf(false)
+ }
+ if(shelf){
+  for(const button of volumes)button.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   if(button.hash===location.hash)followLesson()
+  })
+  $('[data-hide-volume]',shelf).onclick=()=>{
+   toggleShelf(false)
+   if(!offline)history.replaceState(history.state,'',location.pathname+location.search)
+   const chosen=volumes.find(a=>a.dataset.volume===key)
+   chosen.focus({preventScroll:true})
+   chosen.scrollIntoView({block:'center'})
+  }
  }
  bind(deckRoot)
  show(deckRoot)
- if($('.concept-tabs',deckRoot)){
-  followLesson()
-  addEventListener('hashchange',followLesson)
-  $$('a[data-lesson]').forEach(a=>a.addEventListener('click',e=>{
-   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
-   selectLesson(a.dataset.lesson,!!a.dataset.start)
-   const button=$('[data-for-concept="'+a.dataset.lesson+'"]',deckRoot)
-   button.focus({preventScroll:true})
-  }))
- }
- $('.deck-img',deckRoot).onclick=e=>enlarge(e)
- $$('a[data-range]').forEach(a=>a.onclick=e=>enlarge(e,a))
+ followLesson()
+ addEventListener('hashchange',followLesson)
+ $$('a[data-lesson]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  selectLesson(a.dataset.lesson,!!a.dataset.start)
+  const button=$('[data-for-concept="'+a.dataset.lesson+'"]',deckRoot)
+  button.focus({preventScroll:true})
+ }))
+ $('.deck-img',deckRoot).onclick=enlarge
  viewer.addEventListener('close',()=>$('.view-content',viewer).replaceChildren())
  viewer.addEventListener('keydown',e=>{
    if(!$('.deck',viewer)||e.target.closest('select,input')||!['ArrowLeft','ArrowRight'].includes(e.key))return
