@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {posix as path} from 'node:path'
 import MarkdownIt from 'markdown-it'
 import katex from 'katex'
-import {base,name,subtitle,esc,icon,num,cnChap,labelFor,header,sidebar,foot,dialogs,outline,home,nextprev,external,repo} from './ui.mjs'
+import {base,name,subtitle,esc,icon,num,cnChap,labelFor,header,sidebar,foot,dialogs,outline,home,nextprev,external,repo,actions} from './ui.mjs'
 import {readRefs,references,leadLinks,video,calendar,lab} from './widgets.mjs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
@@ -11,6 +11,9 @@ const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileS
 const dest='dist'
 const groups=JSON.parse(read('book/contents.json'))
 const films=JSON.parse(read('book/videos.json'))
+// Named anchors and plain Markdown fallback links also work in GitHub's file view.
+const cleanSource=s=>s.replace(/^<a name="[a-z0-9-]+"><\/a>\n\n/gm,'')
+  .replace(/^<!-- (video [\w-]+|lab [\w-]+|calendar) -->\n\[.+$/gm,(_,spec)=>'::: '+spec)
 const refsText=read('book/references.md')
 const refs=readRefs(refsText)
 const pages=[{path:'index',title:'学习首页'},...groups.flatMap(g=>g.pages.map(p=>({...p,group:g})))]
@@ -77,7 +80,7 @@ function render(s,env){
  const keep=v=>`ZZZBOOK${store.push(v)-1}ZZZ`
  const math=(expr,displayMode)=>{
    const tag=expr.match(/\\tag\{(\d+)\.(\d+)\}/)
-   const html=katex.renderToString(expr.trim(),{displayMode,throwOnError:true,strict:'ignore',trust:false,macros:{'\\E':'\\mathbb{E}','\\pr':'\\mathrm{P}','\\bm':'\\boldsymbol'}})
+   const html=katex.renderToString(expr.trim(),{displayMode,throwOnError:true,strict:'ignore',trust:false})
    return displayMode?`<div class="eq"${tag?` id="eq-${tag[1]}-${tag[2]}"`:''}>${html}</div>`:html
  }
  s=s.replace(/\$\$([\s\S]+?)\$\$/g,(_,x)=>keep(math(x,true))).replace(/\$([^\n$]+?)\$/g,(_,x)=>keep(math(x,false)))
@@ -116,7 +119,7 @@ function render(s,env){
  return assembled.join('\n')
 }
 for(const p of pages){
- p.raw=read('book/'+p.path+'.md').trim()
+ p.raw=cleanSource(read('book/'+p.path+'.md')).trim()
  let body=p.raw.replace(/^# .+\n+/,'')
  if(p.path!=='index'&&p.raw.split('\n')[0]!=='# '+p.title)throw Error('Incorrect title: '+p.path)
  if(p.path==='references')body=body.split('\n## ')[0]
@@ -141,7 +144,7 @@ for(const p of pages){
 }
 for(const r of refs.values()){
  if(!r.used.length)throw Error('Unused reference '+r.n)
- search.push(['references/#r'+num(r.n),`[${r.n}] ${r.title}`,r.kind,r.author+' '+r.place+' '+r.focus])
+ search.push(['references/#r'+num(r.n),`[${r.n}] ${r.title}`,r.kind,[r.author,r.place,r.focus,...r.jumps.map(j=>j.time+' '+j.label)].join(' ')])
 }
 for(const f of films){
  const p=pages.find(p=>p.number===f.section)
@@ -155,7 +158,10 @@ for(const p of pages){
  const canonical=base+(isHome?'':p.path+'/')
  const title=(isHome?'':labelFor(p)+' · ')+name+' · '+subtitle
  const head=isHome?'':`<div class="crumbs"><a href="${u}">具身智能体</a> <span>/</span> ${sub}${p.week?`<a class="lessonweek" href="${u}guide/schedule/#week-${p.week.split('–')[0]}">${icon('calendar',15)}第 ${p.week} 周 <span data-lessondates="${p.week}"></span></a>`:''}</div>
- <h1>${p.number?`<span class="number">${p.number}</span>`:''}${esc(p.title)}</h1>`
+ <div class="title-row"><h1>${p.number?`<span class="number">${p.number}</span>`:''}${esc(p.title)}</h1></div>
+ <details class="handheld"><summary>${icon('list',15)}本页目录与提问${icon('down',14)}</summary>
+  ${p.heads.filter(h=>h.depth===2).map(h=>`<a class="local-link" href="#${h.id}">${esc(h.label)}</a>`).join('')}
+  ${actions(u,p)}</details>`
  const html=`<!doctype html>
 <html lang="zh-CN" data-page="${p.path}" data-root="${u}" data-title="${esc(labelFor(p))}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

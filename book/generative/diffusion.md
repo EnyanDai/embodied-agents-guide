@@ -8,14 +8,18 @@
 
 ![去噪中的图像估计](../media/dd6.png)
 
+<a name="fig-2-2"></a>
+
 **图 2.2**　同一批生成样本在不同去噪阶段对干净图像的估计。每行从左向右读。取自[Ho 等人（2020），图 6](https://arxiv.org/pdf/2006.11239#page=7)。
 
 ## 训练时的加噪
 
-设 $\bm x_0$ 为一张干净图像，或一段示范动作。取与样本同维的标准正态噪声[42](../references.md#r42) $\bm\epsilon$。在去噪扩散概率模型（DDPM）中，可以直接构造第 $k$ 步的带噪样本，
+设 $\boldsymbol{x}_0$ 为一张干净图像，或一段示范动作。取与样本同维的标准正态噪声[42](../references.md#r42) $\boldsymbol{\epsilon}$。在去噪扩散概率模型（DDPM）中，可以直接构造第 $k$ 步的带噪样本，
+
+<a name="eq-2-5"></a>
 
 $$
-\bm x_k=\sqrt{\bar\alpha_k}\,\bm x_0+  \sqrt{1-\bar\alpha_k}\,\bm\epsilon,\qquad  \bm\epsilon\sim\mathcal N(\bm0,\bm I). \tag{2.5}
+\boldsymbol{x}_k=\sqrt{\bar\alpha_k}\,\boldsymbol{x}_0+  \sqrt{1-\bar\alpha_k}\,\boldsymbol{\epsilon},\qquad  \boldsymbol{\epsilon}\sim\mathcal N(\boldsymbol{0},\boldsymbol{I}). \tag{2.5}
 $$
 
 $\bar\alpha_k$ 随加噪步数增加而减小。式中的 $k$ 是人为设定的噪声等级，与机械臂移动到第几个时刻无关。

@@ -3,19 +3,30 @@ const kindIcon=kind=>icon(kind.endsWith('录像')?'play':kind.endsWith('慕课')
 export const primaryVerb=kind=>kind.endsWith('录像')?'播放录像':kind.endsWith('慕课')?'前往慕课':kind==='论文'?'阅读论文':kind==='讲义'?'查看讲义':'打开原文'
 export function readRefs(s){
  const refs=new Map()
+ s=s.replace(/^<a name="r\d+"><\/a>\n\n/gm,'').replace(/\\\n/g,'\n')
  for (const block of s.split(/^## /m).slice(1)){
    const match=block.trim().match(/^(\d+) · ([^·]+) · \[(.+?)\]\((https:\/\/[^\n]+)\)\n\n(.+?)\s*\n(.+?)\n\n(.+)$/s)
    if(!match)throw Error('Invalid reference header '+block.slice(0,120))
-   const [,no,kind,title,url,author,place,focus]=match,n=Number(no)
+   const [,no,kind,title,url,author,place,body]=match,n=Number(no)
+   const parts=body.split('\n\n')
+   if(parts.length>2)throw Error('Check the text and timestamps for reference '+no)
+   const [focus,times='']=parts
+   const jumps=[]
+   if(times)for(const piece of times.split(' · ')){
+     const cap=piece.match(/^\[([0-9:]+) (.+)\]\((https:\/\/www\.youtube\.com\/watch\?v=[\w-]+&t=\d+s)\)$/)
+     if(!cap||!cap[3].startsWith(url+'&t=')||cap[1].split(':').reduce((acc,x)=>60*acc+Number(x),0)!==parseInt(new URL(cap[3]).searchParams.get('t')))throw Error('Invalid timestamp in '+no+' '+piece)
+     jumps.push({time:cap[1],label:cap[2],href:cap[3]})
+   }
    if(refs.has(n)||num(n)!==no||!(new URL(url)))throw Error('Invalid reference number or URL '+no)
-   refs.set(n,{n,kind,title,url,author,place,focus,used:[]})
+   refs.set(n,{n,kind,title,url,author,place,focus,jumps,used:[]})
  }
  return refs
 }
 function refRow(r,u,full){
  const inner=`<div class="refline"><span class="type">${kindIcon(r.kind)}${r.kind}</span> <span class="source">${esc(r.author)}</span></div>
  <a class="ref-title" href="${esc(r.url)}"${external}>${esc(r.title)}${icon('out',15)}</a>
- <div class="ref-place">${esc(r.place)}</div><p>${esc(r.focus)}</p>`
+ <div class="ref-place">${esc(r.place)}</div><p>${esc(r.focus).replace(/\[(\d+)\]\(#r(\d+)\)/g,(_,label,id)=>`<a href="${u}references/#r${id}">[${label}]</a>`)}</p>
+ ${r.jumps.length?`<div class="timestamps">${r.jumps.map(j=>`<a href="${esc(j.href)}"${external}>${icon('play',12)}<time>${j.time}</time> ${esc(j.label)}</a>`).join('')}</div>`:''}`
  return `<div class="entry" id="r${num(r.n)}" data-type="${r.kind}">
  <span class="rno">[${r.n}]</span>
  <div class="ref-text">${inner}${full?`<div class="backlinks">阅读位置　${r.used.map(p=>`<a href="${u}${p.path}/#cite-${num(r.n)}">${esc(p.number?'§'+p.number:p.title)}</a>`).join(' ')}</div>`:`<a class="goto-ref" href="${u}references/#r${num(r.n)}">查看全书引用 ${icon('arrow',13)}</a>`}</div></div>`
@@ -30,7 +41,7 @@ export function references(rs,u,whole=false){
  }
  return `<section class="bibsection"><h2 id="sources" class="sources-heading">本节参考资料 <small>${rs.length}</small>
  <a href="${u}references/">全部资料 ${icon('arrow',14)}</a></h2>
- <div class="references">${rs.map(r=>refRow(r,u,false)).join('')}</div></section>`
+ <div class="references compact-refs">${rs.map(r=>refRow(r,u,false)).join('')}</div></section>`
 }
 export function leadLinks(rs){
  const top=rs.find(r=>r.kind.endsWith('录像'))||rs.find(r=>r.kind==='论文')||rs[0]

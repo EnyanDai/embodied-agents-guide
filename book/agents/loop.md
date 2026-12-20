@@ -2,11 +2,18 @@
 
 机器人接到任务，要把可乐放进最上层的抽屉。有人先挡住抽屉，又把可乐挪回台面。两次干扰都造成了失败，需要重做的步骤却不同。
 
-::: video 05-inner-monologue
+<a name="video-05-inner-monologue"></a>
+
+<!-- video 05-inner-monologue -->
+[▶ Inner Monologue 开抽屉与取罐 · 00:54](../media/05-inner-monologue.mp4)　[按时间点观察](https://enyandai.github.io/embodied-agents-guide/agents/loop/#video-05-inner-monologue)
+
+**本章怎么读**　第 6 周从工具调用读到 [SayCan 的技能选择](./skills.md)。第 7 周回看两次干扰，学习[评估失败](./evaluation.md)和[处理迟到的工具结果](./harness.md)。论文阅读次序见[第三章导读](./reading.md)。
 
 ## 观测怎样改变下一步
 
 ![罐子仍在桌上](../media/im-001.jpg) ![罐子被提起](../media/im-002.jpg)
+
+<a name="fig-3-1"></a>
 
 **图 3.1**　取物任务中的两种观测。左图中罐子仍在桌上，右图中罐子随夹爪抬起。图片取自 [Huang 等人（2022），图 2](https://arxiv.org/pdf/2207.05608#page=4)。
 

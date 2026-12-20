@@ -2,13 +2,20 @@
 
 先看 OpenArmX 抓瓶。固定每一步动作，就能单独研究重试的价值。等到机器人可以自主选择何时合拢，再考虑怎样改进抓法。
 
-::: video 01-openarmx
+<a name="video-01-openarmx"></a>
+
+<!-- video 01-openarmx -->
+[▶ OpenArmX 抓瓶 · 00:22](../media/01-openarmx.mp4)　[按时间点观察](https://enyandai.github.io/embodied-agents-guide/rl/return/#video-01-openarmx)
+
+**本章怎么读**　第 1 周先评价固定抓法。第 2 周给机械臂[增加一个选择](./decisions.md)，再看[连续动作](./control.md)。第 3 周研究[语言模型如何写奖励](./rewards.md)。各讲的观看顺序见[第一章导读](./reading.md)。
 
 ## 先固定抓法，只记录状态
 
 机械臂可以从反复尝试得到的奖励中，学会在不同情形下选取动作。这种学习方式称为**强化学习**[2](../references.md#r02)。
 
 ![靠近、对准与合拢](../media/openarm.png)
+
+<a name="fig-1-1"></a>
 
 **图 1.1**　OpenArmX 双臂平台上的抓取过程。从左至右依次为接近水瓶、对准瓶身和合拢手指。图片来自本课题组的实机实验。
 
@@ -18,6 +25,8 @@
 
 ![从接近到抓稳或重试](../media/transitions.png)
 
+<a name="fig-1-2"></a>
+
 **图 1.2**　抓取过程的状态转移。箭头旁的两个数依次为转移概率和该次转移的奖励。双圈表示终止状态。
 
 给定当前状态后，下一步的转移和奖励的分布就已确定。具有这一性质的随机过程连同奖励构成**马尔可夫奖励过程**（Markov reward process，MRP）[4](../references.md#r04)。若水瓶打湿了手指，第二次尝试就可能更容易打滑。这时仅记录“已对准”会漏掉有用的信息，状态中还应包括手指的接触条件。
@@ -26,11 +35,15 @@
 
 从 $B$ 出发，下一步奖励的期望为 $0.8\times 1+0.2\times 0=0.8$。若要考虑后续的重试，就要把不同时间得到的奖励合起来。设 $R_{t+1}$ 是当前一步的奖励，$0\leq\gamma<1$ 为折扣因子，定义**回报**[1](../references.md#r01)[5](../references.md#r05)
 
+<a name="eq-1-1"></a>
+
 $$
 G_t=R_{t+1}+\gamma R_{t+2}+\gamma^2 R_{t+3}+\cdots . \tag{1.1}
 $$
 
-例如，第一次滑落、第二次抓稳，依次得到 $0,0,1$。取 $\gamma=0.9$，这条路径的回报为 $0.81$。状态价值 $V(s)=\E[G_t\mid S_t=s]$ 则对所有可能的后续路径取平均。由[图 1.2](../rl/return.md#fig-1-2) 可得
+例如，第一次滑落、第二次抓稳，依次得到 $0,0,1$。取 $\gamma=0.9$，这条路径的回报为 $0.81$。状态价值 $V(s)=\mathbb{E}[G_t\mid S_t=s]$ 则对所有可能的后续路径取平均。由[图 1.2](../rl/return.md#fig-1-2) 可得
+
+<a name="eq-1-2"></a>
 
 $$
 V(A)=\gamma V(B),\qquad V(B)=0.8+0.2\,\gamma V(A). \tag{1.2}
@@ -38,7 +51,10 @@ $$
 
 第二式右端的第二项正是重试的贡献。消去 $V(A)$，有 $V(B)=0.8/(1-0.2\gamma^2)\approx0.955$。若规定抓空一次便结束，这一数值就降到 $0.8$。将当前的价值写成即时奖励与后继价值的关系，便得到这个例子里的**贝尔曼方程**[3](../references.md#r03)[6](../references.md#r06)。
 
-::: lab retry
+<a name="retry"></a>
+
+<!-- lab retry -->
+[互动算例 · 重试能增加多少价值？](https://enyandai.github.io/embodied-agents-guide/rl/return/#retry)
 
 ## 本节自检
 

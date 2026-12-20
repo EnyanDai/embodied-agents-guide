@@ -2,6 +2,8 @@ import {scores,validISO,weekLabel,dateAt} from './model.mjs'
 const $=(s,root=document)=>root.querySelector(s)
 const $$=(s,root=document)=>Array.from(root.querySelectorAll(s))
 const {root,page,title}=document.documentElement.dataset
+const offline=location.protocol==='file:'
+const shareURL=offline?$('link[rel="canonical"]').href:location.origin+location.pathname
 const q=encodeURIComponent
 const key='embodied-agents-guide:'
 const cache=new Map()
@@ -105,6 +107,7 @@ if(done){
 $('.printbtn')?.addEventListener('click',()=>window.print())
 const toc=$$('.outline nav a').map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(x=>x[1])
 const points=$$('article :is(h2,h3)[id],article figure[id],.lab[id],.entry[id]')
+$$('.handheld .local-link').forEach(a=>a.addEventListener('click',()=>{$('.handheld').open=false}))
 const line=$('.reading-line')
 let queued=false,currentAnchor=''
 function updateScroll(){
@@ -121,7 +124,7 @@ function updateScroll(){
  currentAnchor=id
  $$('[data-ask]').forEach(a=>{
   const u=new URL(a.href)
-  u.searchParams.set('body','阅读位置　'+location.origin+location.pathname+(id?'#'+id:'')+'\n\n我想问的是……')
+  u.searchParams.set('body','阅读位置　'+shareURL+(id?'#'+id:'')+'\n\n我想问的是……')
   a.href=u.href
  })
 }
@@ -132,7 +135,7 @@ updateScroll()
 $$('.permalink').forEach(a=>a.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey)return
  e.preventDefault()
- copy(location.origin+location.pathname+a.hash,'已复制小节链接')
+ copy(shareURL+a.hash,'已复制小节链接')
 }))
 /* Date sharing and week-level progress are separate from individual reading history. */
 const qs=new URLSearchParams(location.search)
@@ -182,7 +185,7 @@ if(input){
   keep('start',start)
   const now=new URL(location.href)
   if(start)now.searchParams.set('start',start);else now.searchParams.delete('start')
-  history.replaceState(null,'',now)
+  if(!offline)history.replaceState(null,'',now)
   plan()
  }
  input.addEventListener('change',()=>{
@@ -193,7 +196,7 @@ if(input){
  $('#calcopy').onclick=()=>{
   if(!input.reportValidity())return
   if(input.value!==start)changeStart(input.value)
-  const u=new URL(location.origin+location.pathname)
+  const u=new URL(shareURL)
   if(start)u.searchParams.set('start',start)
   copy(u.href,start?'已复制含起始日的计划链接':'已复制十二周计划链接')
  }
@@ -361,7 +364,7 @@ function drawSearch(){
  }
  results.append(node('div',query?`找到 ${found.length} 处${found.length>32?'，显示前 32 处':''}`:'常用页面','prompt'))
  rows=found.slice(0,32).map(([url,label,sub,s])=>{
-   const a=node('a','','match');a.href=root+url
+   const a=node('a','','match');a.href=root+(offline?url.replace(/\/(?=#|$)/,'/index.html'):url)
    const main=node('span')
    highlight(main,label+(sub?'　·　'+sub:''),words[0]||'')
    a.append(main)

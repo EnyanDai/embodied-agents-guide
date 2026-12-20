@@ -6,10 +6,10 @@
 
 | 记号 | 含义 |
 | --- | --- |
-| $\pr(A\mid B)$ | 在事件 $B$ 发生的条件下，事件 $A$ 发生的概率 |
-| $\E[X]$ | 随机变量 $X$ 的期望 |
-| $\bm x^\top\bm y$ | 向量 $\bm x$ 与 $\bm y$ 的内积 |
-| $\lVert\bm x\rVert_2$ | 向量 $\bm x$ 的欧氏范数 |
+| $\mathrm{P}(A\mid B)$ | 在事件 $B$ 发生的条件下，事件 $A$ 发生的概率 |
+| $\mathbb{E}[X]$ | 随机变量 $X$ 的期望 |
+| $\boldsymbol{x}^\top\boldsymbol{y}$ | 向量 $\boldsymbol{x}$ 与 $\boldsymbol{y}$ 的内积 |
+| $\lVert\boldsymbol{x}\rVert_2$ | 向量 $\boldsymbol{x}$ 的欧氏范数 |
 | $\nabla_{\theta} L$ | 函数 $L$ 关于参数 $\theta$ 的梯度 |
 
 ## 强化学习
@@ -26,7 +26,7 @@
 | 记号 | 含义 |
 | --- | --- |
 | $w_i,\;w_{<i}$ | 第 $i$ 个词元及它之前的词元序列 |
-| $\bm x_0,\;\bm x_k$ | 干净样本及其第 $k$ 步的带噪版本 |
-| $\bm\epsilon$ | 与样本维数相同的标准正态噪声 |
+| $\boldsymbol{x}_0,\;\boldsymbol{x}_k$ | 干净样本及其第 $k$ 步的带噪版本 |
+| $\boldsymbol{\epsilon}$ | 与样本维数相同的标准正态噪声 |
 | $o_t,\;h_t$ | 当前观测以及截至时刻 $t$ 的交互历史 |
 | $g,\;u$ | 用户给定的任务目标与一项可调用的技能 |

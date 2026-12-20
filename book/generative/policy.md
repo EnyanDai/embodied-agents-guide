@@ -2,7 +2,10 @@
 
 物块偏转后，机器人还沿着原来的方向推吗？先从录像里辨认接触点，再对照论文的时间轴，看一段预测怎样被分次执行。
 
-::: video 04-pusht
+<a name="video-04-pusht"></a>
+
+<!-- video 04-pusht -->
+[▶ Diffusion Policy 推动 T 形块 · 00:09](../media/04-pusht.mp4)　[按时间点观察](https://enyandai.github.io/embodied-agents-guide/generative/policy/#video-04-pusht)
 
 ## 多种动作都合理时
 
@@ -10,15 +13,22 @@
 
 ![两条绕障轨迹](../media/two-modes.png)
 
+<a name="fig-2-3"></a>
+
 **图 2.3**　两条可行路径与它们的逐点平均。圆盘表示障碍物。
 
-::: lab blend
+<a name="blend"></a>
+
+<!-- lab blend -->
+[互动算例 · 把两条路径逐点混合](https://enyandai.github.io/embodied-agents-guide/generative/policy/#blend)
 
 若这两种示范等可能出现，逐点预测且使平方损失最小的解就是平均轨迹。要从多种可行方式中生成一种，可以学习示范动作的条件分布[10](../references.md#r10)。
 
 ## 预测多步，只执行其中几步
 
 ![观测、预测与执行区间](../media/dppaper.png)
+
+<a name="fig-2-4"></a>
 
 **图 2.4**　上方为观测，下方深色部分为实际执行的动作。引自[Chi 等人（2023），图 2a](https://arxiv.org/pdf/2303.04137#page=3)。
 

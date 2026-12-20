@@ -8,10 +8,12 @@
 
 ## 特征之间的匹配
 
-设查询向量为 $\bm q$，两个候选区域的键向量为 $\bm k_1,\bm k_2$。为便于计算，取 $\bm q=(1,0)^\top$，$\bm k_1=(0.9,0.2)^\top$，$\bm k_2=(0.1,0.8)^\top$，则
+设查询向量为 $\boldsymbol{q}$，两个候选区域的键向量为 $\boldsymbol{k}_1,\boldsymbol{k}_2$。为便于计算，取 $\boldsymbol{q}=(1,0)^\top$，$\boldsymbol{k}_1=(0.9,0.2)^\top$，$\boldsymbol{k}_2=(0.1,0.8)^\top$，则
+
+<a name="eq-2-4"></a>
 
 $$
-\bm q^\top\bm k_1=0.9,\qquad \bm q^\top\bm k_2=0.1 . \tag{2.4}
+\boldsymbol{q}^\top\boldsymbol{k}_1=0.9,\qquad \boldsymbol{q}^\top\boldsymbol{k}_2=0.1 . \tag{2.4}
 $$
 
 在Vaswani 等人（2017）[22](../references.md#r22)提出的缩放点积注意力中，先将内积除以键向量维数的平方根，再用[式（2.2）](../generative/language.md#eq-2-2) 归一化。由此得到的权重约为 $0.64$ 和 $0.36$。这些权重用来对两个区域的值向量加权求和。向量本身由模型学习，例中的两个分量只为演算方便。

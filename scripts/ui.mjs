@@ -41,7 +41,7 @@ export function header(u){
 <span class="brand-sub">${subtitle}</span>
 <button class="search-open" type="button" aria-label="搜索全书" aria-haspopup="dialog">${icon('search',17)}<span>搜索全书</span><kbd>/</kbd></button>
 <nav class="navtop" aria-label="常用链接">
-<a href="${u}guide/schedule/" class="top-planner">${icon('calendar',17)}进度表</a>
+<a href="${u}guide/schedule/" class="top-planner">${icon('calendar',17)}学习计划</a>
 <a href="${repo}/discussions"${external} aria-label="GitHub 讨论区">${icon('chat',18)}<span>讨论区</span></a>
 <a href="${repo}"${external} aria-label="GitHub 仓库">${icon('github',20)}<span>GitHub</span></a>
 </nav></div><div class="reading-line" aria-hidden="true"></div></header>`
@@ -55,7 +55,7 @@ export function sidebar(u,p,groups){
  return `<div class="navmask" hidden></div><aside id="sidebar" class="sidebar"><div class="side-title"><span>全书目录</span><button type="button" class="btn menu-close" aria-label="关闭目录">${icon('close')}</button><button type="button" class="foldall" title="展开或收起章目录" aria-expanded="true">收起</button></div><nav aria-label="全书目录">${lists}</nav><div class="nav-progress"><div><span>本机阅读进度</span><span data-progress>0 / 18</span></div><progress value="0" max="18" aria-label="本机阅读进度"></progress></div></aside>`
 }
 export function foot(u){
- return `<footer class="foot"><span>具身智能体　·　本科生项目学习指南</span><a href="${u}guide/contribute/">参与修订</a><a href="${u}appendix/media/">素材出处</a></footer>`
+ return `<footer class="foot"><span>具身智能体　·　本科生项目学习指南</span><a href="${u}guide/contribute/">参与修订</a><a href="${u}appendix/media/">素材出处</a><a class="offline-book" href="${u}embodied-agents-offline.zip" download>下载离线版</a></footer>`
 }
 export function dialogs(u){
   const close=`<button type="button" class="btn dismiss" aria-label="关闭">${icon('close',20)}</button>`

@@ -2,13 +2,14 @@
 
 每周约 4–6 小时。第 1–7 周按三个领域学习，第 8–12 周选定一个问题，独立完成一次对照研究。时间包含看录像、阅读、动手和讨论。
 
-::: calendar
+<!-- calendar -->
+[选择第一周起始日，生成可分享的日期表](https://enyandai.github.io/embodied-agents-guide/guide/schedule/#calendar)
 
 ## 第 1 周　抓取与重试
 
 **约 4 小时**　[§1.1 固定抓法的评价](../rl/return.md)
 
-**先看**　看 OpenArmX 第 8 秒，再看上交大第 3 讲 I[1](../references.md#r01)。读《动手学强化学习》§3.3[4](../references.md#r04)，按需补期望[46](../references.md#r46)。
+**研读**　看 OpenArmX 第 8 秒，再看上海交大第 3 讲 I[1](../references.md#r01)。读《动手学强化学习》§3.3[4](../references.md#r04)，或从 [13:05](https://www.youtube.com/watch?v=E3f2Camj0Is&t=785s) 看 CS234 的对应讲解[5](../references.md#r05)。按需补期望[46](../references.md#r46)。
 
 **本周记录**　画出接近、对准、抓稳的转移图，算一次成功和一次重试的回报。
 
@@ -18,7 +19,7 @@
 
 **约 5 小时**　[§1.2 动作价值](../rl/decisions.md) · [§1.3 连续控制](../rl/control.md)
 
-**先看**　看浙大 10.2–10.3[7](../references.md#r07)或上交大第 6 讲 I[8](../references.md#r08)。用 CS188 §5.3.3[9](../references.md#r09) 核对 Q 学习。
+**研读**　看浙大 10.2–10.3[7](../references.md#r07)或上海交大第 6 讲 I[8](../references.md#r08)。用 CS188 §5.3.3[9](../references.md#r09) 核对 Q 学习。
 
 **本周记录**　做一张两种抓法的比较表，手算一次 Q 值更新。
 
@@ -28,7 +29,7 @@
 
 **约 5 小时**　[§1.4 奖励设计](../rl/rewards.md) · [第一章导读](../rl/reading.md)
 
-**先看**　看 Eureka 转笔与论文图 2[12](../references.md#r12)。选看 CS224R 第 8 讲[13](../references.md#r13)的奖励学习案例。
+**研读**　看 Eureka 转笔与论文图 2[12](../references.md#r12)。从 [26:28](https://www.youtube.com/watch?v=PDIxDhA9Z6Y&t=1588s) 看 CS224R 第 8 讲[13](../references.md#r13)的奖励学习案例。
 
 **本周记录**　让同伴或语言模型提出一条新奖励，保留一个高分却失败的反例。
 
@@ -38,7 +39,7 @@
 
 **约 5 小时**　[§2.1 词元预测](../generative/language.md) · [§2.2 VLA](../generative/vla.md)
 
-**先看**　看清华分词[16](../references.md#r16)、语言建模[17](../references.md#r17)、注意力[21](../references.md#r21)，对照 OpenVLA 图 2[24](../references.md#r24)。
+**研读**　依次看清华的分词[16](../references.md#r16)、语言建模[17](../references.md#r17)、注意力[21](../references.md#r21)，对照 OpenVLA 图 2[24](../references.md#r24)。
 
 **本周记录**　交换两只杯子的位置，写下同一指令在两张图中分别指向哪里。
 
@@ -48,7 +49,7 @@
 
 **约 5 小时**　[§2.3 扩散模型](../generative/diffusion.md) · [§2.4 动作序列](../generative/policy.md) · [第二章导读](../generative/reading.md)
 
-**先看**　看上交大扩散模型录像[25](../references.md#r25)。读 DDPM 图 6[27](../references.md#r27)，再读 Diffusion Policy 图 2a[28](../references.md#r28)。
+**研读**　看上海交大扩散模型录像[25](../references.md#r25)，或选看 CS231n [30:52–36:08](https://www.youtube.com/watch?v=Edr4uZFh4EE&t=1852s)[26](../references.md#r26)。读 DDPM 图 6[27](../references.md#r27)，再读 Diffusion Policy 图 2a[28](../references.md#r28)。
 
 **本周记录**　画出同一起点的两条绕障轨迹，标出预测时段和执行时段。
 
@@ -58,7 +59,7 @@
 
 **约 5 小时**　[§3.1 执行循环](../agents/loop.md) · [§3.2 技能调用](../agents/skills.md)
 
-**先看**　先看清华提示模板[30](../references.md#r30)和交大第 15 讲 I[35](../references.md#r35)。对照 ReAct 图 1[33](../references.md#r33)、SayCan 算法 1[36](../references.md#r36)。
+**研读**　先看清华提示模板[30](../references.md#r30)和上海交大第 15 讲 I[35](../references.md#r35)。再从 [12:39](https://www.youtube.com/watch?v=RM6ZArd2nVc&t=759s) 看伯克利的 ReAct 讲解[32](../references.md#r32)，对照 ReAct 图 1[33](../references.md#r33)和 SayCan 算法 1[36](../references.md#r36)。
 
 **本周记录**　写一次开抽屉的逐步记录，列出技能名、参数、回执和下一个动作。
 
@@ -68,7 +69,7 @@
 
 **约 5 小时**　[§3.3 失败归因](../agents/evaluation.md) · [§3.4 运行框架](../agents/harness.md) · [第三章导读](../agents/reading.md)
 
-**先看**　重看开抽屉录像的第 15、36 秒，读 Inner Monologue 表 3[37](../references.md#r37)。选看伯克利评测录像[38](../references.md#r38)。
+**研读**　重看开抽屉录像的第 15、36 秒，读 Inner Monologue 表 3[37](../references.md#r37)。选看伯克利评测录像[38](../references.md#r38)。
 
 **本周记录**　汇总两次失败，标出失效的信息、保留的事实与应重做的技能。
 
@@ -78,7 +79,7 @@
 
 **约 4 小时**　[六个选题与难度](./project.md#topics)
 
-**先看**　浏览各章末的两个题目。读 CS224R 第 18 讲[52](../references.md#r52)第 39 页，选出一个能在五周内回答的问题。
+**研读**　浏览各章末的两个题目。读 CS224R 第 18 讲[52](../references.md#r52)第 39 页，选出一个能在五周内回答的问题。
 
 **本周记录**　提交一页计划。写明基准、唯一改动、指标和暂不使用的测试条件。
 
@@ -88,7 +89,7 @@
 
 **约 6 小时**　[基准与实验记录](./project.md#baseline)
 
-**先看**　参照 [A1](../rl/projects.md#a1) 的手写控制器或使用自己的简单规则。读 [CS224R 第 18 讲第 46 页](https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf#page=46)。
+**研读**　参照 [A1](../rl/projects.md#a1) 的手写控制器或使用自己的简单规则。读 [CS224R 第 18 讲第 46 页](https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf#page=46)。
 
 **本周记录**　保留运行命令、参数、一条成功记录与一条失败记录。
 
@@ -98,7 +99,7 @@
 
 **约 6 小时**　[对照与测试](./project.md#compare)
 
-**先看**　参照 [B1](../generative/projects.md#b1) 的位置对调，读伯克利评测讲义[51](../references.md#r51)第 82–85 页。
+**研读**　参照 [B1](../generative/projects.md#b1) 的位置对调，读伯克利评测讲义[51](../references.md#r51)第 82–85 页。
 
 **本周记录**　两种方法使用相同输入与预算。逐条保存结果，再汇总成表。
 
@@ -108,7 +109,7 @@
 
 **约 5 小时**　[对照与测试](./project.md#compare)
 
-**先看**　读 Data 8 §17.2[44](../references.md#r44)，按 [C1](../agents/projects.md#c1) 的思路换一批未参与调试的情形。
+**研读**　读 Data 8 §17.2[44](../references.md#r44)，按 [C1](../agents/projects.md#c1) 的思路换一批未参与调试的情形。
 
 **本周记录**　冻结两种方法后再开测试集。报告成功次数、总次数与一个难以解释的反例。
 
@@ -118,7 +119,7 @@
 
 **约 4 小时**　[展示与复现](./project.md#report)
 
-**先看**　对照 [CS224R 第 18 讲第 50 页](https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf#page=50)，请同伴检查图表与结论能否一一对应。
+**研读**　对照 [CS224R 第 18 讲第 50 页](https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf#page=50)，请同伴检查图表与结论能否一一对应。
 
 **本周记录**　准备一段演示、一张对照表、一个失败案例和复现说明。
 

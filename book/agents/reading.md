@@ -1,13 +1,13 @@
 # 课程与文献导读
 
-开抽屉后，程序需要得到一个回答，抽屉究竟开了没有。读完这一章，应能沿一次调用追到真实结果，并说明哪条反馈改变了下一次选择。
+发出开抽屉的指令后，程序怎样知道抽屉打开了没有？读完这一章，应能沿一次调用追到真实结果，并说明哪条反馈改变了下一次选择。
 
 ## 两周阅读次序
 
 | 周次与概念 | 先看或先读 | 对照实验 | 按需补读 |
 | --- | --- | --- | --- |
 | 第 6 周 · 智能体和提示 | 北大 2.2–2.4[2](../references.md#r02)，清华 4-5 提示模板[30](../references.md#r30) | 将任务、观测和可调用的技能分别写下。 | 伯克利导论录像[32](../references.md#r32)、CS188 §1.1[29](../references.md#r29)、提示综述[31](../references.md#r31) |
-| 第 6 周 · 工具调用与技能 | 上交大第 15 讲 I[35](../references.md#r35)，ReAct 图 1[33](../references.md#r33)，SayCan 算法 1[36](../references.md#r36) | 给每次技能调用写出参数、返回值和重试条件。 | Toolformer 表 1[34](../references.md#r34)，CS224N 第 10 讲[20](../references.md#r20) |
+| 第 6 周 · 工具调用与技能 | 上海交大第 15 讲 I[35](../references.md#r35)，ReAct 图 1[33](../references.md#r33)，SayCan 算法 1[36](../references.md#r36) | 给每次技能调用写出参数、返回值和重试条件。 | Toolformer 表 1[34](../references.md#r34)，CS224N 第 10 讲[20](../references.md#r20) |
 | 第 7 周 · 反馈与评估 | Inner Monologue 表 3[37](../references.md#r37)，伯克利评测录像[38](../references.md#r38) | 对照两次干扰，说明为什么一处重开抽屉，另一处要重新找罐子。 | 评测讲义第 82–85 页[51](../references.md#r51) |
 | 第 7 周 · 运行框架 | 重放 §3.4 迟到的回执，自己给两次请求编号 | 找出哪条规则能防止旧位置覆盖新位置。 | OpenRUA[39](../references.md#r39)、STOP[40](../references.md#r40) 及 CS329A[49](../references.md#r49) 选读 |
 

@@ -2,13 +2,17 @@
 
 以下两个问题共用机械臂到达任务。第一个问题研究误差在空间中的分布，第二个问题研究奖励对运动方式的影响。两者可以共用目标坐标与轨迹文件，分别作出结论。
 
+<a name="a1"></a>
+
 ## A1　机械臂的定位误差与目标位置
 
-在 [Fetch Reach 仿真环境](https://robotics.farama.org/envs/fetch/reach/)[47](../references.md#r47)中，读出夹爪位置 $\bm x_t$ 与目标位置 $\bm g$。用 $\lVert\bm x_t-\bm g\rVert_2$ 衡量误差。基准控制器每次沿目标方向前进，步长设上限，以免接近目标时越过它。环境的初始化、动作与观测接口见 [Gymnasium 的交互示例](https://gymnasium.farama.org/introduction/basic_usage/)。
+在 [Fetch Reach 仿真环境](https://robotics.farama.org/envs/fetch/reach/)[47](../references.md#r47)中，读出夹爪位置 $\boldsymbol{x}_t$ 与目标位置 $\boldsymbol{g}$。用 $\lVert\boldsymbol{x}_t-\boldsymbol{g}\rVert_2$ 衡量误差。基准控制器每次沿目标方向前进，步长设上限，以免接近目标时越过它。环境的初始化、动作与观测接口见 [Gymnasium 的交互示例](https://gymnasium.farama.org/introduction/basic_usage/)。
 
 将目标放在同一高度，保持初始姿态和步数上限不变，逐渐把目标从工作空间中心移向边缘。在平面上标出各点的最终误差。若边缘点更难到达，还需分辨它们是否只是离起点更远。可以固定起点到目标的距离，只改变方向，再看差异是否保留。
 
 一种可在普通电脑上实现的扩展是将横纵误差划分为网格，动作限于向四个方向移动一小步或停止。设在目标区内停止得 $1$ 分，其余每步扣 $0.01$ 分。用[式（1.5）](../rl/decisions.md#eq-1-5) 学习一张动作价值表，与上述控制器在相同动作限制下比较。可将结果做成一张附有逐点轨迹回放的误差图。
+
+<a name="a2"></a>
 
 ## A2　奖励函数与末端停稳时间
 

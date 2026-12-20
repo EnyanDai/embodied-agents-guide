@@ -1,6 +1,6 @@
 # 具身智能体 · 本科生项目学习指南
 
-[在线阅读](https://enyandai.github.io/embodied-agents-guide/) · [十二周学习计划](https://enyandai.github.io/embodied-agents-guide/guide/schedule/) · [参考资料](https://enyandai.github.io/embodied-agents-guide/references/) · [讨论区](https://github.com/EnyanDai/embodied-agents-guide/discussions)
+[在线阅读](https://enyandai.github.io/embodied-agents-guide/) · [十二周学习计划](https://enyandai.github.io/embodied-agents-guide/guide/schedule/) · [参考资料](https://enyandai.github.io/embodied-agents-guide/references/) · [离线网页包](https://enyandai.github.io/embodied-agents-guide/embodied-agents-offline.zip) · [讨论区](https://github.com/EnyanDai/embodied-agents-guide/discussions)
 
 戴恩炎 编　｜　香港科技大学（广州）人工智能学域　｜　中国科学技术大学极客中心
 
@@ -16,6 +16,10 @@
 
 在网页的学习计划中选择第一周的起始日，即可复制带日期的班级链接。读完的节与完成的周只保存在各自的浏览器中。
 
+## 离线阅读
+
+下载上方的离线网页包，完整解压后打开主目录中的 `index.html`。正文、图版、六段案例录像、互动例题和搜索都能离线使用。外部课程、论文与 GitHub 讨论需要联网。在不同浏览器中，本地文件的阅读进度可能无法跨页保存。班级进度和日期分享建议使用在线版。
+
 ## 一起维护
 
 - 有疑问可在 [Discussions](https://github.com/EnyanDai/embodied-agents-guide/discussions) 交流。正文中的「提问」会带上阅读位置。
@@ -24,7 +28,7 @@
 
 ## 本地预览
 
-使用 Node.js 24 和 npm。在仓库根目录运行以下命令。
+使用 Node.js 24、npm 和 Python 3（仅用标准库打包离线版）。在仓库根目录运行以下命令。
 
 ```sh
 npm ci --ignore-scripts

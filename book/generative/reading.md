@@ -6,9 +6,9 @@
 
 | 周次与概念 | 先看或先读 | 对照实验 | 按需补读 |
 | --- | --- | --- | --- |
-| 第 4 周 · 词元和语言建模 | 清华 3-18 分词[16](../references.md#r16)、3-12 语言建模[17](../references.md#r17) | 补全“把蓝色的杯子放到……”并标出每步输入。 | CS336 第 1 讲[18](../references.md#r18)，GPT §3.1[19](../references.md#r19) |
+| 第 4 周 · 词元和语言建模 | 清华 3-18 分词[16](../references.md#r16)、3-12 语言建模[17](../references.md#r17) | 补全“把蓝色的杯子放到……”并标出每步输入。 | CS336 第 1 讲 [1:00:32](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&t=3632s)[18](../references.md#r18)，GPT §3.1[19](../references.md#r19) |
 | 第 4 周 · 注意力和 VLA | 清华 3-2 注意力[21](../references.md#r21)，OpenVLA 图 2[24](../references.md#r24) | 给图像、指令和动作各画一条线，找出它们汇合的位置。 | 清华第 8 章[15](../references.md#r15)、北航第 1–2 章[23](../references.md#r23)、注意力原论文 §3.2.1[22](../references.md#r22) |
-| 第 5 周 · 加噪和去噪 | 上交大第 16 讲[25](../references.md#r25)，DDPM 图 6[27](../references.md#r27) | 标出加噪的步数，说明它为何与机械臂执行时间不同。 | CS231n 第 14 讲[26](../references.md#r26) |
+| 第 5 周 · 加噪和去噪 | 上海交大第 16 讲[25](../references.md#r25)，DDPM 图 6[27](../references.md#r27) | 标出加噪的步数，说明它为何与机械臂执行时间不同。 | CS231n 第 14 讲[26](../references.md#r26) |
 | 第 5 周 · 扩散策略 | Diffusion Policy 图 2a 和图 3[28](../references.md#r28) | 对照推块录像，画出观察、预测和执行的三个时间区间。 | CS285 第 3 讲[10](../references.md#r10)、CS224R 第 2 讲[14](../references.md#r14) |
 
 ## 论文先读哪一部分

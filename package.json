@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && python3 scripts/offline.py",
     "test": "node scripts/check.mjs",
     "start": "node scripts/serve.mjs"
   },

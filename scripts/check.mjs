@@ -11,6 +11,24 @@ const pages=get('contents').flatMap(g=>g.pages)
 const ids=new Map(),links=[],external=new Set(),citations=new Set(),backlinks=new Set()
 const videos=get('videos')
 const refs=readRefs(read('book/references.md'))
+// The same source must remain navigable in GitHub's Markdown file view.
+let rawLinks=0
+for(const file of ['book/index.md',...pages.map(p=>'book/'+p.path+'.md')]){
+ const source=read(file)
+ for(const [,target] of source.matchAll(/\]\(([^)\n]+)\)/g)){
+   if(target.startsWith('https://'))continue
+   const [raw,anchor]=target.split('#')
+   const dest=raw?path.join(path.dirname(file),raw):file
+   assert(dest.startsWith('book/')&&fs.existsSync(dest),file+' invalid repository link '+target)
+   if(anchor)assert(read(dest).includes('<a name="'+anchor+'"></a>'),file+' missing repository anchor '+target)
+   rawLinks++
+ }
+}
+for(const v of videos){
+ const page=pages.find(p=>p.number===v.section)
+ const s=read('book/'+page.path+'.md')
+ assert(s.includes('<!-- video '+v.id+' -->\n[')&&s.includes('](../media/'+v.id+'.mp4)'),v.id+' needs a repository fallback')
+}
 const lessonCount=pages.filter(p=>p.number).length
 const numbers=new Set(pages.map(p=>p.number).filter(Boolean))
 assert.equal(lessonCount,numbers.size,'Use unique chapter section numbers')
@@ -85,5 +103,10 @@ assert.equal(dateAt('2026-12-20',83),'2027-03-13')
 assert.equal(weekLabel('2026-12-20',1),'12 月 20 日 – 12 月 26 日')
 assert.equal(weekLabel('2026-12-20',2),'2026 年 12 月 27 日 – 2027 年 1 月 2 日')
 assert.equal(dateAt('2028-02-24',6),'2028-03-01')
+const jumps=[...refs.values()].flatMap(r=>r.jumps)
+const full=read('dist/references/index.html')
+for(const jump of jumps)assert(full.includes(jump.href.replaceAll('&','&amp;')),'Missing chapter link '+jump.label)
+assert(fs.statSync('dist/embodied-agents-offline.zip').size>0)
+console.log(`Verified ${rawLinks} repository links and ${jumps.length} lecture timestamps.`)
 console.log(`Checked ${files.length} pages · ${lessonCount} sections · ${equations} equations · ${videos.length} videos · ${examples} interactive examples`)
 console.log(`All ${links.length} local links and media paths resolve, including ${citations.size} return anchors for ${refs.size} sources. External URLs checked for syntax.`)
