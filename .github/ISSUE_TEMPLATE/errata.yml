@@ -1,0 +1,22 @@
+name: 勘误或失效链接
+description: 标出阅读位置，便于核查和修复
+title: "[勘误] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: 章节、段落链接或资料编号
+      placeholder: "例如 §2.2 或 [24]"
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 遇到了什么问题？
+      description: 如为视频，请说明是跳转错误、需要登录、课程结束还是链接失效。请移除个人信息。
+    validations:
+      required: true
+  - type: textarea
+    id: replacement
+    attributes:
+      label: 建议修改和依据（选填）
