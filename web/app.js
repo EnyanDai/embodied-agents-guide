@@ -263,6 +263,24 @@ $$('.movie').forEach(el=>{
    if(clip.getBoundingClientRect().top<50)clip.scrollIntoView({block:'start'})
  })
 })
+// A brief network failure should not leave a blank case study or lecture page.
+// Never replace a newer slide if the student has moved on during the delay.
+if(!offline){
+ const pictures='.study-figure img,.deck-img img,#viewer img.enlargeable'
+ const retried=new WeakMap()
+ function retryPicture(img){
+  if(!(img instanceof HTMLImageElement)||!img.matches(pictures)||!img.complete||img.naturalWidth)return
+  const src=img.getAttribute('src')
+  if(!src||retried.get(img)===src)return
+  retried.set(img,src)
+  setTimeout(()=>{
+   if(img.isConnected&&img.getAttribute('src')===src&&img.complete&&!img.naturalWidth)img.src=src
+  },650)
+ }
+ document.addEventListener('error',e=>retryPicture(e.target),true)
+ document.addEventListener('load',e=>retried.delete(e.target),true)
+ $$(pictures).forEach(retryPicture)
+}
 /* Dialog close and accessible copy of a textbook figure. */
 $$('dialog').forEach(d=>{
  $('.dismiss',d).onclick=()=>d.close()
