@@ -1,0 +1,19 @@
+{
+  "name": "embodied-agents-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "具身智能体 · 本科生项目学习指南",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check.mjs",
+    "start": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "markdown-it": "15.1.1"
+  }
+}

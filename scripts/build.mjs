@@ -1,0 +1,183 @@
+import fs from 'node:fs'
+import {posix as path} from 'node:path'
+import MarkdownIt from 'markdown-it'
+import katex from 'katex'
+import {base,name,subtitle,esc,icon,num,cnChap,labelFor,header,sidebar,foot,dialogs,outline,home,nextprev,external,repo} from './ui.mjs'
+import {readRefs,references,leadLinks,video,calendar,lab} from './widgets.mjs'
+import {fileURLToPath} from 'node:url'
+process.chdir(fileURLToPath(new URL('../',import.meta.url)))
+const read=p=>fs.readFileSync(p,'utf8')
+const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s)}
+const dest='dist'
+const groups=JSON.parse(read('book/contents.json'))
+const films=JSON.parse(read('book/videos.json'))
+const refsText=read('book/references.md')
+const refs=readRefs(refsText)
+const pages=[{path:'index',title:'学习首页'},...groups.flatMap(g=>g.pages.map(p=>({...p,group:g})))]
+const search=[]
+const markers={'六个选题':'topics','第 8 周　写出能被推翻的猜想':'proposal','第 9 周　建立基准':'baseline','第 10–11 周　对照与独立测试':'compare','第 12 周　展示与复现':'report','本节自检':'review','章末练习':'practice','案例录像':'videos','图版与数据':'plates'}
+const formatId=(s,n)=>markers[s]||(/^[ABC][12]　/.test(s)?s.slice(0,2).toLowerCase():/^第 \d+ 周　/.test(s)?'week-'+s.match(/\d+/)[0]:'part-'+n)
+const textOnly=s=>s.replace(/!\[[^\]]*\]\([^)]+\)/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,(_,t)=>/^\d+$/.test(t)?'':t).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*?\$/g,' ').replace(/(^|\n)::: .*/g,' ').replace(/[`*|>#]+/g,' ').replace(/\s+/g,' ').trim()
+fs.rmSync(dest,{force:true,recursive:true})
+fs.mkdirSync(dest,{recursive:true})
+fs.cpSync('web',dest+'/assets',{recursive:true})
+fs.cpSync('book/media',dest+'/media',{recursive:true})
+fs.copyFileSync('node_modules/katex/dist/katex.min.css',dest+'/assets/katex.min.css')
+fs.cpSync('node_modules/katex/dist/fonts',dest+'/assets/fonts',{recursive:true})
+fs.copyFileSync('node_modules/katex/LICENSE',dest+'/assets/KATEX-LICENSE.txt')
+write('dist/.nojekyll','')
+const md=MarkdownIt({html:false,linkify:false,breaks:false,typographer:false})
+md.renderer.rules.table_open=()=>'<div class="table-wrap" tabindex="0" role="region" aria-label="数据表格"><table>\n'
+md.renderer.rules.table_close=()=>'</table></div>\n'
+md.renderer.rules.image=(ts,i,opts,env,self)=>{
+ const t=ts[i],src=t.attrGet('src')
+ if(!src.startsWith('../media/'))throw Error("Figures must be in book/media: "+src)
+ const alt=self.renderInlineAsText(t.children,opts,env)
+ return `<button class="image-open" type="button" aria-label="放大查看　${esc(alt)}"><img loading="lazy" src="${env.u+src.slice(3)}" alt="${esc(alt)}"></button>`
+}
+md.renderer.rules.link_open=(ts,i,opts,env,self)=>{
+ const t=ts[i]
+ const a=t.attrGet('href')
+ const ref=a.match(/^(?:\.\.\/)?references\.md#r(\d+)$/)
+ if(ref){
+   const r=refs.get(+ref[1])
+   if(!r||String(r.n)!==ts[i+1].content)throw Error(env.p.path+': invalid citation '+a)
+   if(!env.used.has(r.n)){
+     r.used.push(env.p);t.attrSet('id','cite-'+num(r.n));env.used.add(r.n)
+   }
+   t.attrSet('href',env.u+'references/#r'+num(r.n))
+   t.attrSet('data-ref',num(r.n))
+   t.attrSet('title',r.kind+' · '+r.title+' · '+r.place)
+   t.attrSet('aria-label','参考资料 '+r.n+'　'+r.title)
+   t.attrSet('class','cite')
+   t.attrSet('aria-haspopup','dialog')
+   ts[i+1].content='['+r.n+']'
+ }else if(/^https:\/\//.test(a)){
+   t.attrSet('rel','noopener noreferrer');t.attrSet('target','_blank')
+ }else if(!a.startsWith('#')){
+   const [pathname,hash]=a.split('#')
+   const target=path.normalize(path.join(path.dirname(env.p.path),decodeURIComponent(pathname)))
+   if(target.startsWith('..'))throw Error('Outside book: '+a)
+   if(!target.startsWith('media/')&&!target.endsWith('.md'))throw Error('Link must end with .md '+a)
+   t.attrSet('href',env.u+target.replace(/\.md$/,'/')+(hash?'#'+hash:''))
+ }
+ return self.renderToken(ts,i,opts)
+}
+function heading(s,env,depth=2){
+ const label=s.trim(),id=formatId(label,env.heads.length+1)
+ if(env.heads.some(q=>q.id===id))throw Error('Duplicate heading '+env.p.path+'#'+id)
+ env.heads.push({label,id,depth})
+ const m=label.match(/^第 (\d+) 周　(.*)$/)
+ const h=m&&env.p.path==='guide/schedule'?`<span class="week-num">第 ${m[1]} 周</span>${esc(m[2])}<span class="week-date" data-date="${m[1]}"></span>`:esc(label)
+ return `<h${depth} id="${id}">${h}<a class="permalink" href="#${id}" aria-label="复制小节链接　${esc(label)}" title="复制小节链接">${icon('link',16)}</a></h${depth}>`
+}
+function render(s,env){
+ const {u,p}=env
+ const store=[]
+ const keep=v=>`ZZZBOOK${store.push(v)-1}ZZZ`
+ const math=(expr,displayMode)=>{
+   const tag=expr.match(/\\tag\{(\d+)\.(\d+)\}/)
+   const html=katex.renderToString(expr.trim(),{displayMode,throwOnError:true,strict:'ignore',trust:false,macros:{'\\E':'\\mathbb{E}','\\pr':'\\mathrm{P}','\\bm':'\\boldsymbol'}})
+   return displayMode?`<div class="eq"${tag?` id="eq-${tag[1]}-${tag[2]}"`:''}>${html}</div>`:html
+ }
+ s=s.replace(/\$\$([\s\S]+?)\$\$/g,(_,x)=>keep(math(x,true))).replace(/\$([^\n$]+?)\$/g,(_,x)=>keep(math(x,false)))
+ const sections=s.split(/^(?=## )/m)
+ const assembled=sections.map((chunk,index)=>{
+    const title=chunk.match(/^## (.+)$/m)?.[1]
+    const week=title?.match(/^第 (\d+) 周　/)?.[1]
+    const plan=week&&p.path==='guide/schedule'
+    const label=plan?+week<4?'rl':+week<6?'generative':+week<8?'agents':'project':''
+    if(index===0&&p.focus){
+      chunk=chunk.replace(/^[^\n]+/,intro=>intro+'\n\n'+keep(leadLinks(p.focus.map(n=>refs.get(n)))))
+    }
+    chunk=chunk.replace(/^::: ([a-z]+)(?: ([\w-]+))?$/gm,(_,type,k)=>{
+      if(type==='video'){
+        const f=films.find(v=>v.id===k)
+        if(!f||f.section!==p.number)throw Error('Unknown video '+k+' in '+p.path)
+        return keep(video(f,u))
+      }
+      if(type==='lab')return keep(lab(k))
+      if(type==='calendar')return keep(calendar())
+      throw Error('Unknown directive '+type)
+    })
+    chunk=chunk.replace(/^(#{2,3}) (.+)$/gm,(_,depth,line)=>keep(heading(line,env,depth.length)))
+    chunk=chunk.replace(/^\*\*(图|表) (\d+)\.(\d+)\*\*　(.+)$/gm,(_,type,a,b,caption)=>{
+      const id=(type==='图'?'fig':'table')+'-'+a+'-'+b
+      const tag=type==='图'?'figcaption':'div'
+      return keep(`<${tag} id="${id}" class="caption"><b>${type} ${a}.${b}</b>${md.renderInline(caption,env)}</${tag}>`)
+    })
+    let html=md.render(chunk,env)
+     .replace(/<p>(ZZZBOOK\d+ZZZ)<\/p>/g,'$1')
+     .replace(/ZZZBOOK(\d+)ZZZ/g,(_,n)=>store[+n])
+     .replace(/<p>((?:<button class="image-open"[^>]*><img[^>]*><\/button>\s*)+)<\/p>\s*(<figcaption.+?<\/figcaption>)/g,'<figure class="plate"><div class="plates">$1</div>$2</figure>')
+    if(plan)html=`<section class="week wk-${label}">${html}<label class="complete-week"><input type="checkbox" value="${week}" aria-label="第 ${week} 周已完成">本周已完成</label></section>`
+    return html
+ })
+ return assembled.join('\n')
+}
+for(const p of pages){
+ p.raw=read('book/'+p.path+'.md').trim()
+ let body=p.raw.replace(/^# .+\n+/,'')
+ if(p.path!=='index'&&p.raw.split('\n')[0]!=='# '+p.title)throw Error('Incorrect title: '+p.path)
+ if(p.path==='references')body=body.split('\n## ')[0]
+ p.u=p.path==='index'?'./':'../'.repeat(p.path.split('/').length)
+ const env={p,u:p.u,heads:[],used:new Set()}
+ p.heads=env.heads
+ p.html=p.path==='index'?home(p.u,groups,p.raw):render(body,env)
+ if(p.focus)for (const n of p.focus)if(!env.used.has(n)){
+   env.used.add(n);refs.get(n).used.push(p)
+ }
+ p.refs=[...env.used].map(n=>refs.get(n))
+ p.description=p.question||textOnly(body).slice(0,110)
+ if(p.path!=='index'){
+   const subs=body.split(/^(?=#{2,3} )/m)
+   for(const [j,sec] of subs.entries()){
+     let tag=p.heads[j-1]
+     const hits=textOnly(sec.replace(/^#{2,3} .*?\n/,''))
+     if(hits||tag)search.push([p.path+'/'+(tag?'#'+tag.id:''),labelFor(p),tag?.label||'',(j===0&&p.question?p.question+' ':'')+hits])
+   }
+   if(p.refs.length)p.heads.push({id:'sources',label:'本节参考资料',depth:2})
+ }
+}
+for(const r of refs.values()){
+ if(!r.used.length)throw Error('Unused reference '+r.n)
+ search.push(['references/#r'+num(r.n),`[${r.n}] ${r.title}`,r.kind,r.author+' '+r.place+' '+r.focus])
+}
+for(const f of films){
+ const p=pages.find(p=>p.number===f.section)
+ search.push([p.path+'/#video-'+f.id,f.title,'案例录像',f.question+' '+f.cues.map(c=>c.note).join(' ')])
+}
+const searchJS='window.bookSearch='+JSON.stringify(search).replaceAll('<','\\u003c')+';'
+write('dist/assets/search-index.js',searchJS)
+for(const p of pages){
+ const {u,group}=p,isHome=p.path==='index',isRefs=p.path==='references'
+ let sub=!group?'':(cnChap(group.number)+'　'+group.title).trim()
+ const canonical=base+(isHome?'':p.path+'/')
+ const title=(isHome?'':labelFor(p)+' · ')+name+' · '+subtitle
+ const head=isHome?'':`<div class="crumbs"><a href="${u}">具身智能体</a> <span>/</span> ${sub}${p.week?`<a class="lessonweek" href="${u}guide/schedule/#week-${p.week.split('–')[0]}">${icon('calendar',15)}第 ${p.week} 周 <span data-lessondates="${p.week}"></span></a>`:''}</div>
+ <h1>${p.number?`<span class="number">${p.number}</span>`:''}${esc(p.title)}</h1>`
+ const html=`<!doctype html>
+<html lang="zh-CN" data-page="${p.path}" data-root="${u}" data-title="${esc(labelFor(p))}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(p.description)}">
+<meta name="author" content="戴恩炎">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="article"><meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}media/frontispiece.png"><meta property="og:description" content="${esc(p.description)}">
+<link rel="icon" href="${u}assets/mark.svg" type="image/svg+xml">
+${p.html.includes('katex')?`<link rel="stylesheet" href="${u}assets/katex.min.css">`:''}
+<link rel="stylesheet" href="${u}assets/style.css"><script type="module" src="${u}assets/app.js"></script>
+</head>
+<body class="${isHome?'home':'lesson'}">${header(u)}
+<div class="frame">${sidebar(u,p,groups)}
+<main id="main" tabindex="-1" class="${isHome?'home-content':'spread'}">
+${isHome?p.html+foot(u):`<article><div class="prose">${head}${p.html}</div>
+${isRefs?references([...refs.values()],u,true):references(p.refs,u)}${nextprev(u,p,pages)}${foot(u)}</article>
+${outline(u,p,p.heads)}`}
+</main></div>${dialogs(u)}</body></html>`
+ write(`dist/${isHome?'':p.path+'/'}index.html`,html)
+}
+write('dist/404.html',`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>未找到页面 · 具身智能体</title><body style="margin:10vh auto;max-width:36rem;padding:2rem;font:18px/1.9 sans-serif"><h1>未找到这一页</h1><p>章节链接可能已经调整。请从目录查找小节，或在全书搜索中输入关键词。</p><a href="${base}">返回全书目录</a>　<a href="${repo}/issues/new/choose">报告失效链接</a></body></html>`)
+write('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p=>'<url><loc>'+base+(p.path==='index'?'':p.path+'/')+'</loc></url>').join('')}</urlset>`)
+console.log(`Built ${pages.length} pages, ${films.length} videos, ${refs.size} references, ${search.length} searchable sections.`)
