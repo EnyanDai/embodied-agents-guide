@@ -1,10 +1,10 @@
 # 必懂概念清单
 
-先看每节的问题，试着用列出的概念来回答。点概念名看解释，点课件页码或视频时间看讲解，点方括号里的编号查出处。勾选只记录在本机。
+试着回答每节的问题。点概念名可以看定义和案例，点作者与年份可以查原文。勾选记录保存在当前浏览器。
 
 ## 第一章　智能体系统
 
-先看智能体怎样根据观测行动，再看模型怎样借助工具和技能连续做事，最后看谁来管理执行过程。
+用 AutoGen 和 SayCan 理解智能体。接着看上下文、记忆与推理怎样影响决策，以及如何用工具和技能完成多步任务。
 
 <!-- conceptlist agents -->
 [第一章概念、例子和课程定位](https://enyandai.github.io/embodied-agents-guide/guide/concepts/#part-1)
@@ -16,9 +16,9 @@
 <!-- conceptlist rl -->
 [第二章概念、例子和课程定位](https://enyandai.github.io/embodied-agents-guide/guide/concepts/#part-2)
 
-## 第三章　生成式模型基础
+## 第三章　大模型与生成式模型
 
-从注意力和 Transformer 出发，比较自回归与扩散。再看 OpenVLA 和 Diffusion Policy 怎样把生成结果变成动作。
+理解注意力与 Transformer 后，跟踪语言模型从分词到生成的过程。再看预训练与后训练，比较 OpenVLA 和 Diffusion Policy 怎样生成动作。
 
 <!-- conceptlist generative -->
 [第三章概念、例子和课程定位](https://enyandai.github.io/embodied-agents-guide/guide/concepts/#part-3)

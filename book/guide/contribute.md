@@ -12,12 +12,12 @@
 
 ## 错字、公式和失效链接
 
-用「勘误」[提交问题](https://github.com/EnyanDai/embodied-agents-guide/issues/new/choose)，附上所在小节、原句或资料编号和建议改法。遇到课程无法播放时，请区分跳转到课件、平台要求登录、当前班次结束或链接失效，便于其他同学查找替代入口。
+用「勘误」[提交问题](https://github.com/EnyanDai/embodied-agents-guide/issues/new/choose)，附上所在小节、原句及修改建议。若涉及文献，请写明作者和年份。遇到课程无法播放时，请区分跳转到课件、平台要求登录、当前班次结束或链接失效，便于其他同学查找替代入口。
 
 ## 直接修改正文
 
 1. 登录 GitHub，在相应章节选择「编辑本页」。第一次贡献时，GitHub 可能提示先创建个人副本（Fork）。
-2. 修改 Markdown 文件，用预览检查文字和链接。保留原有的资料编号。视频、交互算例与引用卡片会在站点构建时渲染。
+2. 修改 Markdown 文件，用预览检查文字和链接。保留原有的引用链接。若要更新概念下方的资料，请按仓库的贡献指南修改对应的数据文件。
 3. 把修改放在新分支，发起 Pull Request，说明改动解决了什么问题，并附可核对的依据。
 4. 合并到主分支后，站点会重新构建。可以在 [发布记录](https://github.com/EnyanDai/embodied-agents-guide/actions) 查看结果。
 

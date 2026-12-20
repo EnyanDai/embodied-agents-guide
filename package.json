@@ -8,8 +8,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "sync": "node scripts/sync-study.mjs",
     "build": "node scripts/build.mjs && python3 scripts/offline.py",
-    "test": "node scripts/check.mjs",
+    "test": "node scripts/sync-study.mjs --check && node scripts/check.mjs",
     "start": "node scripts/serve.mjs"
   },
   "dependencies": {

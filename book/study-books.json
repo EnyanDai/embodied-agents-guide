@@ -1,0 +1,1001 @@
+{
+  "1": {
+    "title": "Hello-Agents",
+    "author": "Datawhale",
+    "url": "https://datawhalechina.github.io/hello-agents/",
+    "terms": {
+      "1.1": {
+        "section": "第 1 章 §1.1",
+        "title": "什么是智能体？",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93?id=_11-%e4%bb%80%e4%b9%88%e6%98%af%e6%99%ba%e8%83%bd%e4%bd%93%ef%bc%9f",
+        "note": "看图 1.1，找出观测从哪里来、行动又改变了什么。接着读恒温器的例子。",
+        "kind": "direct"
+      },
+      "1.2": {
+        "section": "第 1 章 §1.1.2",
+        "title": "大语言模型驱动的新范式",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93?id=_112-%e5%a4%a7%e8%af%ad%e8%a8%80%e6%a8%a1%e5%9e%8b%e9%a9%b1%e5%8a%a8%e7%9a%84%e6%96%b0%e8%8c%83%e5%bc%8f",
+        "note": "对照表 1.1，跟着旅行助手看天气预报怎样改变原先的计划。",
+        "kind": "direct"
+      },
+      "1.4": {
+        "section": "第 3 章 §3.2.1",
+        "title": "提示工程",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80?id=_321-%e6%8f%90%e7%a4%ba%e5%b7%a5%e7%a8%8b",
+        "note": "读第（4）项，看看角色、示例和输出格式怎样影响回答。",
+        "kind": "direct"
+      },
+      "1.5": {
+        "section": "第 9 章 §9.1–9.2.3",
+        "title": "什么是上下文工程",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B?id=_91-%e4%bb%80%e4%b9%88%e6%98%af%e4%b8%8a%e4%b8%8b%e6%96%87%e5%b7%a5%e7%a8%8b",
+        "note": "从图 9.1 开始，比较提示与上下文。重点看长任务怎样保留进度。",
+        "kind": "direct"
+      },
+      "1.6": {
+        "section": "第 3 章 §3.2.1",
+        "title": "提示工程",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80?id=_321-%e6%8f%90%e7%a4%ba%e5%b7%a5%e7%a8%8b",
+        "note": "读第（2）项，对照零样本、单样本和少样本提示，观察示例改变了什么。",
+        "kind": "direct"
+      },
+      "1.7": {
+        "section": "第 8 章 §8.3.1–8.3.2",
+        "title": "RAG的基础知识",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2?id=_831-rag%e7%9a%84%e5%9f%ba%e7%a1%80%e7%9f%a5%e8%af%86",
+        "note": "沿图 8.5 分两遍读，先看资料怎样入库，再看提问后怎样找回证据。",
+        "kind": "direct"
+      },
+      "1.8": {
+        "section": "第 8 章 §8.2.1–8.2.5",
+        "title": "记忆系统的工作流程",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter8/%E7%AC%AC%E5%85%AB%E7%AB%A0%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%A3%80%E7%B4%A2?id=_821-%e8%ae%b0%e5%bf%86%e7%b3%bb%e7%bb%9f%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b",
+        "note": "先读图 8.4，再到 8.2.5 比较四类记忆。中间的接口实现可留到实践时看。",
+        "kind": "direct"
+      },
+      "1.9": {
+        "section": "第 4 章 §4.2.1",
+        "title": "ReAct 的工作流程",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_421-react-%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b",
+        "note": "先看图 4.1，分辨哪些信息来自模型的推断，哪些需要向环境求证。",
+        "kind": "direct"
+      },
+      "1.10": {
+        "section": "第 3 章 §3.2.1",
+        "title": "提示工程",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter3/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%9F%BA%E7%A1%80?id=_321-%e6%8f%90%e7%a4%ba%e5%b7%a5%e7%a8%8b",
+        "note": "读第（5）项，比较同一道题直接回答与分步求解时使用的提示。",
+        "kind": "direct"
+      },
+      "1.11": {
+        "section": "第 11 章 §11.2.1–11.2.2",
+        "title": "GSM8K 数学推理数据集",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter11/%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%20Agentic-RL?id=_1121-gsm8k-%e6%95%b0%e5%ad%a6%e6%8e%a8%e7%90%86%e6%95%b0%e6%8d%ae%e9%9b%86",
+        "note": "读数学题和奖励函数的例子，理解训练时怎样检验答案。它只涉及推理模型的训练。",
+        "kind": "background"
+      },
+      "1.12": {
+        "section": "第 4 章 §4.2.2",
+        "title": "工具的定义与实现",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_422-%e5%b7%a5%e5%85%b7%e7%9a%84%e5%ae%9a%e4%b9%89%e4%b8%8e%e5%ae%9e%e7%8e%b0",
+        "note": "看搜索工具的名称、用途和实现，找出模型与外部程序各做了哪一步。",
+        "kind": "direct"
+      },
+      "1.14": {
+        "section": "第 1 章 §1.3.3–1.3.4",
+        "title": "执行行动循环",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter1/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E5%88%9D%E8%AF%86%E6%99%BA%E8%83%BD%E4%BD%93?id=_133-%e6%89%a7%e8%a1%8c%e8%a1%8c%e5%8a%a8%e5%be%aa%e7%8e%af",
+        "note": "把代码和运行记录逐轮对照，找到观测写回历史和退出循环的位置。",
+        "kind": "direct"
+      },
+      "1.15": {
+        "section": "第 4 章 §4.2.1–4.2.4",
+        "title": "ReAct 的工作流程",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_421-react-%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%b5%81%e7%a8%8b",
+        "note": "从图 4.1 看到调试一节，留意上一次观察如何改变下一次行动。",
+        "kind": "direct"
+      },
+      "1.16": {
+        "section": "第 9 章 §9.6.1–9.6.2",
+        "title": "场景设定与需求分析",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B?id=_961-%e5%9c%ba%e6%99%af%e8%ae%be%e5%ae%9a%e4%b8%8e%e9%9c%80%e6%b1%82%e5%88%86%e6%9e%90",
+        "note": "看代码库维护助手怎样查文件、记笔记和恢复进度。想动手时再读 9.6.3。",
+        "kind": "direct"
+      },
+      "1.17": {
+        "section": "第 9 章 §9.5.1–9.5.4",
+        "title": "设计理念与安全机制",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter9/%E7%AC%AC%E4%B9%9D%E7%AB%A0%20%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B7%A5%E7%A8%8B?id=_951-%e8%ae%be%e8%ae%a1%e7%90%86%e5%bf%b5%e4%b8%8e%e5%ae%89%e5%85%a8%e6%9c%ba%e5%88%b6",
+        "note": "以终端工具为例，找出运行框架如何限制操作范围。这里只涉及工具执行这一环。",
+        "kind": "background"
+      },
+      "1.18": {
+        "section": "第 14 章 §14.2.1–14.2.2",
+        "title": "什么是 TODO 驱动的研究",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter14/%E7%AC%AC%E5%8D%81%E5%9B%9B%E7%AB%A0%20%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6%E6%99%BA%E8%83%BD%E4%BD%93?id=_1421-%e4%bb%80%e4%b9%88%e6%98%af-todo-%e9%a9%b1%e5%8a%a8%e7%9a%84%e7%a0%94%e7%a9%b6",
+        "note": "看研究助手怎样把一个宽泛问题拆成可以分别查证的待办项。",
+        "kind": "direct"
+      },
+      "1.19": {
+        "section": "第 4 章 §4.3.1–4.3.4",
+        "title": "Plan-and-Solve 的工作原理",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_431-plan-and-solve-%e7%9a%84%e5%b7%a5%e4%bd%9c%e5%8e%9f%e7%90%86",
+        "note": "对照图 4.2 和运行实例，找出规划器交给执行器的信息。",
+        "kind": "direct"
+      },
+      "1.20": {
+        "section": "第 6 章 §6.2.1–6.2.4",
+        "title": "AutoGen 的核心机制",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_621-autogen-%e7%9a%84%e6%a0%b8%e5%bf%83%e6%9c%ba%e5%88%b6",
+        "note": "先读 AutoGen 的角色和消息机制，再看软件开发团队怎样分工、交接和结束对话。",
+        "kind": "direct"
+      },
+      "1.21": {
+        "section": "第 4 章 §4.4.1–4.4.2",
+        "title": "Reflection 机制的核心思想",
+        "url": "https://datawhalechina.github.io/hello-agents/#/chapter4/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E6%99%BA%E8%83%BD%E4%BD%93%E7%BB%8F%E5%85%B8%E8%8C%83%E5%BC%8F%E6%9E%84%E5%BB%BA?id=_441-reflection-%e6%9c%ba%e5%88%b6%e7%9a%84%e6%a0%b8%e5%bf%83%e6%80%9d%e6%83%b3",
+        "note": "从图 4.3 找出评价结果怎样进入下一次尝试。再比较自我反思与外部测试。",
+        "kind": "direct"
+      }
+    },
+    "topics": {
+      "1.3": [
+        {
+          "type": "论文",
+          "title": "SayCan · Ahn et al., 2022　图 2、图 3 与算法 1",
+          "url": "https://arxiv.org/pdf/2204.01691#page=4",
+          "note": "读第 4–5 页。先看语言模型和价值函数如何给候选技能打分，再看执行一步后怎样重新选择。"
+        },
+        {
+          "type": "教程",
+          "title": "Google Research · 机器人如何按指令完成多步任务",
+          "url": "https://research.google/blog/towards-helpful-robots-grounding-language-in-robotic-affordances/",
+          "note": "从厨房任务的演示开始，读到 Training Policies and Value Functions，弄清机器人如何学会判断技能的成功概率。"
+        }
+      ]
+    }
+  },
+  "2": {
+    "title": "动手学强化学习",
+    "author": "张伟楠、沈键、俞勇",
+    "url": "https://hrl.boyuai.com/",
+    "terms": {
+      "2.1": {
+        "section": "第 1 章 §1.2",
+        "title": "什么是强化学习",
+        "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#12-什么是强化学习",
+        "note": "沿图 1-1 走一轮，分清谁选动作、谁给反馈，以及智能体想提高什么。",
+        "kind": "direct"
+      },
+      "2.2": {
+        "section": "第 1 章 §1.3",
+        "title": "强化学习的环境",
+        "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#13-强化学习的环境",
+        "note": "想一想，当前状态和动作相同，下一刻的环境为什么仍可能不同？",
+        "kind": "direct"
+      },
+      "2.3": {
+        "section": "第 3 章 §3.4.1",
+        "title": "策略",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#341-策略",
+        "note": "对照两类策略，看看同一状态下，智能体怎样决定选哪个动作。",
+        "kind": "direct"
+      },
+      "2.4": {
+        "section": "第 1 章 §1.4",
+        "title": "强化学习的目标",
+        "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#14-强化学习的目标",
+        "note": "用游戏中一次操作的得分和整局总分，区分即时奖励与回报。",
+        "kind": "direct"
+      },
+      "2.5": {
+        "section": "第 1 章 §1.2",
+        "title": "什么是强化学习",
+        "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#12-什么是强化学习",
+        "note": "读“感知”一段，找出机器狗从摄像头和脚底传感器分别获得什么信息。",
+        "kind": "direct"
+      },
+      "2.6": {
+        "section": "第 1 章 §1.2",
+        "title": "什么是强化学习",
+        "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#12-什么是强化学习",
+        "note": "看无人车的例子，把感知到的路况与它发出的转向、刹车指令分开。",
+        "kind": "direct"
+      },
+      "2.7": {
+        "section": "第 3 章 §3.5",
+        "title": "蒙特卡洛方法",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#35-蒙特卡洛方法",
+        "note": "找到采样函数，按顺序读出每一步的状态、动作、奖励和下一状态。",
+        "kind": "direct"
+      },
+      "2.8": {
+        "section": "第 1 章 §1.1",
+        "title": "简介",
+        "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#11-简介",
+        "note": "从人生选择的例子想一想，一次决策会如何改变下一次决策的条件？",
+        "kind": "direct"
+      },
+      "2.9": {
+        "section": "第 3 章 §3.4",
+        "title": "马尔可夫决策过程",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#34-马尔可夫决策过程",
+        "note": "对照两种马尔可夫过程，找出引入动作后转移和奖励发生的变化。",
+        "kind": "direct"
+      },
+      "2.10": {
+        "section": "第 7 章 §7.2",
+        "title": "CartPole 环境",
+        "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境",
+        "note": "查表 7-1，想一想只知道小车的位置，为什么还难预测它下一刻在哪里。",
+        "kind": "direct"
+      },
+      "2.11": {
+        "section": "第 3 章 §3.2.2",
+        "title": "马尔可夫性质",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#322-马尔可夫性质",
+        "note": "重点读“充分统计量”，理解预测下一步时何以不必再翻查全部历史。",
+        "kind": "direct"
+      },
+      "2.12": {
+        "section": "第 3 章 §3.4.4",
+        "title": "贝尔曼期望方程",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#344-贝尔曼期望方程",
+        "note": "沿图 3-4 中“概率前往”的三条虚线，核对到达各状态的概率之和。",
+        "kind": "direct"
+      },
+      "2.13": {
+        "section": "第 3 章 §3.3",
+        "title": "马尔可夫奖励过程",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#33-马尔可夫奖励过程",
+        "note": "对照折扣因子接近零和接近一的情形，判断远期奖励各占多大分量。",
+        "kind": "direct"
+      },
+      "2.14": {
+        "section": "第 7 章 §7.2",
+        "title": "CartPole 环境",
+        "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#72-cartpole-环境",
+        "note": "把表 7-1 和表 7-2 并排看，分辨车杆的连续状态与两个离散动作。",
+        "kind": "direct"
+      },
+      "2.15": {
+        "section": "第 3 章 §3.4",
+        "title": "马尔可夫决策过程",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#34-马尔可夫决策过程",
+        "note": "看本书如何按状态和动作定义奖励函数，再想想它与一次实得奖励的区别。",
+        "kind": "direct"
+      },
+      "2.16": {
+        "section": "第 3 章 §3.3",
+        "title": "马尔可夫奖励过程",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#33-马尔可夫奖励过程",
+        "note": "从状态转移矩阵出发，找出加入奖励函数和折扣因子后能多算什么。",
+        "kind": "direct"
+      },
+      "2.17": {
+        "section": "第 3 章 §3.3.1",
+        "title": "回报",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#331-回报",
+        "note": "沿图 3-2 的示例序列手算回报，检查每笔奖励应乘几次折扣因子。",
+        "kind": "direct"
+      },
+      "2.18": {
+        "section": "第 3 章 §3.4.2",
+        "title": "状态价值函数",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#342-状态价值函数",
+        "note": "读定义时先固定起点和策略，再想想求期望时哪些量还会变化。",
+        "kind": "direct"
+      },
+      "2.19": {
+        "section": "第 3 章 §3.4.3",
+        "title": "动作价值函数",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#343-动作价值函数",
+        "note": "先指定第一步动作，再看怎样按策略概率把各个动作的价值加权成状态价值。",
+        "kind": "direct"
+      },
+      "2.20": {
+        "section": "第 3 章 §3.4.4",
+        "title": "贝尔曼期望方程",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#344-贝尔曼期望方程",
+        "note": "对照图 3-4，看动作选择和环境转移这两种随机性如何进入期望。",
+        "kind": "direct"
+      },
+      "2.21": {
+        "section": "第 4 章 §4.1",
+        "title": "简介",
+        "url": "https://hrl.boyuai.com/chapter/1/动态规划算法/#41-简介",
+        "note": "比较两种迭代方法，找出它们都要预先知道哪些环境信息。",
+        "kind": "direct"
+      },
+      "2.22": {
+        "section": "第 4 章 §4.3.3",
+        "title": "策略迭代算法",
+        "url": "https://hrl.boyuai.com/chapter/1/动态规划算法/#433-策略迭代算法",
+        "note": "跟着伪代码走一轮，分辨哪一步估计价值、哪一步改变策略。",
+        "kind": "direct"
+      },
+      "2.23": {
+        "section": "第 4 章 §4.4",
+        "title": "价值迭代算法",
+        "url": "https://hrl.boyuai.com/chapter/1/动态规划算法/#44-价值迭代算法",
+        "note": "注意取最大值的位置，想想为什么无需先把某个策略完整评估一遍。",
+        "kind": "direct"
+      },
+      "2.24": {
+        "section": "第 1 章 §1.2",
+        "title": "什么是强化学习",
+        "url": "https://hrl.boyuai.com/chapter/1/初探强化学习/#12-什么是强化学习",
+        "note": "从图 1-1 追到“奖励”一段，弄清多轮试错最终要提高哪个量。",
+        "kind": "direct"
+      },
+      "2.25": {
+        "section": "第 3 章 §3.5",
+        "title": "蒙特卡洛方法",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#35-蒙特卡洛方法",
+        "note": "看同一状态在一局里出现两次时，首次访问与每次访问怎样分别计数。",
+        "kind": "direct"
+      },
+      "2.26": {
+        "section": "第 5 章 §5.2",
+        "title": "时序差分方法",
+        "url": "https://hrl.boyuai.com/chapter/1/时序差分算法/#52-时序差分方法",
+        "note": "并排读两条更新式，找出时序差分怎样用下一状态的估值提前更新。",
+        "kind": "direct"
+      },
+      "2.27": {
+        "section": "第 18 章 §18.1",
+        "title": "简介",
+        "url": "https://hrl.boyuai.com/chapter/3/离线强化学习/#181-简介",
+        "note": "先看开头两类算法的共同点，判断训练中能否继续向环境取得新数据。",
+        "kind": "direct"
+      },
+      "2.28": {
+        "section": "第 18 章 §18.1",
+        "title": "简介",
+        "url": "https://hrl.boyuai.com/chapter/3/离线强化学习/#181-简介",
+        "note": "从自动驾驶的例子看，训练为何有时只能使用事先收集好的数据。",
+        "kind": "direct"
+      },
+      "2.29": {
+        "section": "第 6 章 §6.2",
+        "title": "Dyna-Q",
+        "url": "https://hrl.boyuai.com/chapter/1/dyna-q算法/#62-dyna-q",
+        "note": "顺着图 6-1 追踪一次模拟更新，找出下一状态和奖励由谁预测。",
+        "kind": "direct"
+      },
+      "2.30": {
+        "section": "第 6 章 §6.1",
+        "title": "简介",
+        "url": "https://hrl.boyuai.com/chapter/1/dyna-q算法/#61-简介",
+        "note": "对照两类方法，看看没有环境模型时怎样直接用交互样本估计价值。",
+        "kind": "direct"
+      },
+      "2.31": {
+        "section": "第 2 章 §2.3",
+        "title": "探索与利用的平衡",
+        "url": "https://hrl.boyuai.com/chapter/1/多臂老虎机/#23-探索与利用的平衡",
+        "note": "想象还有几根拉杆从没试过，试拉一次能为以后的选择提供什么信息？",
+        "kind": "direct"
+      },
+      "2.32": {
+        "section": "第 2 章 §2.3",
+        "title": "探索与利用的平衡",
+        "url": "https://hrl.boyuai.com/chapter/1/多臂老虎机/#23-探索与利用的平衡",
+        "note": "找出当前估值最高的拉杆，思考有限次观测为何可能让你选错。",
+        "kind": "direct"
+      },
+      "2.33": {
+        "section": "第 5 章 §5.5",
+        "title": "Q-learning 算法",
+        "url": "https://hrl.boyuai.com/chapter/1/时序差分算法/#55-q-learning-算法",
+        "note": "对照两条时序差分更新式，找出 Q 学习在下一状态怎样选择动作价值。",
+        "kind": "direct"
+      },
+      "2.34": {
+        "section": "第 7 章 §7.3.1",
+        "title": "经验回放",
+        "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#731-经验回放",
+        "note": "跟踪一条经验从存入到再次抽出的过程，想想随机取样有什么好处。",
+        "kind": "direct"
+      },
+      "2.35": {
+        "section": "第 7 章 §7.1",
+        "title": "简介",
+        "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#71-简介",
+        "note": "先画出按状态和动作查值的表，再想想把图像当状态时表会有多大。",
+        "kind": "direct"
+      },
+      "2.36": {
+        "section": "第 2 章 §2.4",
+        "title": "ϵ-贪心算法",
+        "url": "https://hrl.boyuai.com/chapter/1/多臂老虎机/#24-ϵ-贪心算法",
+        "note": "分清随机尝试与选当前最优动作的两个分支，注意探索概率怎样衰减。",
+        "kind": "direct"
+      },
+      "2.37": {
+        "section": "第 7 章 §7.3",
+        "title": "DQN",
+        "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#73-dqn",
+        "note": "比较网络的两种输入方式，弄清离散动作下为何能一次输出全部动作的估值。",
+        "kind": "direct"
+      },
+      "2.38": {
+        "section": "第 7 章 §7.3.2",
+        "title": "目标网络",
+        "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#732-目标网络",
+        "note": "分别找出训练网络和目标网络的更新时机，理解暂时固定目标的用意。",
+        "kind": "direct"
+      },
+      "2.39": {
+        "section": "第 10 章 §10.2",
+        "title": "Actor-Critic",
+        "url": "https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic",
+        "note": "沿图 10-1 追踪交互数据和价值估计，看两张网络如何互相帮助。",
+        "kind": "direct"
+      },
+      "2.40": {
+        "section": "第 9 章 §9.2",
+        "title": "策略梯度",
+        "url": "https://hrl.boyuai.com/chapter/2/策略梯度算法/#92-策略梯度",
+        "note": "从优化目标读到图 9-1，观察动作的估值怎样影响策略的更新方向。",
+        "kind": "direct"
+      },
+      "2.41": {
+        "section": "第 10 章 §10.2",
+        "title": "Actor-Critic",
+        "url": "https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic",
+        "note": "对照第（4）和第（5）种写法，弄清减去状态价值后还剩什么信息。",
+        "kind": "direct"
+      },
+      "2.42": {
+        "section": "第 10 章 §10.3",
+        "title": "Actor-Critic 代码实践",
+        "url": "https://hrl.boyuai.com/chapter/2/actor-critic算法/#103-actor-critic-代码实践",
+        "note": "从策略网络的输出追到动作采样，看车杆向左或向右的概率怎样变成选择。",
+        "kind": "direct"
+      },
+      "2.43": {
+        "section": "第 10 章 §10.2",
+        "title": "Actor-Critic",
+        "url": "https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic",
+        "note": "看图 10-1 下方的更新式，弄清评论家如何借助下一状态来修正估值。",
+        "kind": "direct"
+      },
+      "2.44": {
+        "section": "第 3 章 §3.4.1",
+        "title": "策略",
+        "url": "https://hrl.boyuai.com/chapter/1/马尔可夫决策过程/#341-策略",
+        "note": "比较确定性和随机性策略，分清给出动作分布与实际抽出一个动作。",
+        "kind": "direct"
+      },
+      "2.45": {
+        "section": "第 9 章 §9.3",
+        "title": "REINFORCE",
+        "url": "https://hrl.boyuai.com/chapter/2/策略梯度算法/#93-reinforce",
+        "note": "逐行读伪代码，找出一条轨迹中不同时刻各自使用哪一段回报。",
+        "kind": "direct"
+      },
+      "2.46": {
+        "section": "第 10 章 §10.2",
+        "title": "Actor-Critic",
+        "url": "https://hrl.boyuai.com/chapter/2/actor-critic算法/#102-actor-critic",
+        "note": "从第（3）种写法读起，看引入基线怎样减小策略梯度估计的波动。",
+        "kind": "direct"
+      },
+      "2.47": {
+        "section": "第 12 章 §12.1",
+        "title": "简介",
+        "url": "https://hrl.boyuai.com/chapter/2/ppo算法/#121-简介",
+        "note": "先看限制策略变化的动机，再分清本章介绍的惩罚和截断两种做法。",
+        "kind": "direct"
+      },
+      "2.48": {
+        "section": "第 5 章 §5.5",
+        "title": "在线策略算法与离线策略算法",
+        "url": "https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法",
+        "note": "书中称“在线策略”。看图 5-1，比较负责采样和要改进的策略。",
+        "kind": "direct"
+      },
+      "2.49": {
+        "section": "第 11 章 §11.2",
+        "title": "策略目标",
+        "url": "https://hrl.boyuai.com/chapter/2/trpo算法/#112-策略目标",
+        "note": "找到重要性采样那一步，核对同一个动作的新旧概率分别在分子还是分母。",
+        "kind": "direct"
+      },
+      "2.50": {
+        "section": "第 12 章 §12.3",
+        "title": "PPO-截断",
+        "url": "https://hrl.boyuai.com/chapter/2/ppo算法/#123-ppo-截断",
+        "note": "按优势的正负分读图 12-1，找出继续改变概率比也不能提高目标的区间。",
+        "kind": "direct"
+      },
+      "2.51": {
+        "section": "第 12 章 §12.4",
+        "title": "PPO 代码实践",
+        "url": "https://hrl.boyuai.com/chapter/2/ppo算法/#124-ppo-代码实践",
+        "note": "看旧对数概率为何在训练循环前保存，而新对数概率要在每轮重算。",
+        "kind": "direct"
+      },
+      "2.52": {
+        "section": "第 11 章 §11.6",
+        "title": "广义优势估计",
+        "url": "https://hrl.boyuai.com/chapter/2/trpo算法/#116-广义优势估计",
+        "note": "对照加权公式和倒序循环，看后续各步的时序差分误差怎样逐渐衰减。",
+        "kind": "direct"
+      },
+      "2.54": {
+        "section": "第 14 章 §14.4",
+        "title": "SAC",
+        "url": "https://hrl.boyuai.com/chapter/2/sac算法/#144-sac",
+        "note": "对照策略与两个价值网络的损失，找出历史数据和策略熵分别用在哪里。",
+        "kind": "direct"
+      },
+      "2.55": {
+        "section": "第 5 章 §5.5",
+        "title": "在线策略算法与离线策略算法",
+        "url": "https://hrl.boyuai.com/chapter/1/时序差分算法/#在线策略算法与离线策略算法",
+        "note": "书中称“离线策略”。看图 5-1，分清采样策略和目标策略的角色。",
+        "kind": "direct"
+      },
+      "2.56": {
+        "section": "第 7 章 §7.4",
+        "title": "DQN 代码实践",
+        "url": "https://hrl.boyuai.com/chapter/2/dqn算法/#74-dqn-代码实践",
+        "note": "读回放池的添加和采样函数，核对每条记录保存了哪些信息。",
+        "kind": "direct"
+      },
+      "2.57": {
+        "section": "第 14 章 §14.2",
+        "title": "最大熵强化学习",
+        "url": "https://hrl.boyuai.com/chapter/2/sac算法/#142-最大熵强化学习",
+        "note": "先读熵的含义，再比较图 14-1 中不同策略选择动作的随机程度。",
+        "kind": "direct"
+      },
+      "2.58": {
+        "section": "第 14 章 §14.4",
+        "title": "SAC",
+        "url": "https://hrl.boyuai.com/chapter/2/sac算法/#144-sac",
+        "note": "跟着价值目标的计算，找出两个估值在哪一步取较小值，以及这样做的原因。",
+        "kind": "direct"
+      },
+      "2.59": {
+        "section": "第 14 章 §14.2",
+        "title": "最大熵强化学习",
+        "url": "https://hrl.boyuai.com/chapter/2/sac算法/#142-最大熵强化学习",
+        "note": "在优化目标中分别圈出奖励项与熵项，看看鼓励探索怎样影响策略选择。",
+        "kind": "direct"
+      },
+      "2.60": {
+        "section": "第 14 章 §14.4",
+        "title": "自动调整熵正则项",
+        "url": "https://hrl.boyuai.com/chapter/2/sac算法/#自动调整熵正则项",
+        "note": "比较实际熵低于和高于目标熵时，温度系数分别朝哪个方向调整。",
+        "kind": "direct"
+      },
+      "2.70": {
+        "section": "第 17 章 §17.2",
+        "title": "MBPO 算法",
+        "url": "https://hrl.boyuai.com/chapter/3/基于模型的策略优化/#172-mbpo-算法",
+        "note": "看图 17-1 中的短分支从哪里出发，理解推演步数增加为何会累积误差。",
+        "kind": "direct"
+      }
+    },
+    "topics": {
+      "2.54": [
+        {
+          "type": "论文",
+          "title": "Haarnoja et al., 2018 · 算法 1",
+          "url": "https://arxiv.org/pdf/1812.05905#page=8",
+          "note": "在两条价值更新公式中找出两个 Q 估计分别在哪里参与计算。"
+        }
+      ],
+      "2.58": [
+        {
+          "type": "论文",
+          "title": "Haarnoja et al., 2018 · 算法 1",
+          "url": "https://arxiv.org/pdf/1812.05905#page=8",
+          "note": "在两条价值更新公式中找出两个 Q 估计分别在哪里参与计算。"
+        }
+      ],
+      "2.55": [
+        {
+          "type": "论文",
+          "title": "Haarnoja et al., 2018 · 第 5–6 页",
+          "url": "https://arxiv.org/pdf/1812.05905#page=5",
+          "note": "对照采集数据的过程和更新使用的经验分布。"
+        }
+      ],
+      "2.57": [
+        {
+          "type": "论文",
+          "title": "Haarnoja et al., 2018 · 第 3–4 页",
+          "url": "https://arxiv.org/pdf/1812.05905#page=3",
+          "note": "对照奖励项和熵项，判断策略什么时候愿意保留多种选择。"
+        }
+      ],
+      "2.59": [
+        {
+          "type": "论文",
+          "title": "Haarnoja et al., 2018 · 第 3–4 页",
+          "url": "https://arxiv.org/pdf/1812.05905#page=3",
+          "note": "对照奖励项和熵项，判断策略什么时候愿意保留多种选择。"
+        }
+      ],
+      "2.60": [
+        {
+          "type": "论文",
+          "title": "Haarnoja et al., 2018 · 第 6–8 页",
+          "url": "https://arxiv.org/pdf/1812.05905#page=6",
+          "note": "顺着目标熵的约束，找出温度参数在算法中怎样更新。"
+        }
+      ],
+      "2.64": [
+        {
+          "type": "论文",
+          "title": "Shao et al., 2024 · 第 13–14 页",
+          "url": "https://arxiv.org/pdf/2402.03300#page=13",
+          "note": "看图 4 和下方的 KL 项，区分旧策略与参考策略。"
+        }
+      ],
+      "2.67": [
+        {
+          "type": "论文",
+          "title": "Shao et al., 2024 · 第 13–14 页",
+          "url": "https://arxiv.org/pdf/2402.03300#page=13",
+          "note": "看图 4 和下方的 KL 项，区分旧策略与参考策略。"
+        }
+      ],
+      "2.68": [
+        {
+          "type": "论文",
+          "title": "Liao et al., 2026 · 第 3–5 页",
+          "url": "https://arxiv.org/pdf/2610.28480#page=3",
+          "note": "对照图 2，区分参考动作、仿真运动和模型预测。"
+        }
+      ],
+      "2.69": [
+        {
+          "type": "论文",
+          "title": "Liao et al., 2026 · 第 3–5 页",
+          "url": "https://arxiv.org/pdf/2610.28480#page=3",
+          "note": "对照图 2，区分参考动作、仿真运动和模型预测。"
+        }
+      ],
+      "2.70": [
+        {
+          "type": "论文",
+          "title": "Liao et al., 2026 · 图 2 与 §3.3",
+          "url": "https://arxiv.org/pdf/2610.28480#page=4",
+          "note": "从一个状态开始，跟踪模型的输出怎样成为下一步输入。"
+        }
+      ],
+      "2.71": [
+        {
+          "type": "论文",
+          "title": "Liao et al., 2026 · 表 A.2",
+          "url": "https://arxiv.org/pdf/2610.28480#page=14",
+          "note": "比较位置、姿态、速度等误差怎样影响跟踪得分。"
+        }
+      ],
+      "2.73": [
+        {
+          "type": "论文",
+          "title": "Liao et al., 2026 · 图 2",
+          "url": "https://arxiv.org/pdf/2610.28480#page=4",
+          "note": "先读第 4–5 页，再对照第 15 页算法 A.1，分清两个阶段各更新哪组参数。"
+        }
+      ]
+    }
+  },
+  "3": {
+    "title": "Happy-LLM",
+    "author": "Datawhale",
+    "url": "https://datawhalechina.github.io/happy-llm/",
+    "terms": {
+      "3.1": {
+        "section": "第 2 章 §2.1.1",
+        "title": "什么是注意力机制",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_211-什么是注意力机制",
+        "note": "从新闻里查日期时，哪些词该占更大的权重？读本节末尾的例子。",
+        "kind": "direct"
+      },
+      "3.2": {
+        "section": "第 2 章 §2.1.2",
+        "title": "深入理解注意力机制",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制",
+        "note": "把查询从苹果换成水果，看看为什么会同时匹配多个键。",
+        "kind": "direct"
+      },
+      "3.3": {
+        "section": "第 2 章 §2.1.2",
+        "title": "深入理解注意力机制",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制",
+        "note": "把苹果、香蕉、椅子的键向量按行排好，看看三个得分各对应谁。",
+        "kind": "direct"
+      },
+      "3.4": {
+        "section": "第 2 章 §2.1.2",
+        "title": "深入理解注意力机制",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制",
+        "note": "用书中给定的三个权重，把三个值加权求和，检查结果为何是 8。",
+        "kind": "direct"
+      },
+      "3.5": {
+        "section": "第 2 章 §2.1.4",
+        "title": "自注意力",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_214-自注意力",
+        "note": "跟着三个词元的例子，找出同一份输入生成的三组不同向量。",
+        "kind": "direct"
+      },
+      "3.6": {
+        "section": "第 2 章 §2.1.2",
+        "title": "深入理解注意力机制",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制",
+        "note": "比较本节末尾的两个公式，找出缩放因子加在计算的哪一步。",
+        "kind": "direct"
+      },
+      "3.7": {
+        "section": "第 2 章 §2.2.6",
+        "title": "Decoder",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_226-decoder",
+        "note": "在解码器第二个注意力层中，找出查询来自哪里，键和值又来自哪里。",
+        "kind": "direct"
+      },
+      "3.8": {
+        "section": "第 2 章 §2.3.3",
+        "title": "一个完整的 Transformer",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_233-一个完整的-transformer",
+        "note": "沿图 2.7 追踪两条输入路径，找出编码器的输出在哪里交给解码器。",
+        "kind": "direct"
+      },
+      "3.9": {
+        "section": "第 2 章 §2.3.2",
+        "title": "位置编码",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_232-位置编码",
+        "note": "交换“我喜欢你”里的主语和宾语，想想如何让模型分辨两句话。",
+        "kind": "direct"
+      },
+      "3.10": {
+        "section": "第 2 章 §2.1.6",
+        "title": "多头注意力",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_216-多头注意力",
+        "note": "对照图 2.4 中的两个头，看看它们关注哪些词，输出又如何拼接。",
+        "kind": "direct"
+      },
+      "3.11": {
+        "section": "第 2 章 §2.1.5",
+        "title": "掩码自注意力",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_215-掩码自注意力",
+        "note": "沿着例句逐行看掩码，判断预测 you 时模型能看到哪些词。",
+        "kind": "direct"
+      },
+      "3.12": {
+        "section": "第 2 章 §2.2.2",
+        "title": "前馈神经网络",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_222-前馈神经网络",
+        "note": "沿着两次线性变换找出特征维数的变化，看看激活函数插在哪里。",
+        "kind": "direct"
+      },
+      "3.13": {
+        "section": "第 2 章 §2.2.4",
+        "title": "残差连接",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_224-残差连接",
+        "note": "在两行加法中分别圈出绕过注意力层和前馈网络的输入。",
+        "kind": "direct"
+      },
+      "3.14": {
+        "section": "第 2 章 §2.2.3",
+        "title": "层归一化",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_223-层归一化",
+        "note": "对照批归一化，找出单个词元计算均值和方差时用到哪些数。",
+        "kind": "direct"
+      },
+      "3.15": {
+        "section": "第 1 章 §1.3.2",
+        "title": "子词切分",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter1/第一章%20NLP基础概念?id=_132-子词切分",
+        "note": "观察例词 unhappiness 的三段切分，想想一个单词能对应几个词元。",
+        "kind": "direct"
+      },
+      "3.16": {
+        "section": "第 5 章 §5.2.4",
+        "title": "Step 5: 使用训练好的 Tokenizer",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter5/第五章%20动手搭建大模型?id=step-5-使用训练好的-tokenizer",
+        "note": "跟着编码和解码测试，找出整数编号，再比较还原前后的空格。",
+        "kind": "direct"
+      },
+      "3.17": {
+        "section": "第 3 章 §3.3.1",
+        "title": "（2）预训练任务——CLM",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter3/第三章%20预训练语言模型?id=（2）预训练任务clm",
+        "note": "看“今天天气”的两步补全过程，分别写出每一步的输入和预测目标。",
+        "kind": "direct"
+      },
+      "3.18": {
+        "section": "第 5 章 §5.1.6",
+        "title": "构建 LLaMA2 模型",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter5/第五章%20动手搭建大模型?id=_516-构建-llama2-模型",
+        "note": "在 generate 函数里找到采样和拼接两行，看看下一轮的输入多了什么。",
+        "kind": "direct"
+      },
+      "3.19": {
+        "section": "第 2 章 §2.1.2",
+        "title": "深入理解注意力机制",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter2/第二章%20Transformer架构?id=_212-深入理解注意力机制",
+        "note": "从三个键的点积出发，看看指数和分母怎样把分数变成总和为一的权重。",
+        "kind": "direct"
+      },
+      "3.20": {
+        "section": "第 8 章 §8.1.1",
+        "title": "从语言模型到强化学习策略",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_811-从语言模型到强化学习策略",
+        "note": "只读开头的乘积公式，写出三个词元的回答各步依赖哪些上文。",
+        "kind": "direct"
+      },
+      "3.22": {
+        "section": "第 4 章 §4.2.1",
+        "title": "Pretrain",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter4/第四章%20大语言模型?id=_421-pretrain",
+        "note": "从本节开头找出模型参数的起点，以及普通文本如何提供预测目标。",
+        "kind": "direct"
+      },
+      "3.23": {
+        "section": "第 4 章 §4.2",
+        "title": "如何训练一个 LLM",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter4/第四章%20大语言模型?id=_42-如何训练一个-llm",
+        "note": "看图 4.1，比较这条训练路线中预训练之后的两个阶段各用什么反馈。",
+        "kind": "direct"
+      },
+      "3.24": {
+        "section": "第 4 章 §4.2.2",
+        "title": "SFT",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter4/第四章%20大语言模型?id=_422-sft",
+        "note": "看天气预报问答，分清哪段是用户指令，哪段是模型要模仿的示范。",
+        "kind": "direct"
+      },
+      "3.25": {
+        "section": "第 6 章 §6.4.2",
+        "title": "主流方法概览",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter6/第六章%20大模型训练流程实践?id=_642-主流方法概览",
+        "note": "对比 RLHF 和 DPO，判断哪条路线需要单独训练奖励模型。",
+        "kind": "direct"
+      },
+      "3.26": {
+        "section": "第 8 章 §8.1.2",
+        "title": "从 PPO 到 GRPO",
+        "url": "https://datawhalechina.github.io/happy-llm/#/chapter8/第八章%20大模型强化学习?id=_812-从-ppo-到-grpo",
+        "note": "用同一道题四份答案的奖励减去组内均值，判断哪些回答会受到鼓励。",
+        "kind": "direct"
+      },
+      "3.33": {
+        "section": "扩展章 · 多模态模型",
+        "title": "SmolVLM2的背景知识",
+        "url": "https://github.com/datawhalechina/happy-llm/blob/main/Extra-Chapter/vlm-concatenation-finetune/README.md#smolvlm2的背景知识",
+        "note": "沿结构图追踪图像和文字两路输入，看它们在哪里合成一段序列。",
+        "kind": "direct"
+      },
+      "3.37": {
+        "section": "扩展章 · 多模态模型",
+        "title": "第三处改动：构建和替换特征映射层",
+        "url": "https://github.com/datawhalechina/happy-llm/blob/main/Extra-Chapter/vlm-concatenation-finetune/README.md#第三处改动构建和替换特征映射层",
+        "note": "对照视觉模型和语言模型的隐藏维数，解释更换语言模型后为何要改映射层。",
+        "kind": "direct"
+      }
+    },
+    "topics": {
+      "3.9": [
+        {
+          "type": "论文",
+          "title": "Vaswani et al., 2017 · §3.5",
+          "url": "https://arxiv.org/pdf/1706.03762#page=6",
+          "note": "看位置向量怎样与词嵌入相加。"
+        }
+      ],
+      "3.14": [
+        {
+          "type": "论文",
+          "title": "Vaswani et al., 2017 · 图 1 与 §3.1",
+          "url": "https://arxiv.org/pdf/1706.03762#page=3",
+          "note": "在图里找到 Add & Norm，再读正文怎样描述残差连接后的归一化。"
+        }
+      ],
+      "3.24": [
+        {
+          "type": "论文",
+          "title": "Ouyang et al., 2022 · 图 2",
+          "url": "https://arxiv.org/pdf/2203.02155#page=3",
+          "note": "看第一步人类示范如何成为训练样本。"
+        }
+      ],
+      "3.31": [
+        {
+          "type": "论文",
+          "title": "Ho et al., 2020 · 第 3–4 页",
+          "url": "https://arxiv.org/pdf/2006.11239#page=3",
+          "note": "看加噪与采样怎样共用时间步。"
+        }
+      ],
+      "3.35": [
+        {
+          "type": "论文",
+          "title": "M. J. Kim et al., 2024 · 第 5 页",
+          "url": "https://arxiv.org/pdf/2406.09246#page=5",
+          "note": "看每个动作分量怎样分成 256 档，再把档位转换成模型能预测的词元。"
+        }
+      ],
+      "3.36": [
+        {
+          "type": "论文",
+          "title": "M. J. Kim et al., 2024 · 第 5 页",
+          "url": "https://arxiv.org/pdf/2406.09246#page=5",
+          "note": "看每个动作分量怎样分成 256 档，再把档位转换成模型能预测的词元。"
+        }
+      ],
+      "3.38": [
+        {
+          "type": "论文",
+          "title": "M. J. Kim et al., 2024 · 第 5 页",
+          "url": "https://arxiv.org/pdf/2406.09246#page=5",
+          "note": "看每个动作分量怎样分成 256 档，再把档位转换成模型能预测的词元。"
+        }
+      ],
+      "3.39": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+        }
+      ],
+      "3.40": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+        }
+      ],
+      "3.41": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+        }
+      ],
+      "3.43": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+        }
+      ],
+      "3.44": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+        }
+      ],
+      "3.45": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 3 页图 2",
+          "url": "https://arxiv.org/pdf/2303.04137#page=3",
+          "note": "对照观测、预测和执行三段色块，找出机器人何时根据新画面重算动作。"
+        }
+      ],
+      "3.42": [
+        {
+          "type": "论文",
+          "title": "Chi et al., 2024 · 第 5 页图 3",
+          "url": "https://arxiv.org/pdf/2303.04137#page=5",
+          "note": "比较同一观测下的多种接近路线，思考取平均会发生什么。"
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,6 @@
+import {createHash} from 'node:crypto'
+import {studyItems} from './study.mjs'
+import {citeText} from './citations.mjs'
 import assert from 'node:assert/strict'
 import {posix as path} from 'node:path'
 import fs from 'node:fs'
@@ -20,12 +23,13 @@ for(const file of ['book/index.md',...pages.map(p=>'book/'+p.path+'.md')]){
    const [raw,anchor]=target.split('#')
    const dest=raw?path.join(path.dirname(file),raw):file
    assert(dest.startsWith('book/')&&fs.existsSync(dest),file+' invalid repository link '+target)
-   if(anchor)assert(read(dest).includes('<a name="'+anchor+'"></a>'),file+' missing repository anchor '+target)
+   if(anchor&&dest.endsWith('.pdf'))assert(/^page=\d+$/.test(anchor),target)
+   else if(anchor)assert(read(dest).includes('<a name="'+anchor+'"></a>'),file+' missing repository anchor '+target)
    rawLinks++
  }
 }
 for(const v of videos){
- const page=pages.find(p=>p.number===v.section)
+ const page=pages.find(p=>v.path?p.path===v.path:p.number===v.section)
  const s=read('book/'+page.path+'.md')
  assert(s.includes('<!-- video '+v.id+' -->\n[')&&s.includes('](../media/'+v.id+'.mp4)'),v.id+' needs a repository fallback')
 }
@@ -59,63 +63,135 @@ for(const file of files){
    if(hash?.startsWith('cite-'))backlinks.add(loc+'#'+hash)
  }
  for(const id of idsOnPage)if(/^cite-\d+$/.test(id))citations.add(file+'#'+id)
- for(const [,n] of s.matchAll(/data-ref="(\d+)"/g))assert(idsOnPage.has('r'+n),'Missing source card '+n+' '+file)
+ for(const [,tag,n] of s.matchAll(/(<a [^>]*data-ref="(\d+)"[^>]*>[^<]*<\/a>)/g)){
+   const r=refs.get(+n)
+   assert(r&&tag.includes(citeText(r).replaceAll('&','&amp;')),file+' unnamed source '+n)
+   if(tag.includes('href="#r'))assert(idsOnPage.has('r'+n),'Missing source card '+n+' '+file)
+ }
  for(const [,id] of s.matchAll(/class="lab" id="([^"]+)"/g)){
    assert(['softmax','retry','saycan','blend','clip','entropy','group'].includes(id));examples++
  }
 }
-for(const [file,to,id] of links)if(id)assert(ids.get(to)?.has(id),file+' unresolved '+to+'#'+id)
+for(const [file,to,id] of links)if(id){
+ if(to.endsWith('.pdf'))assert(/^page=\d+$/.test(id))
+ else assert(ids.get(to)?.has(id),file+' unresolved '+to+'#'+id)
+}
 assert.deepEqual(backlinks,citations,'Every reference needs a working return path')
 // Keep numbered concepts addressable from the lesson, checklist and glossary.
 // Reject stale jump indices, unlisted slides and duplicate term identifiers.
 const terms=get('concepts'),decks=get('slides'),numbersSeen=new Set(),media=new Set()
 const map=read('dist/guide/concepts/index.html'),glossary=read('dist/appendix/glossary/index.html')
-const index=read('dist/appendix/slides/index.html')
-let required=0,mapped=0
-assert.deepEqual(Object.keys(terms).sort(),Object.keys(decks).sort())
+const index=read('dist/appendix/slides/index.html'),home=read('dist/index.html')
+const env={books:get('study-books'),readings:get('agent-reading'),publicCatalog:get('public-lectures'),slides:decks,ranges:get('lecture-ranges'),courseVideo:get('course-video')}
+let required=0,mapped=0,assignedVideos=0,assignedBooks=0
+assert.deepEqual(Object.keys(terms).sort(),pages.filter(p=>p.number).map(p=>p.path).sort())
+assert(!home.includes('guide/preface/')&&!home.includes('前言'))
+assert(!pages.some(p=>p.path==='guide/preface'))
+for(const b of Object.values(env.books))assert(index.includes(b.url),'Missing main book '+b.title)
+const allIllustrations=get('figure-captions')
 for(const [location,items] of Object.entries(terms)){
  const page=pages.find(p=>p.path===location)
- assert(page?.question&&items.length&&decks[location].length,location)
+ assert(page?.question&&items.length,location)
  const local=ids.get(location+'/index.html')
  const html=read('dist/'+location+'/index.html')
- assert(local.has('concepts')&&local.has('slides')&&html.includes('class="self-check"'))
+ assert(local.has('concepts'))
+ assert.equal(local.has('slides'),items.some(t=>env.ranges[t.number]||env.readings[t.number]),location+' lesson availability')
  assert(ids.get('guide/concepts/index.html').has('unit-'+page.number.replace('.','-')))
- for(const slide of decks[location]){
-  assert(slide.name&&slide.week>0&&slide.page>0)
-  assert.equal(slide.file,`w${String(slide.week).padStart(2,'0')}-${String(slide.page).padStart(3,'0')}.jpg`)
-  assert(index.includes('/'+slide.file)&&html.includes('&quot;file&quot;:&quot;'+slide.file+'&quot;'),slide.file)
-  if(!media.has(slide.file))assert.equal(fs.readFileSync('dist/media/aiaa5032/'+slide.file).readUInt16BE(0),0xffd8)
-  media.add(slide.file)
- }
+ assert.equal((html.match(/class="reading-pair/g)||[]).length,items.length,location)
  for(const t of items){
-  assert(t.number.startsWith(page.number.split('.')[0]+'.')&&/^[1-3]\.[1-9]\d*$/.test(t.number)&&!numbersSeen.has(t.number),t.number)
-  numbersSeen.add(t.number)
-  const key='concept-'+t.number.replace('.','-')
-  assert(t.meaning&&t.name&&t.en&&t.refs.length&&t.refs.every(n=>refs.has(n)),key)
+  const n=t.number,key='concept-'+n.replace('.','-')
+  assert(n.startsWith(page.number.split('.')[0]+'.')&&/^[1-3]\.[1-9]\d*$/.test(n)&&!numbersSeen.has(n),n)
+  numbersSeen.add(n)
+  assert(t.meaning&&t.name&&t.en&&t.refs.every(id=>refs.has(id)),key)
   assert.equal(t.refs.length,new Set(t.refs).size,key)
   assert(local.has(key)&&html.includes('data-master="'+key+'"'),key)
   assert(map.includes(location+'/#'+key+'"')&&glossary.includes(location+'/#'+key+'"'),key)
   if(!t.extra)required++
-  if(t.slide){
-   assert(decks[location].some(x=>x.file===t.slide),'Unlisted slide for '+key)
-   assert(html.includes('data-slide="'+t.slide+'"'),key)
-   mapped++
-  }
-  for(const [n,i] of Object.entries(t.jumps||{})){
-   assert(t.refs.includes(+n)&&Number.isInteger(i)&&refs.get(+n).jumps[i],key+' lecture '+n)
-  }
-  for(const [n,i] of Object.entries(t.pages||{})){
-   assert(t.refs.includes(+n)&&Number.isInteger(i)&&i>0&&html.includes('#page='+i+'"'),key+' PDF '+n)
-  }
-  for(const [n,f] of Object.entries(t.sections||{})){
-   assert(t.refs.includes(+n)&&html.includes('#'+encodeURIComponent(f)+'"'),key+' heading '+n)
+  const body=html.split('id="'+key+'"')[1].split('<section class="term-row')[0].split('<div class="reading-pair')[0]
+  if(n[0]==='1')assert(body.includes('class="study-figure"')&&body.includes('class="figure-link"'),key+' case and source')
+  else assert(allIllustrations[n]&&body.includes('/concepts/'+n+'.svg'),key+' illustration')
+  const material=studyItems(t,env)
+  assert(material.length>=1&&material.every(x=>x.title&&x.url),n)
+  assert.equal(material.filter(x=>x.type==='视频').length,env.readings[n]||env.courseVideo[n]?1:0,n)
+  if(n==='1.3')assert.deepEqual(material.map(x=>x.type),['论文','教程'])
+  const lesson='lecture-'+n.replace('.','-')
+  const slide=material.find(x=>x.type==='课件')
+  assert.equal(local.has(lesson),!!slide,'Deck anchor '+n)
+  assert.equal(local.has(lesson+'-focus'),!!slide,'Range anchor '+n)
+  for(const x of material){
+   if(x.type==='课件'){
+    assert(x.a>0&&x.a<x.b&&x.b<=x.count&&x.note,n+' page window')
+    assert(html.includes('data-lesson="'+n+'" data-start="'+x.a+'"'),n)
+    assert(html.includes('data-for-concept="'+n+'"'),n)
+    const source=env.readings[n]
+    if(source){
+     const d=env.publicCatalog[source.key]
+     assert.equal(new URL(source.video).searchParams.get('v'),new URL(d.video).searchParams.get('v'),n+' lecture/recording mismatch')
+    }else assert(x.url.startsWith('../media/aiaa5032/'))
+    mapped++
+   }else{
+    const url=new URL(x.url)
+    assert.equal(url.protocol,'https:')
+    assert(html.includes('href="'+x.url.replaceAll('&','&amp;')+'"'),n+' '+x.title)
+    if(x.type==='视频'){
+     const time=x.time.split(':').reduce((m,v)=>m*60+Number(v),0)
+     assert.equal(url.hostname,'www.youtube.com')
+     assert(url.searchParams.has('v')&&url.searchParams.has('t'))
+     assert.equal(parseInt(url.searchParams.get('t'),10),time,n+' video time')
+     assignedVideos++
+    }else{
+     assert(x.note,n+' reading cue')
+     if(x.type==='讲义'){
+      assert(x.url.startsWith(env.books[n[0]].url)||x.url.startsWith('https://github.com/datawhalechina/happy-llm/'),n)
+      assignedBooks++
+     }
+    }
+   }
   }
  }
 }
-assert.deepEqual(new Set(fs.readdirSync('dist/media/aiaa5032')),media,'Only published, indexed slides belong in the media folder')
+for(const index of [env.readings,env.ranges,env.courseVideo,allIllustrations,...Object.values(env.books).flatMap(b=>[b.terms,b.topics])]){
+ for(const n in index)assert(numbersSeen.has(n),'Unknown concept '+n)
+}
+for(const [type,entries] of [['aiaa5032',decks],['lectures',env.publicCatalog]]){
+ const dir='dist/media/'+type
+ const expected=new Set()
+ for(const d of Object.values(entries)){
+  const folder=d.slug??d.file.replace('.pdf','')
+  expected.add(folder)
+  if(type==='aiaa5032'){
+   expected.add(d.file)
+   const data=fs.readFileSync(dir+'/'+d.file)
+   assert.equal(data.toString('ascii',0,5),'%PDF-')
+   assert.equal(data.length,d.size)
+   assert.equal(createHash('sha256').update(data).digest('hex'),d.sha256,d.file)
+   assert(index.includes('/'+d.file)&&index.includes('download="'+d.file+'"'),d.file)
+  }else{
+   assert(d.source.endsWith('.pdf')&&d.school==='斯坦福 CS329Z')
+   assert(Object.values(env.readings).some(r=>env.publicCatalog[r.key]===d),folder)
+  }
+  assert.equal(fs.readdirSync(dir+'/'+folder).length,d.count,folder)
+  for(let i=1;i<=d.count;i++){
+   const target=dir+'/'+folder+'/'+String(i).padStart(3,'0')+'.webp'
+   const data=fs.readFileSync(target)
+   assert.equal(data.toString('ascii',8,12),'WEBP',target)
+   media.add(target)
+  }
+ }
+ assert.deepEqual(new Set(fs.readdirSync(dir)),expected,'Unlisted files in '+dir)
+}
 assert.equal((map.match(/data-tag="concept-/g)||[]).length,numbersSeen.size)
 assert.equal((map.match(/data-core="true"/g)||[]).length,required)
-assert(ids.get('rl/projects/index.html').has('a2')&&read('dist/rl/rewards/index.html').includes('url=../projects/index.html#a2'))
+const redirects={'guide/preface':'agents/intro','agents/loop':'agents/tools/#concept-1-14','rl/rewards':'rl/mdp/#concept-2-15'}
+for(const [old,to] of Object.entries(redirects))assert(read('dist/'+old+'/index.html').includes('url=../../'+to),old)
+// Search results have their own links, which are not present in the static menu.
+const search=JSON.parse(read('dist/assets/search-index.js').replace(/^window\.bookSearch=/,'').slice(0,-1))
+for(const row of search){
+ const [route,anchor]=row[0].split('#')
+ const target=ids.get(route+'index.html')
+ assert(target&&(!anchor||target.has(anchor)),'Unknown search result '+row[0])
+ assert(row.every(value=>typeof value==='string'&&!value.includes('undefined')),row[0]+' search terms')
+}
 const schedule=ids.get('guide/schedule/index.html')
 for(let i=1;i<=12;i++)assert(schedule.has('week-'+i))
 for(const r of refs.values()) {
@@ -127,7 +203,7 @@ for(const r of refs.values()) {
  assert(ids.get('references/index.html').has('r'+String(r.n).padStart(2,'0')))
 }
 for(const f of videos){
- const p=pages.find(p=>p.number===f.section)
+ const p=pages.find(p=>f.path?p.path===f.path:p.number===f.section)
  assert(p&&ids.get(p.path+'/index.html').has('video-'+f.id),'Video placement '+f.id)
  const source=fs.readFileSync('dist/media/'+f.id+'.mp4')
  assert.equal(source.toString('ascii',4,8),'ftyp','Invalid MP4: '+f.id)
@@ -167,7 +243,7 @@ const jumps=[...refs.values()].flatMap(r=>r.jumps)
 const full=read('dist/references/index.html')
 for(const jump of jumps)assert(full.includes(jump.href.replaceAll('&','&amp;')),'Missing chapter link '+jump.label)
 assert(fs.statSync('dist/embodied-agents-offline.zip').size>0)
-console.log(`Checked ${numbersSeen.size} concepts (${required} core) · ${mapped} direct course links · ${media.size} distinct AIAA5032 slides`)
+console.log(`Checked ${numbersSeen.size} concepts (${required} core) · ${mapped} direct course links · ${media.size} slide previews · ${assignedVideos} video timestamps · ${assignedBooks} book sections`)
 console.log(`Verified ${rawLinks} repository links and ${jumps.length} lecture timestamps.`)
 console.log(`Checked ${files.length} pages · ${lessonCount} sections · ${equations} math expressions · ${videos.length} videos · ${examples} interactive examples`)
 console.log(`All ${links.length} local links and media paths resolve, including ${citations.size} return anchors for ${refs.size} sources. External URLs checked for syntax.`)

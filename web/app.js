@@ -66,15 +66,16 @@ $('.menu-close').onclick=navmask.onclick=()=>menu(false)
 compact.addEventListener('change',()=>menu(false))
 sidebar.addEventListener('click',e=>{if(e.target.closest('a')&&compact.matches)menu(false)})
 const foldAll=$('.foldall')
+const foldKey=page==='index'?'cover-folds':'folds'
 function updateFolds(){
  const opened=folds.some(s=>s.open)
  foldAll.textContent=opened?'收起':'展开'
  foldAll.setAttribute('aria-expanded',String(opened))
- keep('folds',folds.filter(x=>!x.open).map(x=>x.dataset.group))
+ keep(foldKey,folds.filter(x=>!x.open).map(x=>x.dataset.group))
 }
-const hiddenGroups=load('folds',[])
+const hiddenGroups=load(foldKey,page==='index'?folds.map(el=>el.dataset.group):[])
 folds.forEach(el=>{
- if(!el.contains(current)&&hiddenGroups.includes(el.dataset.group))el.open=false
+ el.open=el.contains(current)||!hiddenGroups.includes(el.dataset.group)
  el.addEventListener('toggle',updateFolds)
 })
 foldAll.onclick=()=>{const open=!folds.some(s=>s.open);folds.forEach(x=>x.open=open);updateFolds()}
@@ -274,32 +275,25 @@ $$('dialog').forEach(d=>{
 $$('.image-open').forEach(btn=>btn.onclick=()=>{
  const img=$('img',btn).cloneNode()
  img.loading='eager'
- const cap=node('p',$('figcaption',btn.closest('figure'))?.textContent||img.alt)
+ const origin=$('figcaption',btn.closest('figure'))
+ const cap=node('p',origin?.textContent||img.alt)
+ if(origin?.querySelector('.figure-link')){
+  const copy=origin.cloneNode(true)
+  const src=copy.querySelector('.figure-link')
+  src.prepend('查看来源　')
+  cap.replaceChildren(...copy.childNodes)
+ }
+ img.title='点击切换原尺寸与适应窗口'
+ img.classList.add('enlargeable')
+ img.onclick=()=>img.classList.toggle('full-resolution')
  $('.view-content').replaceChildren(img,cap)
  $('#viewer').showModal()
 })
-/* Click on an in-text number to see its precise lecture, section or figure. */
-const refbox=$('#referencebox')
-$$('a.cite').forEach(a=>a.onclick=e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
- const id=a.dataset.ref
- const orig=document.getElementById('r'+id)
- if(!orig)return
- e.preventDefault()
- const content=$('.ref-text',orig).cloneNode(true)
- const dest=$('.ref-title',content)
- const type=$('.type',content)
- const kind=type.textContent.trim()
- type.prepend(document.createTextNode(a.textContent+'　'))
- const direct=node('a',kind.endsWith('录像')?'播放录像':kind.endsWith('慕课')?'前往慕课':kind==='讲义'?'打开讲义':kind==='论文'?'阅读论文':'打开原文','primary')
- direct.href=dest.href;direct.target='_blank';direct.rel='noopener noreferrer'
- direct.append($('svg',dest).cloneNode(true))
- const bar=node('div',null,'refbuttons')
- bar.append(direct,$('.goto-ref',content))
- content.append(bar)
- $('.ref-body').replaceChildren(content)
- refbox.showModal()
-})
+// A shared source has many mentions. Let the reader return to the exact one.
+$$('a.cite').forEach(a=>a.addEventListener('click',()=>{
+ const back=$('#r'+a.dataset.ref+' .goto-ref')
+ if(back)back.href='#'+a.id
+}))
 const resource=$('input[name=resource]')
 if(resource){
  const types=$$('[data-filter]')
@@ -315,7 +309,7 @@ if(resource){
      el.hidden=!ok
      if(ok)count++
    })
-   $('.results').textContent=count?'共 '+count+' 项资料':'没有找到匹配资料。可试试名称、课程号或编号。'
+   $('.results').textContent=count?'共 '+count+' 项资料':'没有找到匹配资料。可试试作者、课程号或标题。'
    types.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)))
  }
  types.forEach(btn=>btn.onclick=()=>{type=btn.dataset.filter;filter()})
@@ -369,7 +363,7 @@ function drawSearch(){
     return {a,sc}
   }).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.a)
  }else{
-  found=['guide/concepts/','guide/schedule/','agents/intro/','rl/reading/','generative/vla/','appendix/slides/'].map(u=>window.bookSearch.find(a=>a[0]===u)).filter(Boolean)
+  found=['guide/concepts/','guide/schedule/','agents/intro/','rl/ppo/','generative/vla/','appendix/slides/'].map(u=>window.bookSearch.find(a=>a[0]===u)).filter(Boolean)
  }
  results.replaceChildren()
  if(!found.length){
@@ -423,76 +417,178 @@ for(const t of $$('.table-wrap table')){
  $$('tbody tr',t).forEach(tr=>$$('td',tr).forEach((td,i)=>td.dataset.caption=heads[i]||''))
  t.classList.add('labelled')
 }
-/* A course page can open from the chapter, a concept or the deck controls. */
+/* A range marks where to begin, never where the reader has to stop. */
 const deckRoot=$('.deck'),viewer=$('#viewer')
 if(deckRoot){
- const pages=JSON.parse(deckRoot.dataset.pages)
- let index=0,touch=null
- const modalDeck=()=>$('.deck',viewer)
- function drawDeck(d){
-  const entry=pages[index],url=deckRoot.dataset.dir+entry.file
-  const img=$('.deck-img img',d)
-  img.alt=entry.name
-  img.src=url
-  $$('.deck-img,.deck-full',d).forEach(a=>a.href=url)
-  $('.deck-page',d).textContent=`第 ${entry.week} 周 · 第 ${entry.page} 页`
-  $('.deck-topic',d).textContent=entry.name
-  if(pages.length>1){
-   $('.deck-count',d).textContent=`${index+1} / ${pages.length}`
-   $$('[data-turn]',d).forEach(b=>b.disabled=index+Number(b.dataset.turn)<0||index+Number(b.dataset.turn)>=pages.length)
+ const catalog=JSON.parse(deckRoot.dataset.catalog),places=JSON.parse(deckRoot.dataset.ranges)
+ let pick=places[0]||null,key=pick?.key||'4',pos=1
+ function show(d){
+  const info=catalog[key],url=info.source||d.dataset.dir+info.file
+  const img=$('img',d),current=pick?.key===key?pick:null
+  const title=(info.school||(key==='T'?'补充课件':'AIAA5032 第 '+key+' 周'))+' · '+info.zh
+  const active=current&&pos>=current.a&&pos<=current.b
+  const book=$('.book-choice',d)
+  if(book)book.value=key
+  $$('[data-for-concept]',d).forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.forConcept===current?.number)))
+  const chooser=$('.range-choice',d)
+  if(chooser)chooser.value=String(places.indexOf(current))
+  const file=d.dataset.dir+info.file.replace('.pdf','/')+String(pos).padStart(3,'0')+'.webp'
+  if(img.getAttribute('src')!==file)img.src=file
+  img.style.aspectRatio=info.ratio||16/9
+  img.alt=title+' · 第 '+pos+' 页'
+  $('.deck-bar strong',d).textContent=title
+  const r=$('.current-range',d)
+  r.textContent=current?(info.author||'戴恩炎')+'　·　全 '+info.count+' 页':'整份课件'
+  if(current&&$('[data-focus]',d)){
+   $('[data-cover]',d).setAttribute('aria-pressed',String(pos===1))
+   const focus=$('[data-focus]',d)
+   focus.textContent='第 '+current.a+'–'+current.b+' 页'
+   focus.setAttribute('aria-pressed',String(active))
+   $('.lesson-jump span',d).textContent=current.title
   }
+  const block=$('.page-track span',d)
+  block.style.left=current?100*(current.a-1)/info.count+'%':'0'
+  block.style.width=current?100*(current.b-current.a+1)/info.count+'%':'0'
+  const slider=$('.page-slider',d)
+  const ratio=(pos-1)/Math.max(1,info.count-1)
+  slider.max=info.count
+  slider.value=pos
+  slider.setAttribute('aria-valuetext','第 '+pos+' 页，共 '+info.count+' 页')
+  const bubble=$('.page-float',d)
+  bubble.value=pos+' / '+info.count
+  bubble.style.left='clamp(39px, calc('+100*ratio+'% + '+(8-16*ratio)+'px), 100% - 39px)'
+  const input=$('.page-counter input',d)
+  input.max=info.count;input.value=pos
+  $('.page-counter span',d).textContent=info.count
+  $('[data-turn="-1"]',d).disabled=pos===1
+  $('[data-turn="1"]',d).disabled=pos===info.count
+  $('.get-pdf',d).href=url
+  $('.get-pdf span',d).textContent='（'+info.count+' 页）'
+  $$('.open-pdf,.deck-img',d).forEach(a=>a.href=url+'#page='+pos)
+  const note=$('.lecture-note',d)
+  note.replaceChildren()
+  if(current&&!active&&!$('[data-focus]',d)){
+   const link=node('button','回到第 '+current.a+'–'+current.b+' 页')
+   link.type='button';link.onclick=()=>go(current.a)
+   note.append('正在阅读相关页段以外的内容。',link)
+  }else note.textContent=(active&&!info.school?'本段第 '+(pos-current.a+1)+' / '+(current.b-current.a+1)+' 页。':'')+'拖动滑块或按 ← → 翻阅整份课件。'
  }
- function turn(n){
-  if(n<0||n>=pages.length)return
-  index=n
-  drawDeck(deckRoot)
-  const d=modalDeck()
-  if(d)drawDeck(d)
+ function go(n){
+  pos=Math.min(Math.max(Math.round(n)||1,1),catalog[key].count)
+  show(deckRoot)
+  const modal=$('.deck',viewer)
+  if(modal)show(modal)
  }
- function bindDeck(d){
-  $$('[data-turn]',d).forEach(b=>b.onclick=()=>turn(index+Number(b.dataset.turn)))
-  d.onkeydown=e=>{
-   if(!['ArrowLeft','ArrowRight'].includes(e.key)||viewer.open)return
-   e.preventDefault()
-   turn(index+(e.key==='ArrowRight'?1:-1))
+ function bind(d){
+  let finger
+  $$('[data-turn]',d).forEach(b=>b.onclick=()=>go(pos+Number(b.dataset.turn)))
+  const slider=$('.page-slider',d)
+  slider.oninput=()=>go(Number(slider.value))
+  slider.onpointerdown=()=>slider.classList.add('dragging')
+  const released=()=>slider.classList.remove('dragging')
+  slider.addEventListener('pointerup',released)
+  slider.addEventListener('pointercancel',released)
+  slider.addEventListener('lostpointercapture',released)
+  slider.addEventListener('blur',released)
+  const input=$('.page-counter input',d)
+  input.onchange=()=>go(input.value||pos)
+  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}}
+  const cover=$('[data-cover]',d)
+  if(cover){
+    const jump=focus=>{
+     go(focus?pick.a:1)
+     if(!offline&&pick)history.replaceState(history.state,'','#lecture-'+pick.number.replace('.','-')+(focus?'-focus':''))
+    }
+    cover.onclick=()=>jump(false)
+    $('[data-focus]',d).onclick=()=>jump(true)
   }
-  const cover=$('.deck-img',d)
-  cover.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true})
-  cover.addEventListener('touchend',e=>{
-   if(!touch)return
-   const p=e.changedTouches[0],dx=p.clientX-touch.clientX,dy=p.clientY-touch.clientY
-   if(Math.abs(dx)>50&&Math.abs(dx)>1.8*Math.abs(dy))turn(index+(dx<0?1:-1))
-   touch=null
+  $$('[data-for-concept]',d).forEach(btn=>btn.onclick=()=>{
+   const n=btn.dataset.forConcept
+   selectLesson(n,true)
+   if(!offline)history.replaceState(history.state,'','#lecture-'+n.replace('.','-')+'-focus')
+  })
+  const book=$('.book-choice',d)
+  if(book)book.onchange=e=>{key=e.target.value;pick=null;go(1)}
+  const group=$('.range-choice',d)
+  if(group)group.onchange=e=>{pick=places[Number(e.target.value)]||null;if(pick){key=pick.key;go(pick.a)}else go(pos)}
+  const pic=$('.deck-img',d)
+  pic.addEventListener('touchstart',e=>{finger=e.touches.length===1?e.touches[0]:null},{passive:true})
+  pic.addEventListener('touchend',e=>{
+   if(!finger)return
+   const dx=finger.clientX-e.changedTouches[0].clientX
+   if(Math.abs(dx)>44&&Math.abs(dx)>1.6*Math.abs(finger.clientY-e.changedTouches[0].clientY))go(pos+(dx>0?1:-1))
+   finger=null
   },{passive:true})
+  d.onkeydown=e=>{
+    if(e.target.closest('select,input')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+    e.preventDefault();e.stopPropagation();go(pos+(e.key==='ArrowLeft'?-1:1))
+  }
  }
- function enlarge(e,n){
-  if(e.metaKey||e.ctrlKey||e.shiftKey||n<0)return
+ function enlarge(e,range){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
-  turn(n)
-  const copy=deckRoot.cloneNode(true)
-  copy.removeAttribute('id')
-  const link=$('.deck-img',copy)
-  link.removeAttribute('aria-haspopup')
-  link.setAttribute('aria-label','新窗口打开课件原图')
-  $('img',link).loading='eager'
-  $('.view-content',viewer).replaceChildren(copy)
-  viewer.setAttribute('aria-label','AIAA5032 课件放大查看')
-  bindDeck(copy)
+  if(range){
+   const [id,ab]=range.dataset.range.split(':'),[a,b]=ab.split('-').map(Number)
+   key=id
+   pick=places.find(x=>x.key===key&&x.a===a&&x.b===b&&x.number===range.dataset.owner)||{key,a,b,number:range.dataset.owner,title:range.dataset.topic}
+   go(a)
+  }
+  const modal=deckRoot.cloneNode(true)
+  $('img',modal).loading='eager'
+  $('.deck-img',modal).onclick=e=>{e.preventDefault();modal.classList.toggle('zoomed')}
+  bind(modal)
+  $('.view-content',viewer).replaceChildren(modal)
+  show(modal)
   viewer.showModal()
+  $('.deck-img',modal).focus({preventScroll:true})
  }
+ function selectLesson(number,focus=false){
+  const hit=places.find(loc=>loc.number===number)
+  if(!hit)return false
+  pick=hit;key=hit.key;go(focus?hit.a:1)
+  return true
+ }
+ function followLesson(){
+  const hash=location.hash.match(/^#lecture-(\d+)-(\d+)(-focus)?$/)
+  if(hash&&hash[1]==='1'&&hash[2]==='3'&&$('#concept-1-3')){
+   const node=$('#concept-1-3 .topic-reading')
+   if(node){requestAnimationFrame(()=>node.scrollIntoView({block:'center'}));return}
+  }
+  if(hash)selectLesson(hash[1]+'.'+hash[2],!!hash[3])
+ }
+ bind(deckRoot)
+ show(deckRoot)
+ if($('.concept-tabs',deckRoot)){
+  followLesson()
+  addEventListener('hashchange',followLesson)
+  $$('a[data-lesson]').forEach(a=>a.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   selectLesson(a.dataset.lesson,!!a.dataset.start)
+   const button=$('[data-for-concept="'+a.dataset.lesson+'"]',deckRoot)
+   button.focus({preventScroll:true})
+  }))
+ }
+ $('.deck-img',deckRoot).onclick=e=>enlarge(e)
+ $$('a[data-range]').forEach(a=>a.onclick=e=>enlarge(e,a))
+ viewer.addEventListener('close',()=>$('.view-content',viewer).replaceChildren())
  viewer.addEventListener('keydown',e=>{
-  if(!modalDeck()||!['ArrowLeft','ArrowRight'].includes(e.key))return
-  e.preventDefault()
-  turn(index+(e.key==='ArrowRight'?1:-1))
+   if(!$('.deck',viewer)||e.target.closest('select,input')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+   e.preventDefault();go(pos+(e.key==='ArrowLeft'?-1:1))
  })
- viewer.addEventListener('close',()=>{
-  viewer.setAttribute('aria-label','图版放大查看')
-  $('.view-content',viewer).replaceChildren()
- })
- bindDeck(deckRoot)
- $('.deck-img',deckRoot).onclick=e=>enlarge(e,index)
- $$('.term-slide').forEach(a=>a.onclick=e=>enlarge(e,pages.findIndex(p=>p.file===a.dataset.slide)))
 }
+const trial=$('.boundary')
+if(trial)$$('[data-compare]',trial).forEach(b=>b.onclick=()=>{
+ const inclusive=b.dataset.compare==='inclusive'
+ $$('[data-compare]',trial).forEach(other=>other.setAttribute('aria-pressed',String(b===other)))
+ const line=$$('g',trial)[1]
+ $('circle',line).setAttribute('fill',inclusive?'#255d85':'white')
+ $('circle',line).setAttribute('stroke',inclusive?'#255d85':'#ac562d')
+ const response=$$('text',line)[1]
+ response.textContent=inclusive?'停止 ✓':'前进 ×'
+ response.setAttribute('fill',inclusive?'#255d85':'#ac562d')
+ $('figcaption b',trial).textContent=(inclusive?'3':'2')+' / 3 通过'
+ $('figcaption span',trial).textContent=inclusive?'这三个输入都符合要求。还应检查哪些距离？':'恰好 1 厘米时仍前进，检查是否漏掉了等号。'
+})
 /* Course links and search may point into collapsed supplementary details. */
 function revealAnchor(){
  const el=document.getElementById(location.hash.slice(1))

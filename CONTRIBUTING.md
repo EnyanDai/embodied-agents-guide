@@ -1,24 +1,20 @@
 # 共同修订《具身智能体》
 
-感谢你让下一位同学少走一步弯路。日常问题在 [Discussions](https://github.com/EnyanDai/embodied-agents-guide/discussions) 提出，错字、断链和事实错误在 [Issues](https://github.com/EnyanDai/embodied-agents-guide/issues/new/choose) 报告。
+在 [Discussions](https://github.com/EnyanDai/embodied-agents-guide/discussions) 提问，在 [Issues](https://github.com/EnyanDai/embodied-agents-guide/issues/new/choose) 报告错字、失效链接和事实错误。请附上小节链接和相关原句。
 
-## 修改一节
+## 修改概念
 
-正文在 `book/` 下。点击网站中的「编辑本页」会打开对应源文件。尽量让一次修改只解决一个问题，说明修改的依据和验证方式。请勿上传个人信息、课程录像副本、未公开数据或凭据。
+1. 从 `book/contents.json` 查到页面路径，修改 `book/` 中的 Markdown。先写定义，再用案例解释图中的关键步骤。保留概念编号、图片出处、视频和交互组件的标记。
+2. 在 `book/concepts.json` 维护中英文名称、简释和编号。概念编号决定链接和阅读进度。新增图解后执行 `node scripts/illustrate.mjs` 更新第二、三章配图。
+3. 在 `book/references.md` 中保留资料的稳定编号。正文采用 `[(Wu et al., 2023)](../references.md#r86)` 形式。`citations` 字段指定论文 PDF 页码；同一概念多次引用时可按出现顺序写成页码数组。原图的图注单独链接到图所在页。
 
-1. 用英文短文件名和中文标题。新页面应在 `book/contents.json` 登记标题、目录位置及可选的周次。已有页面保持路径和章号稳定。
-2. 使用相对 Markdown 链接，如 `[技能选择](../agents/skills.md)`。公式使用 `$...$`，独立公式的两个 `$$` 各占一行。公式、图片和表格的编号供正文交叉引用，请勿擅自改变。
-3. 引用以 `[12](../references.md#r12)` 的形式写入章节。新增资料在 `book/references.md` 末尾续号，沿用标题、来源、位置和阅读问题四项格式，勿调整旧编号。编号小于十用 `#r01` 至 `#r09`。录像要实际检查播放器和分集标题，慕课给出章、节与登录条件。论文首选原文图、表、算法的位置。可按资料 05 的格式在最后单列一行分段链接，显示的时间须与播放器秒数一致。
-4. `<!-- video 01-openarmx -->` 表示已登记的案例片段，信息来自 `book/videos.json`，时间以秒计。`<!-- lab retry -->` 表示互动例题。`<!-- calendar -->` 读取时间表中的十二个周标题。每个标记的下一行附 GitHub 阅读时的普通链接。保留 `<a name="…"></a>`，便于仓库中的读者定位。扩展组件位于 `scripts/` 和 `web/`。
-5. 以 Pull Request 提交。已登录的仓库外贡献者可以先 Fork，在自己的分支上修改，再向主仓库发起请求。
+## 更新学习资料
 
-## 修改概念与课件
+- `book/study-books.json` 记录在线讲义的小节地址、阅读提示和专题论文。每条提示说明该看哪一段、要弄清什么问题。
+- 第一章用 `book/agent-reading.json` 和 `book/public-lectures.json` 记录课件与录像。第二、三章用 `book/lecture-ranges.json` 和 `book/course-video.json`。先核对内容，再填页段或视频时间。没有直接相关的课程时，可以只列论文或教程。
+- 完整的 AIAA5032 课件放在 `book/media/aiaa5032/`，在 `book/slides.json` 填写页数、文件大小和 SHA-256。以 PDF 封面为第 1 页。需要更新预览时安装 pypdfium2 与 Pillow，运行 `python3 scripts/lecture-previews.py 6` 可单独处理第 6 周课件。
+- 运行 `npm run sync` 更新 GitHub 可直接阅读的资料条目、术语表和资料索引。请在上述源文件中编辑资料，`<!-- study -->` 区域由脚本生成。
 
-- 概念写在 `book/concepts.json`，按页面路径分组。每条包含独立编号 `number`、中英文名 `name` 与 `en`、一句解释 `meaning` 以及参考编号 `refs`。例子留在正文，解释要让读者知道它解决什么问题。补充概念加 `"extra": true`。
-- 编号决定网页锚点和本机进度。例如「概念 2.20」的锚点为 `#concept-2-20`。请保留已有编号。新增条目同时补入 `book/appendix/glossary.md`，按英文排序，链接写成 `[概念 2.20](../rl/planning.md)`。
-- `jumps`、`pages`、`sections` 都用参考编号作键。值分别为视频分段的下标（从 0 开始）、PDF 的文件页序（从 1 开始）、网页的标题锚点。所引资料必须已列入该概念的 `refs`。长视频要核对讲者、主题与时间点。
-- 已获授权公开的课堂讲义原页放在 `book/media/aiaa5032/`。在 `book/slides.json` 登记周次、页码、内容说明和图像名，在正文 `<!-- slides -->` 后给出仓库里的原图链接，并更新 `book/appendix/slides.md`。只有直接讲到该概念的课件才写入 `slide`，相关先修内容可放在小节下方。
+## 检查和提交
 
-## 检查
-
-使用 README 中的命令生成静态站。`npm test` 检查内部文件、引用、锚点、图版、媒体和关键计算。外部课程可能受平台限制，请在提交前手动检查改动涉及的链接，并记录课程版本。合并前建议同时检查手机和电脑布局。
+按 [README](README.md) 的步骤构建和测试。预览手机与桌面布局，实际打开修改过的资料，核对作者、版次、页码与时间。用 Pull Request 提交修改。

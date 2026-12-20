@@ -1,0 +1,639 @@
+{
+  "2.1": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=613s",
+    "time": "10:13",
+    "source": "斯坦福 CS224R",
+    "label": "机器人如何从反复尝试中学习",
+    "lecture": 1
+  },
+  "2.2": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=917s",
+    "time": "15:17",
+    "source": "斯坦福 CS224R",
+    "label": "动作怎样影响环境的下一状态",
+    "lecture": 1
+  },
+  "2.3": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1608s",
+    "time": "26:48",
+    "source": "斯坦福 CS224R",
+    "label": "用策略表示智能体的行为",
+    "lecture": 1
+  },
+  "2.4": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1404s",
+    "time": "23:24",
+    "source": "斯坦福 CS224R",
+    "label": "挂毛巾任务中一步奖励怎样确定",
+    "lecture": 1
+  },
+  "2.5": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1213s",
+    "time": "20:13",
+    "source": "斯坦福 CS224R",
+    "label": "智能体能看到多少环境信息",
+    "lecture": 1
+  },
+  "2.6": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1404s",
+    "time": "23:24",
+    "source": "斯坦福 CS224R",
+    "label": "机械臂的关节指令与聊天机器人的回复",
+    "lecture": 1
+  },
+  "2.7": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2026s",
+    "time": "33:46",
+    "source": "斯坦福 CS224R",
+    "label": "一步步采样生成轨迹",
+    "lecture": 1
+  },
+  "2.9": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=917s",
+    "time": "15:17",
+    "source": "斯坦福 CS224R",
+    "label": "用状态、动作、转移和奖励建立决策模型",
+    "lecture": 1
+  },
+  "2.10": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=917s",
+    "time": "15:17",
+    "source": "斯坦福 CS224R",
+    "label": "状态与观测有什么区别",
+    "lecture": 1
+  },
+  "2.11": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1213s",
+    "time": "20:13",
+    "source": "斯坦福 CS224R",
+    "label": "预测下一步需要哪些历史信息",
+    "lecture": 1
+  },
+  "2.12": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1213s",
+    "time": "20:13",
+    "source": "斯坦福 CS224R",
+    "label": "给定状态与动作后的转移分布",
+    "lecture": 1
+  },
+  "2.13": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=3123s",
+    "time": "52:03",
+    "source": "斯坦福 CS224R",
+    "label": "折扣因子怎样改变远期奖励的权重",
+    "lecture": 4
+  },
+  "2.15": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=1404s",
+    "time": "23:24",
+    "source": "斯坦福 CS224R",
+    "label": "同一任务下如何为状态和动作打分",
+    "lecture": 1
+  },
+  "2.16": {
+    "url": "https://www.youtube.com/watch?v=E3f2Camj0Is&t=785s",
+    "time": "13:05",
+    "source": "斯坦福 CS234",
+    "label": "给马尔可夫过程加入奖励",
+    "lecture": 2
+  },
+  "2.18": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2829s",
+    "time": "47:09",
+    "source": "斯坦福 CS224R",
+    "label": "从指定状态出发的期望回报",
+    "lecture": 1
+  },
+  "2.19": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=262s",
+    "time": "04:22",
+    "source": "斯坦福 CS224R",
+    "label": "先固定一个动作，价值怎样改变",
+    "lecture": 4
+  },
+  "2.20": {
+    "url": "https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1257s",
+    "time": "20:57",
+    "source": "斯坦福 CS224R",
+    "label": "从贝尔曼方程到最优性方程",
+    "lecture": 6
+  },
+  "2.21": {
+    "url": "https://www.youtube.com/watch?v=dRIhrn8cc9w&t=212s",
+    "time": "03:32",
+    "source": "斯坦福 CS234",
+    "label": "用动态规划评估策略",
+    "lecture": 3
+  },
+  "2.22": {
+    "url": "https://www.youtube.com/watch?v=gHdsUUGcBC0&t=1400s",
+    "time": "23:20",
+    "source": "斯坦福 CS234",
+    "label": "反复评估并改进策略",
+    "lecture": 2
+  },
+  "2.23": {
+    "url": "https://www.youtube.com/watch?v=gHdsUUGcBC0&t=2217s",
+    "time": "36:57",
+    "source": "斯坦福 CS234",
+    "label": "用价值迭代求最优策略",
+    "lecture": 2
+  },
+  "2.24": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2312s",
+    "time": "38:32",
+    "source": "斯坦福 CS224R",
+    "label": "为什么强化学习优化期望累积奖励",
+    "lecture": 1
+  },
+  "2.25": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=2023s",
+    "time": "33:43",
+    "source": "斯坦福 CS224R",
+    "label": "用多条轨迹的实际回报估计价值",
+    "lecture": 4
+  },
+  "2.26": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=1879s",
+    "time": "31:19",
+    "source": "斯坦福 CS224R",
+    "label": "用下一状态估值构造时序差分目标",
+    "lecture": 4
+  },
+  "2.27": {
+    "url": "https://www.youtube.com/watch?v=KCAOXd4IO9o&t=183s",
+    "time": "03:03",
+    "source": "斯坦福 CS224R",
+    "label": "采集新轨迹、更新策略、再去交互",
+    "lecture": 3
+  },
+  "2.28": {
+    "url": "https://www.youtube.com/watch?v=lRDaXnPIzks&t=461s",
+    "time": "07:41",
+    "source": "斯坦福 CS224R",
+    "label": "如何从已有数据中学习策略",
+    "lecture": 7
+  },
+  "2.29": {
+    "url": "https://www.youtube.com/watch?v=PvqyGnOirgA&t=289s",
+    "time": "04:49",
+    "source": "斯坦福 CS224R",
+    "label": "学会预测动作后果，再用模型做决策",
+    "lecture": 11
+  },
+  "2.31": {
+    "url": "https://www.youtube.com/watch?v=4tlSKdi8teU&t=341s",
+    "time": "05:41",
+    "source": "斯坦福 CS224R",
+    "label": "为什么要尝试还不熟悉的动作",
+    "lecture": 14
+  },
+  "2.32": {
+    "url": "https://www.youtube.com/watch?v=4tlSKdi8teU&t=633s",
+    "time": "10:33",
+    "source": "斯坦福 CS224R",
+    "label": "多臂老虎机中如何利用已有估计",
+    "lecture": 14
+  },
+  "2.33": {
+    "url": "https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1008s",
+    "time": "16:48",
+    "source": "斯坦福 CS224R",
+    "label": "Q 学习怎样利用下一状态的最大估值",
+    "lecture": 6
+  },
+  "2.34": {
+    "url": "https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2030s",
+    "time": "33:50",
+    "source": "斯坦福 CS224R",
+    "label": "从回放池中反复抽取转移样本",
+    "lecture": 6
+  },
+  "2.36": {
+    "url": "https://www.youtube.com/watch?v=-7kv6jf0isQ&t=1798s",
+    "time": "29:58",
+    "source": "斯坦福 CS224R",
+    "label": "ε 贪心如何兼顾探索和利用",
+    "lecture": 6
+  },
+  "2.38": {
+    "url": "https://www.youtube.com/watch?v=-7kv6jf0isQ&t=2452s",
+    "time": "40:52",
+    "source": "斯坦福 CS224R",
+    "label": "为什么暂时冻结目标网络",
+    "lecture": 6
+  },
+  "2.39": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=202s",
+    "time": "03:22",
+    "source": "斯坦福 CS224R",
+    "label": "用价值估计指导策略学习",
+    "lecture": 4
+  },
+  "2.40": {
+    "url": "https://www.youtube.com/watch?v=KCAOXd4IO9o&t=786s",
+    "time": "13:06",
+    "source": "斯坦福 CS224R",
+    "label": "策略梯度公式中的动作概率与回报",
+    "lecture": 3
+  },
+  "2.41": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=1103s",
+    "time": "18:23",
+    "source": "斯坦福 CS224R",
+    "label": "动作表现比当前状态的平均水平好多少",
+    "lecture": 4
+  },
+  "2.42": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=724s",
+    "time": "12:04",
+    "source": "斯坦福 CS224R",
+    "label": "演员怎样选择动作并更新策略",
+    "lecture": 4
+  },
+  "2.43": {
+    "url": "https://www.youtube.com/watch?v=oejFZShW9hU&t=1551s",
+    "time": "25:51",
+    "source": "斯坦福 CS224R",
+    "label": "评论家怎样拟合状态价值",
+    "lecture": 4
+  },
+  "2.44": {
+    "url": "https://www.youtube.com/watch?v=EvHRQhMX7_w&t=2517s",
+    "time": "41:57",
+    "source": "斯坦福 CS224R",
+    "label": "为什么同一状态下也要随机选动作",
+    "lecture": 1
+  },
+  "2.45": {
+    "url": "https://www.youtube.com/watch?v=KCAOXd4IO9o&t=926s",
+    "time": "15:26",
+    "source": "斯坦福 CS224R",
+    "label": "用采样轨迹实现 REINFORCE",
+    "lecture": 3
+  },
+  "2.46": {
+    "url": "https://www.youtube.com/watch?v=KCAOXd4IO9o&t=2243s",
+    "time": "37:23",
+    "source": "斯坦福 CS224R",
+    "label": "减去基线怎样减小梯度估计的波动",
+    "lecture": 3
+  },
+  "2.47": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=366s",
+    "time": "06:06",
+    "source": "斯坦福 CS224R",
+    "label": "PPO 为什么要重复利用一批样本",
+    "lecture": 5
+  },
+  "2.48": {
+    "url": "https://www.youtube.com/watch?v=KCAOXd4IO9o&t=3252s",
+    "time": "54:12",
+    "source": "斯坦福 CS224R",
+    "label": "同一策略负责采样与学习",
+    "lecture": 3
+  },
+  "2.49": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=1566s",
+    "time": "26:06",
+    "source": "斯坦福 CS224R",
+    "label": "新旧策略的动作概率比如何进入目标",
+    "lecture": 5
+  },
+  "2.50": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=1894s",
+    "time": "31:34",
+    "source": "斯坦福 CS224R",
+    "label": "比较截断前后的目标并取较小值",
+    "lecture": 5
+  },
+  "2.51": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=2528s",
+    "time": "42:08",
+    "source": "斯坦福 CS224R",
+    "label": "采样时的策略怎样用在后续多轮更新中",
+    "lecture": 5
+  },
+  "2.52": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=2356s",
+    "time": "39:16",
+    "source": "斯坦福 CS224R",
+    "label": "将不同步数的优势估计加权组合",
+    "lecture": 5
+  },
+  "2.53": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=2585s",
+    "time": "43:05",
+    "source": "斯坦福 CS224R",
+    "label": "区分采样总量、训练轮次与小批量大小",
+    "lecture": 5
+  },
+  "2.54": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=3874s",
+    "time": "64:34",
+    "source": "斯坦福 CS224R",
+    "label": "SAC 如何复用过去的交互数据",
+    "lecture": 5
+  },
+  "2.55": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=2802s",
+    "time": "46:42",
+    "source": "斯坦福 CS224R",
+    "label": "学习时怎样使用其他策略采集的数据",
+    "lecture": 5
+  },
+  "2.56": {
+    "url": "https://www.youtube.com/watch?v=cRGKc-nAWho&t=2862s",
+    "time": "47:42",
+    "source": "斯坦福 CS224R",
+    "label": "经验如何存入回放池并重新抽样",
+    "lecture": 5
+  },
+  "2.61": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4062s",
+    "time": "67:42",
+    "source": "斯坦福 CME295",
+    "label": "GRPO 为什么可以省去价值网络",
+    "lecture": 4
+  },
+  "2.62": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4103s",
+    "time": "68:23",
+    "source": "斯坦福 CME295",
+    "label": "同一提示下采样多个回答",
+    "lecture": 4
+  },
+  "2.63": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4124s",
+    "time": "68:44",
+    "source": "斯坦福 CME295",
+    "label": "把每个回答的得分与组内平均水平比较",
+    "lecture": 4
+  },
+  "2.64": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4261s",
+    "time": "71:01",
+    "source": "斯坦福 CME295",
+    "label": "用 KL 惩罚限制对参考模型的偏离",
+    "lecture": 4
+  },
+  "2.65": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4573s",
+    "time": "76:13",
+    "source": "斯坦福 CME295",
+    "label": "整条回答的优势如何用于各个词元",
+    "lecture": 4
+  },
+  "2.66": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4237s",
+    "time": "70:37",
+    "source": "斯坦福 CME295",
+    "label": "组内得分减均值、除以标准差",
+    "lecture": 4
+  },
+  "2.67": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=4414s",
+    "time": "73:34",
+    "source": "斯坦福 CME295",
+    "label": "辨认训练期间保持固定的参考模型",
+    "lecture": 4
+  },
+  "2.69": {
+    "url": "https://www.youtube.com/watch?v=PvqyGnOirgA&t=1205s",
+    "time": "20:05",
+    "source": "斯坦福 CS224R",
+    "label": "通过可微的动力学模型优化动作",
+    "lecture": 11
+  },
+  "2.70": {
+    "url": "https://www.youtube.com/watch?v=qNdsI_4AQJw&t=391s",
+    "time": "06:31",
+    "source": "斯坦福 CS224R",
+    "label": "从真实状态出发推演多步轨迹",
+    "lecture": 12
+  },
+  "2.72": {
+    "url": "https://www.youtube.com/watch?v=PvqyGnOirgA&t=1205s",
+    "time": "20:05",
+    "source": "斯坦福 CS224R",
+    "label": "从预测回报反向求出动作梯度",
+    "lecture": 11
+  },
+  "3.1": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=3318s",
+    "time": "55:18",
+    "source": "斯坦福 CME295",
+    "label": "词元之间如何建立直接联系",
+    "lecture": 1
+  },
+  "3.2": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=3607s",
+    "time": "60:07",
+    "source": "斯坦福 CME295",
+    "label": "查询向量要找什么",
+    "lecture": 1
+  },
+  "3.3": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=3645s",
+    "time": "60:45",
+    "source": "斯坦福 CME295",
+    "label": "查询怎样匹配各位置的键",
+    "lecture": 1
+  },
+  "3.4": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=3660s",
+    "time": "61:00",
+    "source": "斯坦福 CME295",
+    "label": "对值向量加权求和",
+    "lecture": 1
+  },
+  "3.5": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=5430s",
+    "time": "90:30",
+    "source": "斯坦福 CME295",
+    "label": "同一序列如何生成查询、键和值",
+    "lecture": 1
+  },
+  "3.6": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=5700s",
+    "time": "95:00",
+    "source": "斯坦福 CME295",
+    "label": "为何要缩放查询与键的点积",
+    "lecture": 1
+  },
+  "3.7": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=5890s",
+    "time": "98:10",
+    "source": "斯坦福 CME295",
+    "label": "解码器如何读取编码器输出",
+    "lecture": 1
+  },
+  "3.8": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=4175s",
+    "time": "69:35",
+    "source": "斯坦福 CME295",
+    "label": "编码器和解码器的整体结构",
+    "lecture": 1
+  },
+  "3.9": {
+    "url": "https://www.youtube.com/watch?v=GaIeu3npx04&t=2736s",
+    "time": "45:36",
+    "source": "斯坦福 CME295",
+    "label": "如何让模型识别词元顺序",
+    "lecture": 2
+  },
+  "3.10": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=5072s",
+    "time": "84:32",
+    "source": "斯坦福 CME295",
+    "label": "不同的注意力头学习不同的投影",
+    "lecture": 1
+  },
+  "3.11": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=5873s",
+    "time": "97:53",
+    "source": "斯坦福 CME295",
+    "label": "如何限制每个词元的可见范围",
+    "lecture": 1
+  },
+  "3.12": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=4658s",
+    "time": "77:38",
+    "source": "斯坦福 CME295",
+    "label": "线性变换与非线性激活",
+    "lecture": 1
+  },
+  "3.13": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=4941s",
+    "time": "82:21",
+    "source": "斯坦福 CME295",
+    "label": "让输入特征直接传到后层",
+    "lecture": 1
+  },
+  "3.14": {
+    "url": "https://www.youtube.com/watch?v=GaIeu3npx04&t=4781s",
+    "time": "79:41",
+    "source": "斯坦福 CME295",
+    "label": "层归一化与均方根归一化",
+    "lecture": 2
+  },
+  "3.15": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=1073s",
+    "time": "17:53",
+    "source": "斯坦福 CME295",
+    "label": "一句话可以切成哪些词元",
+    "lecture": 1
+  },
+  "3.16": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=1663s",
+    "time": "27:43",
+    "source": "斯坦福 CME295",
+    "label": "子词分词器与字节对编码",
+    "lecture": 1
+  },
+  "3.17": {
+    "url": "https://www.youtube.com/watch?v=GaIeu3npx04&t=4869s",
+    "time": "81:09",
+    "source": "斯坦福 CME295",
+    "label": "根据上文预测下一词元",
+    "lecture": 2
+  },
+  "3.18": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=4883s",
+    "time": "81:23",
+    "source": "斯坦福 CME295",
+    "label": "把生成的词元接回输入",
+    "lecture": 1
+  },
+  "3.19": {
+    "url": "https://www.youtube.com/watch?v=114i2Kz-LZA&t=5693s",
+    "time": "94:53",
+    "source": "斯坦福 CME295",
+    "label": "把分数归一化为概率分布",
+    "lecture": 1
+  },
+  "3.20": {
+    "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s&t=708s",
+    "time": "11:48",
+    "source": "斯坦福 CME295",
+    "label": "把序列概率拆成条件概率的乘积",
+    "lecture": 3
+  },
+  "3.21": {
+    "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s&t=633s",
+    "time": "10:33",
+    "source": "斯坦福 CME295",
+    "label": "从最大似然推导交叉熵损失",
+    "lecture": 3
+  },
+  "3.22": {
+    "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s&t=216s",
+    "time": "03:36",
+    "source": "斯坦福 CME295",
+    "label": "从大规模语料中学习通用能力",
+    "lecture": 3
+  },
+  "3.23": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=143s",
+    "time": "02:23",
+    "source": "斯坦福 CME295",
+    "label": "预训练之后的指令微调与偏好优化",
+    "lecture": 4
+  },
+  "3.24": {
+    "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s&t=1907s",
+    "time": "31:47",
+    "source": "斯坦福 CME295",
+    "label": "用指令与示范回答训练模型",
+    "lecture": 3
+  },
+  "3.25": {
+    "url": "https://www.youtube.com/watch?v=S3bCDcJhz4s&t=2797s",
+    "time": "46:37",
+    "source": "斯坦福 CME295",
+    "label": "从人对候选回答的偏好中学习",
+    "lecture": 3
+  },
+  "3.26": {
+    "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4&t=459s",
+    "time": "07:39",
+    "source": "斯坦福 CME295",
+    "label": "把语言模型看成策略并引入奖励",
+    "lecture": 4
+  },
+  "3.27": {
+    "url": "https://www.youtube.com/watch?v=rkByitBwAQo&t=1325s",
+    "time": "22:05",
+    "source": "斯坦福 CME295",
+    "label": "图像扩散与逐步去噪",
+    "lecture": 8
+  },
+  "3.28": {
+    "url": "https://www.youtube.com/watch?v=rkByitBwAQo&t=1439s",
+    "time": "23:59",
+    "source": "斯坦福 CME295",
+    "label": "从干净图像逐步加入高斯噪声",
+    "lecture": 8
+  },
+  "3.29": {
+    "url": "https://www.youtube.com/watch?v=rkByitBwAQo&t=1518s",
+    "time": "25:18",
+    "source": "斯坦福 CME295",
+    "label": "用损失函数训练模型预测噪声",
+    "lecture": 8
+  },
+  "3.30": {
+    "url": "https://www.youtube.com/watch?v=rkByitBwAQo&t=751s",
+    "time": "12:31",
+    "source": "斯坦福 CME295",
+    "label": "从随机噪声逐步得到清晰的图像",
+    "lecture": 8
+  },
+  "3.33": {
+    "url": "https://www.youtube.com/watch?v=gx4J9WvG1cY&t=2756s",
+    "time": "45:56",
+    "source": "斯坦福 CME295",
+    "label": "图像词元与交叉注意力两种接入方式",
+    "lecture": 9
+  }
+}

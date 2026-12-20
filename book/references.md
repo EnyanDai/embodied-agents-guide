@@ -1,6 +1,6 @@
 # 参考资料
 
-按编号、关键词或资料类型查找。录像附有讲次或时间点。部分慕课需登录选课，英文录像可能受网络限制。公开讲义的页码按 PDF 顺序，AIAA5032 课件按原页页码。
+按作者、关键词或资料类型查找。录像附有讲次或时间点。部分慕课需登录选课，英文录像可能受网络限制。讲义和论文按 PDF 文件顺序计页，封面为第 1 页。
 
 <a name="r01"></a>
 
@@ -166,9 +166,9 @@ Stanford University · 2026 春季\
 Stanford University · 2025 春季\
 Lecture 1 · 1:18:59 · 分词部分
 
-从 1:00:32 开始看分词器。把字、词和模型词元区分开。
+先看 1:00:47–1:02:25，分清词元、编号和分词器。再看 1:16:13–1:17:08，追踪字节对编码如何按顺序合并片段，并检查解码结果。
 
-[1:00:32 分词器如何工作](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&t=3632s)
+[1:00:32 分词部分导入](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&t=3632s) · [1:00:47 从文本到整数](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&t=3647s) · [1:01:07 编码与解码](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&t=3667s) · [1:02:03 空格也是词元的一部分](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&t=3723s) · [1:16:13 字节对编码演示](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&t=4573s)
 
 <a name="r19"></a>
 
@@ -285,7 +285,7 @@ University of California, Berkeley · 在线教材\
 ## 31 · 论文 · [The Prompt Report: A systematic survey of prompt engineering techniques](https://arxiv.org/pdf/2406.06608#page=5)
 
 Schulhoff, S., Ilie, M., Balepur, N., et al. (2024) · arXiv:2406.06608\
-§1.2.1 · 预印本
+§1.1、图 1.2、§1.2.1 · 预印本
 
 对照提示的组成，把用户目标、输入数据、示例和输出约束分开。
 
@@ -314,7 +314,7 @@ Yao, S., Zhao, J., Yu, D., et al. (2023) · International Conference on Learning
 ## 34 · 论文 · [Toolformer: Language models can teach themselves to use tools](https://arxiv.org/pdf/2302.04761#page=5)
 
 Schick, T., Dwivedi-Yu, J., Dessì, R., et al. (2023) · Advances in Neural Information Processing Systems, 36\
-表 1
+图 1、表 1
 
 分别标出模型写出的调用参数与工具返回的结果。
 
@@ -341,7 +341,7 @@ Ahn, M., Brohan, A., Brown, N., et al. (2022) · Proceedings of the Conference o
 ## 37 · 论文 · [Inner Monologue: Embodied reasoning through planning with language models](https://arxiv.org/pdf/2207.05608#page=7)
 
 Huang, W., Xia, F., Xiao, T., et al. (2022) · Proceedings of the Conference on Robot Learning\
-图 1、图 2、表 3
+图 1、图 2、表 3、表 6
 
 限定到表 3 的移动操作两行，检查干扰条件和由人提供的信息。
 
@@ -352,7 +352,7 @@ Huang, W., Xia, F., Xiao, T., et al. (2022) · Proceedings of the Conference on 
 UC Berkeley · RDI\
 2025 秋季 · 评测与项目设计 · 1:34:22
 
-先看评测类型与案例。课程项目说明可留到第 8 周。配合 [51](#r51) 的评测讲义，分别定义整项任务的完成率、调用开销和失败类型。
+先看评测类型与案例。课程项目说明可留到第 8 周。配合 [伯克利 CS294-196](#r51) 的评测讲义，分别定义整项任务的完成率、调用开销和失败类型。
 
 <a name="r39"></a>
 
@@ -797,7 +797,7 @@ UC Berkeley · Chi Wang · 2024 秋季\
 ## 85 · 讲义 · [CS294-196 · Agentic AI Frameworks & AutoGen](https://rdi.berkeley.edu/llm-agents-mooc/slides/autogen.pdf#page=13)
 
 UC Berkeley · 2024 秋季\
-第 13–15、20–21 页
+第 13–15、20–24 页
 
 看模型、工具和人如何通过消息协作。第 20 页先定义参与者，再组织对话。
 
@@ -805,10 +805,10 @@ UC Berkeley · 2024 秋季\
 
 ## 86 · 论文 · [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/pdf/2308.08155#page=4)
 
-Wu 等 · 2023\
-第 4 页图 2，§2
+Wu, Q., Bansal, G., Zhang, J., et al. (2023) · arXiv:2308.08155v2，会议版发表于 COLM 2024\
+第 4 页图 2，第 24–25 页图 9–10、表 3，附录 D，应用 A3
 
-看可对话智能体、消息和工具的关系。原论文用于理解设计，代码接口以使用的版本为准。
+对照角色分工和执行记录。助手究竟在第几步看到了碗，又在第几步把碗拿在手里？比较表 3 中两种方案的平均成功率。
 
 <a name="r87"></a>
 
@@ -897,7 +897,7 @@ Stanford University · 2025 春季\
 
 先看回放池怎样复用旧样本，再看熵如何加入目标。最后两分钟的对照能帮助区分 PPO 和 SAC。
 
-[47:42 经验回放](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2862s) · [58:53 最大熵目标](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3533s) · [1:04:34 SAC](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3874s) · [1:05:52 比较 SAC 和 PPO](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3952s)
+[47:42 经验回放](https://www.youtube.com/watch?v=cRGKc-nAWho&t=2862s) · [58:53 估计 SAC 的 Q 目标](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3533s) · [1:04:34 SAC](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3874s) · [1:05:52 比较 SAC 和 PPO](https://www.youtube.com/watch?v=cRGKc-nAWho&t=3952s)
 
 <a name="r96"></a>
 
@@ -987,7 +987,7 @@ Stanford University · 2026 秋季\
 ## 105 · 论文 · [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/pdf/2305.16291#page=4)
 
 Wang 等 · 2023\
-第 4 页，技能库
+第 2 页图 2、第 4 页图 4
 
 留意新代码怎样经反馈验证，再以技能的形式供以后的任务检索。
 
@@ -996,7 +996,7 @@ Wang 等 · 2023\
 ## 106 · 论文 · [Language Models are Few-Shot Learners](https://arxiv.org/pdf/2005.14165#page=4)
 
 Brown 等 · NeurIPS 2020\
-第 4 页图 1.2，第 6–7 页图 2.1
+第 3 页图 1.1、第 4 页图 1.2、第 6–7 页图 2.1
 
 比较同一个模型在提示里收到零个、一个和多个例子时的表现。留意变的是输入示例，模型参数保持不变。
 
@@ -1028,3 +1028,255 @@ Aston Zhang 等 · 中文在线版\
 第 3 章，softmax 运算、损失函数与信息论基础
 
 给两个候选词元各一个分数，先把分数变成概率，再看正确词元的概率怎样影响交叉熵。
+
+<a name="r110"></a>
+
+## 110 · 课程课件 · [Agents and Search](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-04.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 4 周 · 完整 PDF，共 78 页
+
+从送货机器人的传感器、行动和任务目标入手，再看同一条路况信息如何改变下一步选择。
+
+<a name="r111"></a>
+
+## 111 · 课程课件 · [Markov Decision Processes](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-05.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 5 周 · 完整 PDF，共 72 页
+
+先读格子世界的状态转移，再读奖励如何改变路径。固定策略和寻找最优策略时，贝尔曼方程的写法有何不同？
+
+<a name="r112"></a>
+
+## 112 · 课程课件 · [Reinforcement Learning](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-06.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 6 周 · 完整 PDF，共 161 页
+
+用一组连续的训练轨迹比较蒙特卡洛与时序差分，再看 Q 学习、演员–评论家、PPO 和 GRPO 各自怎样改进决策。
+
+<a name="r113"></a>
+
+## 113 · 课程课件 · [Machine Learning Foundations](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-07.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 7 周 · 完整 PDF，共 96 页
+
+以回归为例，沿损失曲面读懂梯度、学习率和批大小，再回到策略更新。
+
+<a name="r114"></a>
+
+## 114 · 课程课件 · [Classical ML and MLP](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-08.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 8 周 · 完整 PDF，共 72 页
+
+追踪多层感知机的输入、隐藏层和输出。最后一段把分数变成概率，并说明怎样给预测误差打分。
+
+<a name="r115"></a>
+
+## 115 · 课程课件 · [Deep Learning](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-09.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 9 周 · 完整 PDF，共 144 页
+
+跟着计算图手算一次前向传播和反向传播。再看优化器如何用一批样本更新权重。
+
+<a name="r116"></a>
+
+## 116 · 课程课件 · [Attention and Transformers](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-10.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 10 周 · 完整 PDF，共 120 页
+
+先看图像描述中注意力的变化，再把查询、键、值和矩阵运算对应起来，最后读完整的 Transformer 模块。
+
+<a name="r117"></a>
+
+## 117 · 课程课件 · [Generative Models](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-11.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 11 周 · 完整 PDF，共 165 页
+
+对照图像与文本的生成顺序。扩散部分分别给出了训练去噪器和采样的过程。
+
+<a name="r118"></a>
+
+## 118 · 课程课件 · [Large Language Models and AI Safety](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/week-12.pdf)
+
+戴恩炎 · 香港科技大学（广州）\
+AIAA5032 · 第 12 周 · 完整 PDF，共 121 页
+
+从条件概率、提示与上下文学习，读到视觉语言动作模型。末尾的机器人案例可与第一章的抓取录像对照。
+
+<a name="r119"></a>
+
+## 119 · 课程课件 · [From Tool Use to Skills](https://enyandai.github.io/embodied-agents-guide/media/aiaa5032/tool-use-to-skills.pdf)
+
+课程补充讲义\
+工具调用与技能 · 完整 PDF，共 23 页
+
+以 Claude Code 为例，逐步跟踪模型提出请求、宿主执行、返回结果的过程，再看怎样加载一项技能。
+
+<a name="r120"></a>
+
+## 120 · 实践文档 · [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop)
+
+Anthropic · Claude Code Docs\
+The agentic loop · Models · Tools
+
+沿着一次程序修复，区分模型选择的操作、工具真正做的事和测试提供的证据。
+
+<a name="r121"></a>
+
+## 121 · 实践文档 · [Extend Claude with skills](https://code.claude.com/docs/en/skills)
+
+Anthropic · Claude Code Docs\
+技能说明、调用方式及配套脚本
+
+了解如何把反复使用的说明和脚本放在一起，按任务需要加载。
+
+<a name="r122"></a>
+
+## 122 · 论文 · [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/pdf/2201.11903#page=1)
+
+Wei 等 · NeurIPS 2022\
+第 1–3 页，图 1 与方法介绍
+
+比较两种提示示例，留意在给出答案之前增加了哪些可核查的中间步骤。
+
+<a name="r123"></a>
+
+## 123 · 论文 · [Language Models Don’t Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting](https://arxiv.org/pdf/2305.04388#page=1)
+
+Turpin 等 · NeurIPS 2023\
+第 1–4 页，动机与实验设计
+
+对比模型给出的解释与真正影响输出的因素，理解为何还需要外部证据。
+<a name="r124"></a>
+
+## 124 · 实践文档 · [Codex Cloud](https://developers.openai.com/codex/cloud/)
+
+OpenAI · ChatGPT Learn\
+Run coding tasks in the cloud
+
+阅读云端任务的工作区、代码变更和测试结果。对照本地调试，找出哪些证据必须由工具运行后提供。
+
+<a name="r125"></a>
+
+## 125 · 实践文档 · [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/)
+
+OpenAI · Engineering\
+2026 年 1 月 · Agent loop 与工具调用
+
+跟踪一条请求怎样从用户到达模型，程序如何执行工具，并把结果送回模型。对照运行框架与模型各自承担的职责。
+
+<a name="r126"></a>
+
+## 126 · 论文 · [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/pdf/2303.11366#page=4)
+
+Shinn 等 · NeurIPS 2023\
+第 3–5 页，第 4 页图 2、算法 1
+
+沿着一次失败的记录，找出谁评价结果、谁把评价写成经验、下一轮从哪里读回这段经验。
+
+<a name="r127"></a>
+
+## 127 · 论文 · [An LLM Compiler for Parallel Function Calling](https://arxiv.org/pdf/2312.04511#page=4)
+
+Kim 等 · ICML 2024\
+第 4–5 页，§3.1–3.4，图 2
+
+对照两次独立查询和依赖它们的计算，找出规划器、任务调度模块与执行器各自负责的步骤。再看中间结果何时会触发重新规划。
+
+
+<a name="r128"></a>
+
+## 128 · 讲义 · [CS336 · Building a Transformer LM](https://cdn.jsdelivr.net/gh/stanford-cs336/assignment1-basics@spring2025/cs336_spring2025_assignment1_basics.pdf#page=11)
+
+Stanford University · CS336 课程组 · 2025 春季\
+作业 1 配套讲义 v1.0.6 · 第 5–8、10–11 页，§2.3–2.4、§2.6
+
+先看第 11 页的小词表，把 the cat ate 的六个编号逐一译回片段。若不清楚哪些字母会合并，回到第 6–8 页看字节对编码的规则。
+
+<a name="r129"></a>
+
+## 129 · 论文 · [Training language models to follow instructions with human feedback](https://arxiv.org/pdf/2203.02155#page=3)
+
+Ouyang, L., Wu, J., Jiang, X., et al. (2022) · Advances in Neural Information Processing Systems, 35\
+第 3 页图 2、第 6 页 §3.1、第 8–9 页 §3.5
+
+沿图 2 分别找出示范回答、人工排序和模型自己生成的回答。看清哪一步训练奖励模型，哪一步更新回答问题的策略。
+
+<a name="r130"></a>
+
+## 130 · 讲义 · [CS336 · Alignment and Reasoning RL](https://cdn.jsdelivr.net/gh/stanford-cs336/assignment5-alignment@spring2025/cs336_spring2025_assignment5_alignment.pdf#page=7)
+
+Stanford University · CS336 课程组 · 2025 春季\
+作业 5 配套讲义 v1.0.2 · 第 7–9 页算法 1、第 20–21 页算法 3
+
+先在算法 1 中找出示范答案和交叉熵，再到算法 3 中找采样、评分和策略更新。两段程序都训练模型，答案的来源和计算损失的依据各是什么？
+
+<a name="r131"></a>
+
+## 131 · 论文 · [Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/pdf/2103.00020#page=2)
+
+Radford, A., Kim, J. W., Hallacy, C., et al. (2021) · ICML\
+第 2 页图 1，第 3–4 页 §2.3
+
+从 CLIP 图中的一批图文对出发，观察对角线上的匹配关系。再看右边如何把类别名称改写成文本提示，用同一套相似度对图像分类。
+
+<a name="r132"></a>
+
+## 132 · 论文 · [Visual Instruction Tuning](https://arxiv.org/pdf/2304.08485#page=4)
+
+Liu, H., Li, C., Wu, Q., & Lee, Y. J. (2023) · NeurIPS\
+第 4 页图 1，§4
+
+顺着 LLaVA 的图像输入看，视觉特征如何经过投影进入语言模型。比较这条通路与用户指令的文本通路。
+
+<a name="r133"></a>
+
+## 133 · 论文 · [Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in GPT-4V](https://arxiv.org/pdf/2310.11441#page=1)
+
+Yang, J., Zhang, H., Li, F., Zou, X., Li, C., & Gao, J. · arXiv:2310.11441\
+第 1 页图 1，第 3–5 页图 2–5
+
+图上的编号让模型可以指明它说的是哪个区域。观察编号与图像区域的对应关系，想一想怎样从二维区域得到机械臂坐标系中的目标位置。
+
+<a name="r134"></a>
+
+## 134 · 论文 · [ABot-AgentOS: A General Robotic Agent OS with Lifelong Multi-modal Memory](https://arxiv.org/pdf/2607.10350v3#page=6)
+
+AMAP CV Lab, Alibaba Group (2026) · arXiv:2607.10350v3，预印本\
+第 6–7 页图 1–2，第 9 页图 3，第 12 页图 4，第 15 页图 5
+
+先在图 1 找到技能库、运行框架和记忆系统。在图 2 追踪验证失败后信息如何返回模型。在图 3 和图 4 对照保存记录与调用证据的区别。图 5 展示仿真评测场景。
+
+<a name="r135"></a>
+
+## 135 · 论文 · [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/pdf/2304.03442#page=8)
+
+Park, J. S., O’Brien, J., Cai, C. J., et al. (2023) · UIST\
+第 8–10 页 §4，图 5–6
+
+对照记忆流与检索出的记录。找出新近程度、重要性和相关性各自在什么时候影响选择，观察选中的记录如何参与计划和反思。
+
+<a name="r136"></a>
+
+## 136 · 论文 · [Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks](https://arxiv.org/pdf/2411.04468#page=5)
+
+Fourney, A., Bansal, G., Mozannar, H., et al. (2024) · Microsoft Research\
+第 5–7 页图 2 与 §4
+
+先分别读任务账本和进度账本的字段，再顺着实线与虚线找出何时委派下一项操作、何时返回外循环修订计划。
+
+<a name="r137"></a>
+
+## 137 · 论文 · [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/pdf/2005.11401#page=2)
+
+Lewis 等 · NeurIPS 2020\
+第 2 页图 1，第 2–4 页方法
+
+看图中的检索器怎样选取候选文段，再看生成器如何利用这些文段。对照斯坦福 CS329Z 的检索增强生成讲义第 14–21 页。

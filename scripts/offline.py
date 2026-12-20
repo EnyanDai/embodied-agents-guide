@@ -26,6 +26,9 @@ def page(source):
     text = source.read_text("utf-8")
     text = re.sub(r'<a class="offline-book".+?</a>', "", text)
     text = re.sub(r'href="([^"]+)"', local_link, text)
+    # Old shared chapter addresses must also redirect without an HTTP server.
+    text = re.sub(r'content="0;url=([^"]+)"', lambda m: local_link(m).replace(
+        'href="', 'content="0;url='), text)
     text = text.replace('<script type="module" src=', '<script defer src=')
     return text
 

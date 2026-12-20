@@ -1,86 +1,92 @@
 # 十二周学习计划
 
-前两周认识智能体，第 3–7 周并行读两章基础，每周合计约 4–6 小时。第 8 周起集中做一个项目。按知识点查阅时，用[必懂概念清单](./concepts.md)。
+前 3 周学会使用智能体，第 4–7 周并行学习强化学习和大模型，第 8–12 周完成一个具身智能体项目。每周约 4–6 小时。先读概念和案例，遇到难点再查对应的讲义、课件或视频。
 
 <!-- calendar -->
 [选择起始日，生成可分享的日期表](https://enyandai.github.io/embodied-agents-guide/guide/schedule/#calendar)
 
-| 周次 | 强化学习基础 | 生成式模型基础 |
-| --- | --- | --- |
-| 3 | [强化学习智能体](../rl/return.md)与 [MDP](../rl/mdp.md) | [注意力](../generative/attention.md) |
-| 4 | [价值函数](../rl/planning.md)、[经验](../rl/learning.md)与 [Q 学习](../rl/decisions.md) | [Transformer](../generative/transformer.md) |
-| 5 | [Actor–Critic](../rl/control.md) 与 [PPO](../rl/ppo.md) | [自回归](../generative/language.md) |
-| 6 | [SAC](../rl/sac.md) 与经验回放 | [扩散模型](../generative/diffusion.md) |
-| 7 | [GRPO](../rl/grpo.md) 与[算法对照](../rl/reading.md) | [OpenVLA](../generative/vla.md) 与 [Diffusion Policy](../generative/policy.md) |
+<a name="week-1"></a>
 
-## 第 1 周　认识智能体
+## 第 1 周　智能体怎样决定下一步？
 
-**约 4 小时**　[智能体](../agents/intro.md) · [提示与上下文](../agents/context.md) · [工具调用](../agents/tools.md)
+[智能体与 AutoGen](../agents/intro.md#concept-1-1)　·　[大模型智能体](../agents/intro.md#concept-1-2)　·　[具身智能体与 SayCan](../agents/intro.md#concept-1-3)
 
-看抓瓶录像，指出目标、观测和动作。在[桌面模拟](../agents/tools.md#tools)中调用一次工具，找出参数和结果。
+第一天，读 AutoGen 的两份执行记录。两组助手都看见了碗，为什么只有一组完成了任务？圈出改变结果的那条消息。再看 SayCan，区分指令要求机器人做的事和它眼下能做到的事。
 
-## 第 2 周　使用智能体系统
+<a name="week-2"></a>
 
-**约 5 小时**　[执行循环](../agents/loop.md) · [技能](../agents/skills.md) · [运行框架](../agents/harness.md)
+## 第 2 周　模型怎样用上新的信息？
 
-看抽屉实验的两次干扰，解释为什么重试步骤不同。再看[调试记录](../agents/coding.md)，找出一次修改和对应的测试结果。[37](../references.md#r37)
+[提示与上下文](../agents/context.md)　·　[检索与记忆](../agents/context.md#concept-1-7)　·　[推理与思维链](../agents/context.md#concept-1-9)　·　[工具、技能与执行循环](../agents/tools.md)
 
-## 第 3 周　哪些信息影响下一步？
+在[桌面模拟](../agents/tools.md#tools)里先定位水瓶，再把它挪走。比较直接抓取和重新定位的结果。指出哪一条观测已经过时，哪一次工具调用给出了新证据。
 
-**约 4 小时**　[强化学习智能体](../rl/return.md) · [MDP](../rl/mdp.md)　｜　[注意力](../generative/attention.md)
+<a name="week-3"></a>
 
-用两只不同颜色的杯子举例。说出状态、观测、动作和奖励。交换杯子的位置，指令没变，图像里要关注的区域呢？
+## 第 3 周　怎样组织一次完整的执行？
 
-## 第 4 周　怎样利用前几步的信息？
+[ReAct](../agents/tools.md#concept-1-15)　·　[编程智能体与运行框架](../agents/tools.md#concept-1-16)　·　[任务规划与多智能体协作](../agents/coordination.md)
 
-**约 5 小时**　[回报与价值](../rl/planning.md) · [从经验学习](../rl/learning.md) · [Q 学习](../rl/decisions.md)　｜　[Transformer](../generative/transformer.md)
+请编程智能体为“水瓶中途移动”补一个测试。检查它读了哪些文件、执行了什么命令、用什么证据判断测试通过。再请同伴只看记录，找出可能漏检的情况。
 
-在[重试算例](../rl/planning.md#retry)中改一次折扣因子。再对照课件中的因果掩码，指出预测下一个词时能用到哪些信息。
+<a name="week-4"></a>
 
-## 第 5 周　怎样改变一个动作的概率？
+## 第 4 周　怎样描述环境，怎样利用观测？
 
-**约 5 小时**　[策略梯度](../rl/control.md) · [PPO](../rl/ppo.md)　｜　[自回归生成](../generative/language.md)
+**强化学习**　从 [SuperMimic 的动作跟踪](../rl/return.md)出发，用 [MDP](../rl/mdp.md) 描述任务。读[回报与价值函数](../rl/planning.md)，再看[怎样从经验估计价值](../rl/learning.md)。
 
-拖动[概率比](../rl/ppo.md#clip)，看正负优势对应的曲线在哪里变平。对照[词元概率](../generative/language.md#softmax)，区分动作概率和新旧策略的概率比。
+**大模型**　读[注意力机制](../generative/attention.md)和 [Transformer](../generative/transformer.md)。给定“拿起蓝杯”，交换两只杯子的位置。指令、观测和应当执行的动作分别发生了什么变化？
 
-## 第 6 周　怎样保留多种选择？
+<a name="week-5"></a>
 
-**约 5 小时**　[SAC](../rl/sac.md)　｜　[扩散模型](../generative/diffusion.md)
+## 第 5 周　怎样改变动作的概率？
 
-用两种抓法解释[熵与探索](../rl/sac.md#entropy)。对照扩散课件，看看同一场景能否从不同噪声起点生成不同路径。
+**强化学习**　从 [Q 学习](../rl/decisions.md)读到[策略梯度与 Actor–Critic](../rl/control.md)。在 [PPO 算例](../rl/ppo.md#clip)中改变概率比，观察优势为正、为负时截断各在哪一侧生效。
 
-## 第 7 周　怎样评价和生成动作？
+**大模型**　跟着[分词器](../generative/language.md#concept-3-16)编码一句话，再看[自回归生成](../generative/language.md)。分清“下一个词元的概率”和“新旧策略给同一动作的概率之比”。
 
-**约 6 小时**　[GRPO](../rl/grpo.md) · [算法对照](../rl/reading.md)　｜　[OpenVLA](../generative/vla.md) · [Diffusion Policy](../generative/policy.md)
+<a name="week-6"></a>
 
-先给同一问题的四个回答打分，解释[组内比较](../rl/grpo.md#group)。再比较取杯与推块的输出。对人形动作跟踪感兴趣，可选读 [SuperMimic](../rl/models.md)。
+## 第 6 周　一个场景可以有几种合理的动作？
 
-## 第 8 周　确定一个研究问题
+**强化学习**　在 [SAC 算例](../rl/sac.md#entropy)里改变温度，比较两种抓法的选择概率。回看 PPO，解释哪种方法能反复利用较早采集的经验。
 
-**约 4 小时**　[比较六个选题](./project.md#topics)
+**大模型**　读[预训练与后训练](../generative/training.md)，弄清示范数据怎样改变模型。再读[扩散模型](../generative/diffusion.md)，追踪一次从噪声到样本的生成过程。
 
-选一个能在五周内验证的猜想。列两种方案、唯一改动和评价指标，留出一批未见过的测试条件。[52](../references.md#r52)
+<a name="week-7"></a>
+
+## 第 7 周　模型怎样学会并执行动作？
+
+**强化学习**　给同一问题的四个回答打分，观察 [GRPO 的组内比较](../rl/grpo.md#group)。再回到 [SuperMimic](../rl/models.md)，解释参考动作和世界模型分别起什么作用。
+
+**大模型**　对照 [VLM 与 OpenVLA](../generative/vla.md) 和 [Diffusion Policy](../generative/policy.md)。用抓杯或推块举例，指出模型看到什么、输出什么、执行几步后需要重新观察。
+
+<a name="week-8"></a>
+
+## 第 8 周　提出一个可检验的问题
+
+按[个人项目指南](./project.md#proposal)选一个场景。写清楚你想改变什么、用什么指标判断效果，提前留出独立测试场景。
+
+<a name="week-9"></a>
 
 ## 第 9 周　建立基准
 
-**约 6 小时**　[基准与实验记录](./project.md#baseline)
+先让[最简单的方案](./project.md#baseline)完整运行。保留一次成功和一次失败的记录，让同伴按说明重现结果。
 
-让简单规则先完成一次任务。写下运行命令、输入和参数，保留一次成功和一次失败。请同伴照着记录复现。
+<a name="week-10"></a>
 
-## 第 10 周　第一次对照
+## 第 10 周　做一次对照
 
-**约 6 小时**　[对照与测试](./project.md#compare)
+让[两种方案](./project.md#compare)处理相同的输入，使用相同的动作预算。逐次记录成功、失败和超时。
 
-两种方法用相同的输入和预算。逐次保存结果，超时和失败也计入总次数。[51](../references.md#r51)
+<a name="week-11"></a>
 
-## 第 11 周　独立测试与失败分析
+## 第 11 周　换场景测试
 
-**约 5 小时**　[测试条件](./project.md#compare)
+固定方案，用[预留场景](./project.md#compare)重新测试。挑一个出乎意料的结果，从两份记录中找出最早出现分歧的一步。
 
-换上预留的场景，汇总成功次数和总数。挑一条反例，找出两种方法最早在哪一步作出不同选择。[44](../references.md#r44)
+<a name="week-12"></a>
 
 ## 第 12 周　展示与复现
 
-**约 5 小时**　[个人项目报告](./project.md#report)
-
-准备一段演示、一张对照表、一个失败案例和复现说明。请同伴检查结论是否与数据相符。[52](../references.md#r52)
+带上[项目演示和对照结果](./project.md#report)。请同伴根据说明复现一个案例，讨论哪些结论可以推广到新场景。

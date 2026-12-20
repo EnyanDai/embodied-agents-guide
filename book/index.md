@@ -1,11 +1,13 @@
 # 具身智能体
 
-本科生项目学习指南
+中国科学技术大学极客中心 · 本科生项目学习指南
 
-戴恩炎 编　香港科技大学（广州）人工智能学域
+戴恩炎　香港科技大学（广州）
 
-中国科学技术大学极客中心
+[开始阅读](agents/intro.md)　[十二周学习计划](guide/schedule.md)
 
-第一章从抓取任务认识具身智能体。第二、三章是并行阅读的基础参考，分别介绍强化学习和生成式模型。第 8 周起，选一个问题做自己的项目。
+1. [智能体系统](agents/intro.md)
+2. [强化学习](rl/return.md)
+3. [大模型与生成式模型](generative/attention.md)
 
-[前言](guide/preface.md) · [十二周学习计划](guide/schedule.md) · [必懂概念](guide/concepts.md) · [AIAA5032 课件](appendix/slides.md) · [智能体](agents/intro.md) · [强化学习](rl/return.md) · [生成式模型](generative/attention.md) · [个人项目指南](guide/project.md) · [参考资料](references.md)
+[概念清单](guide/concepts.md)　[资料索引](appendix/slides.md)　[个人项目](guide/project.md)

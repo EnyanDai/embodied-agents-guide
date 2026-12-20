@@ -1,0 +1,182 @@
+{
+  "1.1": {
+    "key": "1",
+    "a": 18,
+    "b": 31,
+    "read": "从感知与行动出发，比较强化学习和大模型怎样选择动作。",
+    "video": "https://www.youtube.com/watch?v=DGI4vucR71w&t=460s",
+    "time": "07:40",
+    "watch": "智能体的发展与交互方式"
+  },
+  "1.2": {
+    "key": "1",
+    "a": 29,
+    "b": 53,
+    "read": "顺着系统图，辨认推理、记忆、工具各自承担的工作。",
+    "video": "https://www.youtube.com/watch?v=DGI4vucR71w&t=1325s",
+    "time": "22:05",
+    "watch": "大模型智能体的组成"
+  },
+  "1.4": {
+    "key": "2",
+    "a": 150,
+    "b": 166,
+    "read": "对照输入字段、输出格式和系统提示，找出会随任务改变的内容。",
+    "video": "https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4031s",
+    "time": "67:11",
+    "watch": "如何把输入消息和输出要求写成提示"
+  },
+  "1.5": {
+    "key": "2",
+    "a": 160,
+    "b": 175,
+    "read": "看历史记录、工具和文件怎样进入本轮输入，以及内容太多时如何取舍。",
+    "video": "https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4212s",
+    "time": "1:10:12",
+    "watch": "上下文工程"
+  },
+  "1.6": {
+    "key": "9",
+    "a": 7,
+    "b": 22,
+    "read": "比较示例的选择和排列顺序如何影响同一模型的回答。",
+    "video": "https://www.youtube.com/watch?v=e_m99aR7_3Q&t=638s",
+    "time": "10:38",
+    "watch": "提示中的少量示例如何让模型学会任务"
+  },
+  "1.7": {
+    "key": "3",
+    "a": 10,
+    "b": 30,
+    "read": "沿着一个问题，看文档如何分块、建立索引，再进入回答。",
+    "video": "https://www.youtube.com/watch?v=psLc-46GqY0&t=673s",
+    "time": "11:13",
+    "watch": "沿原图追踪 RAG 的查询、检索与生成"
+  },
+  "1.8": {
+    "key": "7",
+    "a": 9,
+    "b": 41,
+    "read": "先区分四类记忆，再看 Voyager 怎样保存并复用技能。",
+    "video": "https://www.youtube.com/watch?v=qh5tP6PBZ6U&t=402s",
+    "time": "06:42",
+    "watch": "从工作记忆到情景、语义与程序性记忆"
+  },
+  "1.9": {
+    "key": "1",
+    "a": 29,
+    "b": 43,
+    "read": "看同一道题只靠已有信息和查过资料再作答时，推理过程有何不同。",
+    "video": "https://www.youtube.com/watch?v=DGI4vucR71w&t=1699s",
+    "time": "28:19",
+    "watch": "推理、规划与外部证据"
+  },
+  "1.10": {
+    "key": "2",
+    "a": 137,
+    "b": 149,
+    "read": "比较分步求解、增加推理计算和采样多种解法。",
+    "video": "https://www.youtube.com/watch?v=Vr1NzH8bT44&t=3596s",
+    "time": "59:56",
+    "watch": "思维链与推理计算"
+  },
+  "1.11": {
+    "key": "2",
+    "a": 112,
+    "b": 148,
+    "read": "区分训练时的奖励信号与推理时用于复核的计算。",
+    "video": "https://www.youtube.com/watch?v=Vr1NzH8bT44&t=3645s",
+    "time": "60:45",
+    "watch": "推理模型如何通过专门训练学会复核"
+  },
+  "1.12": {
+    "key": "4",
+    "a": 13,
+    "b": 31,
+    "read": "先看模型为什么需要工具，再跟踪 Toolformer 怎样筛选调用记录。",
+    "video": "https://www.youtube.com/watch?v=s0S38lz6O7M&t=1254s",
+    "time": "20:54",
+    "watch": "工具的定义与调用方式"
+  },
+  "1.13": {
+    "key": "7",
+    "a": 23,
+    "b": 41,
+    "read": "追踪 Voyager 的技能从验证、写入到再次检索的过程。",
+    "video": "https://www.youtube.com/watch?v=qh5tP6PBZ6U&t=2013s",
+    "time": "33:33",
+    "watch": "Voyager 怎样存储技能并检索制作铁镐的程序"
+  },
+  "1.14": {
+    "key": "6",
+    "a": 55,
+    "b": 83,
+    "read": "看执行记录如何进入下一轮输入，再对照 Pi 的循环和停止条件。",
+    "video": "https://www.youtube.com/watch?v=JC_pLC5EX_w&t=4391s",
+    "time": "73:11",
+    "watch": "Pi 如何在执行循环中推理并调用工具"
+  },
+  "1.15": {
+    "key": "6",
+    "a": 31,
+    "b": 54,
+    "read": "比较 ReAct、Reflexion 和先规划后执行的方式。",
+    "video": "https://www.youtube.com/watch?v=JC_pLC5EX_w&t=2020s",
+    "time": "33:40",
+    "watch": "推理与行动交替进行"
+  },
+  "1.16": {
+    "key": "18",
+    "a": 35,
+    "b": 72,
+    "read": "从一次性生成代码读到 SWE-agent 怎样编辑、测试和修正。",
+    "video": "https://www.youtube.com/watch?v=kx6314HoVPI&t=2967s",
+    "time": "49:27",
+    "watch": "SWE-agent 如何让模型在终端中编辑文件"
+  },
+  "1.17": {
+    "key": "5",
+    "a": 77,
+    "b": 100,
+    "read": "找出工具权限、运行状态和异常恢复分别由谁管理。",
+    "video": "https://www.youtube.com/watch?v=q0Q-Hy8TTps&t=3336s",
+    "time": "55:36",
+    "watch": "运行框架的组成与职责"
+  },
+  "1.18": {
+    "key": "6",
+    "a": 8,
+    "b": 30,
+    "read": "从固定工作流读到动态分解，把任务顺序和可并行步骤标出来。",
+    "video": "https://www.youtube.com/watch?v=JC_pLC5EX_w&t=417s",
+    "time": "06:57",
+    "watch": "如何分解任务、安排先后与并行步骤"
+  },
+  "1.19": {
+    "key": "6",
+    "a": 31,
+    "b": 54,
+    "read": "对照逐步决策和先列出依赖关系再调度的做法。",
+    "video": "https://www.youtube.com/watch?v=JC_pLC5EX_w&t=3134s",
+    "time": "52:14",
+    "watch": "LLMCompiler 怎样并行查询微软与苹果的市值"
+  },
+  "1.20": {
+    "key": "8",
+    "a": 7,
+    "b": 40,
+    "read": "先判断何时需要多个角色，再比较几种分工和通信方式。",
+    "video": "https://www.youtube.com/watch?v=TlX_ft_PQIM&t=1014s",
+    "time": "16:54",
+    "watch": "多智能体的角色分工与调度方式"
+  },
+  "1.21": {
+    "key": "13",
+    "a": 30,
+    "b": 51,
+    "read": "对照任务、执行环境和验证条件，分析哪些证据足以判定成功。",
+    "video": "https://www.youtube.com/watch?v=_iVIugwpiUI&t=2373s",
+    "time": "39:33",
+    "watch": "任务结果怎样验证"
+  }
+}

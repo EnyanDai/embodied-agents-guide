@@ -1,4 +1,8 @@
-import {conceptsBlock,conceptMap,deck,comparison,toolExperiment} from './learning.mjs'
+import {citeText,citeLabel} from './citations.mjs'
+import {caseConcept,chapterDeck} from './agent-reader.mjs'
+import {concept,deck} from './lectures.mjs'
+import {dialogue,boundary} from './agent-lab.mjs'
+import {conceptMap,comparison,toolExperiment} from './learning.mjs'
 import fs from 'node:fs'
 import {posix as path} from 'node:path'
 import MarkdownIt from 'markdown-it'
@@ -11,23 +15,31 @@ const read=p=>fs.readFileSync(p,'utf8')
 const write=(p,s)=>{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,s)}
 const dest='dist'
 const groups=JSON.parse(read('book/contents.json'))
+const books=JSON.parse(read("book/study-books.json"))
+const readings=JSON.parse(read('book/agent-reading.json'))
+const publicCatalog=JSON.parse(read('book/public-lectures.json'))
+const selected=Object.fromEntries(groups.find(g=>g.name==='agents').pages.map(p=>[p.path,true]))
 const films=JSON.parse(read('book/videos.json'))
+const ranges=JSON.parse(read('book/lecture-ranges.json'))
+const pictures=JSON.parse(read('book/figure-captions.json'))
+const courseVideo=JSON.parse(read("book/course-video.json"))
 const slides=JSON.parse(read('book/slides.json'))
 const concepts=JSON.parse(read('book/concepts.json'))
 // Named anchors and plain Markdown fallback links also work in GitHub's file view.
-const cleanSource=s=>s.replace(/^<a name="[a-z0-9-]+"><\/a>\n\n/gm,'')
-  .replace(/^<!-- (video [\w-]+|lab [\w-]+|calendar|comparison|conceptlist [a-z]+|slides) -->\n\[.+$/gm,(_,spec)=>'::: '+spec)
+const cleanSource=s=>s.replace(/\n\n<!-- study [\d.]+ -->[\s\S]*?<!-- \/study -->/g,'').replace(/^<a name="[a-z0-9-]+"><\/a>\n\n/gm,'')
+  .replace(/^<!-- (video [\w-]+|lab [\w-]+|calendar|comparison|conceptlist [a-z]+|slides|dialogue|boundary|locator|library) -->\n\[.+$/gm,(_,spec)=>'::: '+spec)
 const refsText=read('book/references.md')
 const refs=readRefs(refsText)
 const pages=[{path:'index',title:'学习首页'},...groups.flatMap(g=>g.pages.map(p=>({...p,group:g})))]
 const search=[]
-const markers={'六个选题':'topics','大模型与强化学习怎样协作？':'collaboration','第 8 周　写出能被推翻的猜想':'proposal','第 9 周　建立基准':'baseline','第 10–11 周　对照与独立测试':'compare','第 12 周　展示与复现':'report','本节自检':'review','章末练习':'practice','案例录像':'videos','图版与数据':'plates'}
+const markers={'推理和思维链':'reasoning','六个选题':'topics','大模型与强化学习怎样协作？':'collaboration','第 8 周　写出能被推翻的猜想':'proposal','第 9 周　建立基准':'baseline','第 10–11 周　对照与独立测试':'compare','第 12 周　展示与复现':'report','本节自检':'review','章末练习':'practice','案例录像':'videos','图版与数据':'plates'}
 const formatId=(s,n)=>markers[s]||(/^[ABC][12]　/.test(s)?s.slice(0,2).toLowerCase():/^第 \d+ 周　/.test(s)?'week-'+s.match(/\d+/)[0]:'part-'+n)
 const textOnly=s=>s.replace(/!\[[^\]]*\]\([^)]+\)/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,(_,t)=>/^\d+$/.test(t)?'':t).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*?\$/g,' ').replace(/(^|\n)::: .*/g,' ').replace(/[`*|>#]+/g,' ').replace(/\s+/g,' ').trim()
-fs.rmSync(dest,{force:true,recursive:true})
+const fast=process.env.BOOK_PREVIEW==='1' && fs.existsSync(dest+'/media')
+if(!fast)fs.rmSync(dest,{force:true,recursive:true})
 fs.mkdirSync(dest,{recursive:true})
 fs.cpSync('web',dest+'/assets',{recursive:true})
-fs.cpSync('book/media',dest+'/media',{recursive:true})
+if(!fast)fs.cpSync('book/media',dest+'/media',{recursive:true})
 fs.copyFileSync('node_modules/katex/dist/katex.min.css',dest+'/assets/katex.min.css')
 fs.cpSync('node_modules/katex/dist/fonts',dest+'/assets/fonts',{recursive:true})
 fs.copyFileSync('node_modules/katex/LICENSE',dest+'/assets/KATEX-LICENSE.txt')
@@ -47,17 +59,24 @@ md.renderer.rules.link_open=(ts,i,opts,env,self)=>{
  const ref=a.match(/^(?:\.\.\/)?references\.md#r(\d+)$/)
  if(ref){
    const r=refs.get(+ref[1])
-   if(!r||String(r.n)!==ts[i+1].content)throw Error(env.p.path+': invalid citation '+a)
+   if(!r||![String(r.n),citeText(r)].includes(ts[i+1].content))throw Error(env.p.path+': invalid citation '+a)
    if(!env.used.has(r.n)){
      r.used.push(env.p);t.attrSet('id','cite-'+num(r.n));env.used.add(r.n)
    }
-   t.attrSet('href',env.u+'references/#r'+num(r.n))
+   if(concepts[env.p.path]||r.kind==='论文'){
+     const term=concepts[env.p.path]?.find(t=>t.number===env.term)
+     const span=term?.citations?.[r.n]
+     const occ=env.occurrence?(env.occurrence[r.n]=(env.occurrence[r.n]||0)+1):1
+     const page=Array.isArray(span)?span[Math.min(occ-1,span.length-1)]:span
+     const source=r.url.startsWith(base+'media/')?env.u+r.url.slice(base.length):r.url
+     const url=page?source.split('#')[0]+'#page='+page:source
+     t.attrSet('href',url);t.attrSet('target','_blank');t.attrSet('rel','noopener noreferrer')
+   }else t.attrSet('href','#r'+num(r.n))
    t.attrSet('data-ref',num(r.n))
    t.attrSet('title',r.kind+' · '+r.title+' · '+r.place)
-   t.attrSet('aria-label','参考资料 '+r.n+'　'+r.title)
+   t.attrSet('aria-label',citeLabel(r)+'　'+r.title)
    t.attrSet('class','cite')
-   t.attrSet('aria-haspopup','dialog')
-   ts[i+1].content='['+r.n+']'
+   ts[i+1].content=citeText(r)
  }else if(/^https:\/\//.test(a)){
    t.attrSet('rel','noopener noreferrer');t.attrSet('target','_blank')
  }else if(!a.startsWith('#')){
@@ -72,12 +91,16 @@ md.renderer.rules.link_open=(ts,i,opts,env,self)=>{
       return self.renderToken(ts,i,opts)
     }
    }
+   if(target.endsWith('.pdf')){
+    t.attrSet('target','_blank');t.attrSet('rel','noopener')
+    if(env.p.path==='appendix/slides')t.attrSet('download',path.basename(target))
+   }
    t.attrSet('href',env.u+target.replace(/\.md$/,'/')+(hash?'#'+hash:''))
  }
  return self.renderToken(ts,i,opts)
 }
 function heading(s,env,depth=2){
- const label=s.trim(),id=env.p.path==='guide/schedule'&&/^第 \d+ 周/.test(label)?'week-'+label.match(/\d+/)[0]:formatId(label,env.heads.length+1)
+ const label=s.trim(),id=env.p.path==='agents/context'&&label.includes('推理')&&!env.heads.some(h=>h.id==='reasoning')?'reasoning':env.p.path==='guide/schedule'&&/^第 \d+ 周/.test(label)?'week-'+label.match(/\d+/)[0]:formatId(label,env.heads.length+1)
  if(env.heads.some(q=>q.id===id))throw Error('Duplicate heading '+env.p.path+'#'+id)
  env.heads.push({label,id,depth})
  const m=label.match(/^第 (\d+) 周　(.*)$/)
@@ -86,8 +109,14 @@ function heading(s,env,depth=2){
 }
 function render(s,env){
  const {u,p}=env
+ env.widget=marker=>{
+   if(marker==='::: lab tools')return toolExperiment()
+   const film=films.find(f=>marker==='::: video '+f.id&&((f.path&&f.path===p.path)||f.section===p.number))
+   if(!film)throw Error('Invalid case media '+marker)
+   return video(film,u)
+ }
  const store=[]
- const keep=v=>`ZZZBOOK${store.push(v)-1}ZZZ`
+ const keep=v=>`ZZZBOOK${store.push(v.replace(/ZZZBOOK(\d+)ZZZ/g,(_,n)=>store[+n]))-1}ZZZ`
  const math=(expr,displayMode)=>{
    const tag=expr.match(/\\tag\{(\d+)\.(\d+)\}/)
    const html=katex.renderToString(expr.trim(),{displayMode,throwOnError:true,strict:'ignore',trust:false})
@@ -99,9 +128,19 @@ function render(s,env){
     const title=chunk.match(/^## (.+)$/m)?.[1]
     const week=title?.match(/^第 (\d+) 周　/)?.[1]
     const plan=week&&p.path==='guide/schedule'
-    const label=plan?+week<3?'agents':+week<8?'foundation':'project':''
-    if(index===0&&concepts[p.path]){
-      chunk=chunk.replace(/^[^\n]+/,first=>first+'\n\n'+keep(conceptsBlock(concepts[p.path],slides[p.path],refs,env)))
+    const label=plan?+week<4?'agents':+week<8?'foundation':'project':''
+    if(concepts[p.path]){
+     if(selected[p.path])chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+?)\n\n([\s\S]*?)\n\n<!-- \/concept -->/gm,(_,no,name,definition,examples)=>{
+       const t=concepts[p.path].find(v=>v.number===no)
+       if(!t||t.name!==name)throw Error('Check '+no+' '+name)
+       return keep(caseConcept(t,definition,examples,env,x=>md.renderInline(x,env),t===concepts[p.path][0]))
+     })
+     else chunk=chunk.replace(/^\*\*概念 (\d+\.\d+)　(.+?)\*\*　(.+)$/gm,(_,no,name,body)=>{
+       const t=concepts[p.path].find(v=>v.number===no)
+       if(!t||t.name!==name)throw Error('Check concept '+no+' '+name)
+       const ctx={env,catalog:slides,ranges,refs}
+       return keep(concept(t,body,pictures[no],ctx,s=>md.renderInline(s,env),t===concepts[p.path][0]))
+     })
     }
     if(index===0&&p.focus){
       chunk=chunk.replace(/^[^\n]+/,intro=>intro+'\n\n'+keep(leadLinks(p.focus.map(n=>refs.get(n)))))
@@ -109,10 +148,13 @@ function render(s,env){
     chunk=chunk.replace(/^::: ([a-z]+)(?: ([\w-]+))?$/gm,(_,type,k)=>{
       if(type==='video'){
         const f=films.find(v=>v.id===k)
-        if(!f||f.section!==p.number)throw Error('Unknown video '+k+' in '+p.path)
+        if(!f||(f.path?f.path!==p.path:f.section!==p.number))throw Error('Unknown video '+k+' in '+p.path)
         return keep(video(f,u))
       }
-      if(type==='slides')return keep(deck(slides[p.path],u))
+      if(type==='slides'&&selected[p.path])return keep(chapterDeck(concepts[p.path],env,deck))
+      if(type==='slides')return keep(deck(concepts[p.path].filter(t=>ranges[t.number]),slides,ranges,u,true))
+      if(type==='dialogue')return keep(dialogue())
+      if(type==='boundary')return keep(boundary())
       if(type==='comparison')return keep(comparison(u))
       if(type==='conceptlist')return keep(conceptMap(k,pages,concepts,u))
       if(type==='lab')return keep(k==='tools'?toolExperiment():lab(k))
@@ -140,21 +182,24 @@ for(const p of pages){
  if(p.path!=='index'&&p.raw.split('\n')[0]!=='# '+p.title)throw Error('Incorrect title: '+p.path)
  if(p.path==='references')body=body.split('\n## ')[0]
  p.u=p.path==='index'?'./':'../'.repeat(p.path.split('/').length)
- const env={p,u:p.u,heads:[],used:new Set()}
+ const env={p,u:p.u,heads:[],used:new Set(),books,readings,publicCatalog,courseVideo,ranges,slides}
  p.heads=env.heads
- p.html=p.path==='index'?home(p.u,groups,p.raw):render(body,env)
+ p.html=p.path==='index'?home(p.u,groups):render(body,env)
  if(p.focus)for (const n of p.focus)if(!env.used.has(n)){
    env.used.add(n);refs.get(n).used.push(p)
  }
+ // Assign IDs in reading order so each citation can return to its own sentence.
+ const seen=new Map()
+ p.html=p.html.replace(/ id="cite-\d+"/g,'').replace(/data-ref="(\d+)"/g,(_,n)=>{
+  const count=(seen.get(n)||0)+1;seen.set(n,count)
+  return `id="cite-${n}${count===1?'':'-'+count}" data-ref="${n}"`
+ })
  p.refs=[...env.used].map(n=>refs.get(n))
  if(p.path==='guide/concepts'){
    const n=Object.values(concepts).flat().filter(t=>!t.extra).length
    p.html=p.html.replace('</p>',`</p><div class="concept-progress"><span data-concept-progress>已掌握 0 / ${n} 个必懂概念</span><label><input type="checkbox" id="remaining">只看未掌握</label></div>`)
  }
- if(concepts[p.path]){
-   const check=`<div class="self-check"><b>想一想</b>${esc(p.question)}</div>`
-   p.html=p.html.replace('<figure class="deck"',check+'<figure class="deck"')
- }
+
  p.description=p.question||textOnly(body).slice(0,110)
  if(p.path!=='index'){
    const subs=body.split(/^(?=#{2,3} )/m)
@@ -164,25 +209,35 @@ for(const p of pages){
      if(hits||tag)search.push([p.path+'/'+(tag?'#'+tag.id:''),labelFor(p),tag?.label||'',(j===0&&p.question?p.question+' ':'')+hits])
    }
    if(concepts[p.path]){
-    p.heads.unshift({id:'concepts',label:p.number==='2.10'?'选读概念':'必懂概念',depth:2})
+    p.heads=[]
+    p.heads.unshift(...concepts[p.path].map(t=>({id:'concept-'+t.number.replace('.','-'),label:t.number+'　'+t.name,depth:2})))
+
     for(const t of concepts[p.path]){
      search.push([p.path+'/#concept-'+t.number.replace('.','-'),'概念 '+t.number+'　'+t.name,t.en,t.meaning+' '+p.title])
     }
    }
-   if(slides[p.path]){
-    p.heads.push({id:'slides',label:'AIAA5032 课件',depth:2})
-    search.push([p.path+'/#slides',labelFor(p),'AIAA5032 课件',slides[p.path].map(s=>'第 '+s.week+' 周第 '+s.page+' 页 '+s.name).join(' ')])
+   if(p.html.includes('id="slides"')){
+    const label='推荐课件'
+    p.heads.push({id:'slides',label,depth:2})
+    if(selected[p.path]){
+     for(const t of concepts[p.path]){
+      const rec=readings[t.number]
+      if(!rec)continue
+      const source=publicCatalog[rec.key]
+      search.push([p.path+'/#lecture-'+t.number.replace('.','-'),label+' · '+t.name,source.school+' · '+source.zh,source.author+' '+rec.read])
+     }
+    }else if(concepts[p.path])search.push([p.path+'/#slides',labelFor(p),label,concepts[p.path].flatMap(t=>(ranges[t.number]||[]).map(q=>q[3])).join(' ')])
    }
-   if(p.refs.length)p.heads.push({id:'sources',label:'本节参考资料',depth:2})
+   if(!concepts[p.path]&&p.refs.length)p.heads.push({id:'sources',label:'本节参考文献',depth:2})
  }
 }
 for(const r of refs.values()){
- if(!r.used.length)throw Error('Unused reference '+r.n)
- search.push(['references/#r'+num(r.n),`[${r.n}] ${r.title}`,r.kind,[r.author,r.place,r.focus,...r.jumps.map(j=>j.time+' '+j.label)].join(' ')])
+ if(!r.used.length)continue
+ search.push(['references/#r'+num(r.n),`${citeLabel(r)}　${r.title}`,r.kind,[r.author,r.place,r.focus,...r.jumps.map(j=>j.time+' '+j.label)].join(' ')])
 }
 for(const f of films){
- const p=pages.find(p=>p.number===f.section)
- search.push([p.path+'/#video-'+f.id,f.title,'案例录像',f.question+' '+f.cues.map(c=>c.note).join(' ')])
+ const p=pages.find(p=>f.path?p.path===f.path:p.number===f.section)
+ search.push([p.path+'/#video-'+f.id,f.title,'案例录像',(f.question||'')+' '+f.cues.map(c=>c.note).join(' ')])
 }
 const searchJS='window.bookSearch='+JSON.stringify(search).replaceAll('<','\\u003c')+';'
 write('dist/assets/search-index.js',searchJS)
@@ -207,19 +262,27 @@ for(const p of pages){
 <meta property="og:title" content="${esc(title)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${base}media/frontispiece.png"><meta property="og:description" content="${esc(p.description)}">
 <link rel="icon" href="${u}assets/mark.svg" type="image/svg+xml">
 ${p.html.includes('katex')?`<link rel="stylesheet" href="${u}assets/katex.min.css">`:''}
-<link rel="stylesheet" href="${u}assets/style.css"><script type="module" src="${u}assets/app.js"></script>
+<link rel="stylesheet" href="${u}assets/style.css"><link rel="stylesheet" href="${u}assets/reader.css"><script type="module" src="${u}assets/app.js"></script>
 </head>
 <body class="${isHome?'home':'lesson'}">${header(u)}
 <div class="frame">${sidebar(u,p,groups)}
 <main id="main" tabindex="-1" class="${isHome?'home-content':'spread'}">
 ${isHome?p.html+foot(u):`<article><div class="prose">${head}${p.html}</div>
-${isRefs?references([...refs.values()],u,true):references(p.refs,u)}${nextprev(u,p,pages)}${foot(u)}</article>
+${isRefs?references([...refs.values()],u,true):concepts[p.path]?'':references(p.refs,u)}${nextprev(u,p,pages)}${foot(u)}</article>
 ${outline(u,p,p.heads)}`}
 </main></div>${dialogs(u)}</body></html>`
  write(`dist/${isHome?'':p.path+'/'}index.html`,html)
 }
-// Preserve the published URL of the reward-design exercise after the chapter move.
-write('dist/rl/rewards/index.html',`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>训练中的奖励设计 · 具身智能体</title><meta http-equiv="refresh" content="0;url=../projects/index.html#a2"><link rel="canonical" href="${base}rl/projects/#a2"><a href="../projects/index.html#a2">前往奖励设计实验</a></html>`)
+// Resolve earlier bookmarks after the course outline changed.
+for(const [from,to] of Object.entries({
+ 'guide/preface':'agents/intro','rl/rewards':'rl/mdp/#concept-2-15',
+ 'agents/loop':'agents/tools/#concept-1-14','agents/harness':'agents/tools/#concept-1-17',
+ 'agents/reading':'agents/intro','rl/reading':'rl/ppo','generative/reading':'generative/language',
+ 'agents/projects':'guide/project','rl/projects':'guide/project','generative/projects':'guide/project'
+})){
+ const target='../../'+(to.includes('#')?to:to+'/')
+ write('dist/'+from+'/index.html',`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>具身智能体</title><meta http-equiv="refresh" content="0;url=${target}"><body><a href="${target}">继续阅读</a></body></html>`)
+}
 write('dist/404.html',`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>未找到页面 · 具身智能体</title><body style="margin:10vh auto;max-width:36rem;padding:2rem;font:18px/1.9 sans-serif"><h1>未找到这一页</h1><p>章节链接可能已经调整。请从目录查找小节，或在全书搜索中输入关键词。</p><a href="${base}">返回全书目录</a>　<a href="${repo}/issues/new/choose">报告失效链接</a></body></html>`)
 write('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p=>'<url><loc>'+base+(p.path==='index'?'':p.path+'/')+'</loc></url>').join('')}</urlset>`)
 console.log(`Built ${pages.length} pages, ${films.length} videos, ${refs.size} references, ${search.length} searchable sections.`)

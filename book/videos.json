@@ -5,7 +5,7 @@
     "credit": "课题组实机录像",
     "duration": "00:22",
     "question": "怎样判断机器人拿稳了水瓶？",
-    "section": "1.1",
+    "section": "案例",
     "cues": [
       {
         "time": 0,
@@ -22,7 +22,8 @@
         "label": "核对",
         "note": "接下来还要看到什么，才能确认瓶子拿稳了？"
       }
-    ]
+    ],
+    "path": "appendix/media"
   },
   {
     "id": "05-inner-monologue",
@@ -56,7 +57,7 @@
     "credit": "实机录像",
     "duration": "00:59",
     "question": "机器人为什么要先去找能用的物品？",
-    "section": "1.5",
+    "section": "案例",
     "cues": [
       {
         "time": 8,
@@ -74,7 +75,8 @@
         "note": "一项技能完成后，场景发生了变化。下一轮要重新评价哪些候选动作？"
       }
     ],
-    "source": "https://say-can.github.io/"
+    "source": "https://say-can.github.io/",
+    "path": "agents/skills"
   },
   {
     "id": "02-supermimic",
@@ -82,7 +84,7 @@
     "credit": "伯克利 · 仿真与预测",
     "duration": "00:13",
     "question": "地面变滑，模型能预测脚下的变化吗？",
-    "section": "2.10",
+    "section": "2.1",
     "cues": [
       {
         "time": 0.5,
@@ -108,7 +110,7 @@
     "credit": "两段实机录像并排，左侧片段结束后定格",
     "duration": "00:04.5",
     "question": "指令只换一个颜色词，夹爪会伸向哪里？",
-    "section": "3.5",
+    "section": "3.6",
     "cues": [
       {
         "time": 0,
@@ -134,7 +136,7 @@
     "credit": "Push-T 实验录像",
     "duration": "00:09",
     "question": "推一下，T 形块的位置和朝向为什么会同时变？",
-    "section": "3.6",
+    "section": "3.7",
     "cues": [
       {
         "time": 0,

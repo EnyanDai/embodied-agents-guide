@@ -4,10 +4,6 @@
     "name": "guide",
     "pages": [
       {
-        "path": "guide/preface",
-        "title": "前言"
-      },
-      {
         "path": "guide/schedule",
         "title": "十二周学习计划"
       },
@@ -26,56 +22,28 @@
         "title": "智能体",
         "number": "1.1",
         "week": "1",
-        "question": "拿起水瓶时，大模型根据什么决定要不要再次抓取？"
+        "question": "在台灯任务中，哪条记录能证明智能体已经把碗拿在手里？"
       },
       {
         "path": "agents/context",
-        "title": "提示与上下文",
+        "title": "提示、检索、记忆与推理",
         "number": "1.2",
-        "week": "1",
-        "question": "用户说要水，随后瓶子被挪动，哪些信息还可以沿用？"
+        "week": "1–2",
+        "question": "如何区分提示中的条件、观察到的事实和模型推断出的结论？"
       },
       {
         "path": "agents/tools",
-        "title": "工具调用（Tool Use）",
+        "title": "工具、技能与执行循环",
         "number": "1.3",
-        "week": "1",
-        "question": "夹爪已到第 2 格，这条回执能证明水瓶还在那里吗？"
+        "week": "2–3",
+        "question": "为什么工具执行成功，任务仍可能没有完成？"
       },
       {
-        "path": "agents/loop",
-        "title": "执行循环（Agentic Loop）",
+        "path": "agents/coordination",
+        "title": "任务规划与多智能体协作",
         "number": "1.4",
-        "week": "2",
-        "question": "抽屉没拉开和可乐被放回桌上，分别该从哪一步重试？"
-      },
-      {
-        "path": "agents/skills",
-        "title": "技能（Skills）",
-        "number": "1.5",
-        "week": "2",
-        "question": "明明要拿可乐，机器人为什么可能先选择走到桌边？"
-      },
-      {
-        "path": "agents/harness",
-        "title": "运行框架（Harness）",
-        "number": "1.6",
-        "week": "2",
-        "question": "两次定位的回执顺序颠倒，框架该用哪次结果更新位置？"
-      },
-      {
-        "path": "agents/reading",
-        "title": "课程与文献导读",
-        "number": "1.7",
-        "week": "1–2",
-        "question": "如何对照 AutoGen、ReAct、SWE-agent 和 SayCan 的原文与演示？"
-      },
-      {
-        "path": "agents/projects",
-        "title": "研究选题",
-        "number": "1.8",
-        "week": "8–12",
-        "question": "什么时候值得再问一句或多观察一次？"
+        "week": "3",
+        "question": "拿取可乐时，哪些步骤必须依次完成，哪些检查可以并行？"
       }
     ],
     "number": "1"
@@ -88,14 +56,14 @@
         "path": "rl/return",
         "title": "强化学习智能体",
         "number": "2.1",
-        "week": "3",
+        "week": "4",
         "question": "抓瓶时，手腕偏了一厘米，策略怎样根据新观测调整动作？"
       },
       {
         "path": "rl/mdp",
         "title": "马尔可夫决策过程",
         "number": "2.2",
-        "week": "3",
+        "week": "4",
         "question": "夹爪打湿后更容易打滑，只用一张照片能描述状态吗？"
       },
       {
@@ -116,7 +84,7 @@
         "path": "rl/decisions",
         "title": "动作价值与 Q 学习",
         "number": "2.5",
-        "week": "4",
+        "week": "5",
         "question": "机器人尝试了微调手腕，Q 表里应该更新哪一项？"
       },
       {
@@ -153,33 +121,19 @@
         "number": "2.10",
         "week": "7",
         "question": "机器人急停时脚底打滑，怎样用预测结果改进控制策略？"
-      },
-      {
-        "path": "rl/reading",
-        "title": "算法对照与课程导读",
-        "number": "2.11",
-        "week": "3–7",
-        "question": "PPO、SAC 和 GRPO 如何利用数据、评估动作并更新策略？"
-      },
-      {
-        "path": "rl/projects",
-        "title": "研究选题",
-        "number": "2.12",
-        "week": "8–12",
-        "question": "如何在一组固定测试条件下比较策略？"
       }
     ],
     "number": "2"
   },
   {
-    "title": "生成式模型基础",
+    "title": "大模型与生成式模型",
     "name": "generative",
     "pages": [
       {
         "path": "generative/attention",
         "title": "注意力机制",
         "number": "3.1",
-        "week": "3",
+        "week": "4",
         "question": "从两只杯子里找蓝杯时，哪些向量决定权重，哪个提供内容？"
       },
       {
@@ -197,39 +151,32 @@
         "question": "在“玻璃”后接出“杯”，下一次预测的上文怎样变化？"
       },
       {
+        "path": "generative/training",
+        "title": "模型的预训练与后训练",
+        "number": "3.4",
+        "week": "6",
+        "question": "把同一条示范放进提示和用于训练，哪种做法会改变模型参数？"
+      },
+      {
         "path": "generative/diffusion",
         "title": "扩散模型",
-        "number": "3.4",
+        "number": "3.5",
         "week": "6",
         "question": "生成一张飞机图时，没有原图，模型从哪里开始去噪？"
       },
       {
         "path": "generative/vla",
-        "title": "视觉语言动作模型与 OpenVLA",
-        "number": "3.5",
+        "title": "从视觉语言模型到 OpenVLA",
+        "number": "3.6",
         "week": "7",
-        "question": "夹爪向蓝杯移动时，七个动作词元为什么只代表一步？"
+        "question": "理解“蓝杯在右边”之后，机器人还缺少哪些信息才能抓住它？"
       },
       {
         "path": "generative/policy",
         "title": "扩散策略（Diffusion Policy）",
-        "number": "3.6",
+        "number": "3.7",
         "week": "7",
         "question": "推块时只执行了四步，下一段动作怎样利用物块的新朝向？"
-      },
-      {
-        "path": "generative/reading",
-        "title": "课程与文献导读",
-        "number": "3.7",
-        "week": "3–7",
-        "question": "怎样读懂自回归与扩散这两种生成方式？"
-      },
-      {
-        "path": "generative/projects",
-        "title": "研究选题",
-        "number": "3.8",
-        "week": "8–12",
-        "question": "怎样验证语言条件或动作表示对结果的影响？"
       }
     ],
     "number": "3"
@@ -250,41 +197,53 @@
     ]
   },
   {
-    "title": "资料与索引",
+    "title": "资料索引",
     "name": "appendix",
     "pages": [
       {
         "path": "appendix/slides",
-        "title": "AIAA5032 课件索引"
+        "title": "资料索引"
       },
       {
         "path": "agents/coding",
-        "title": "编程智能体的调试记录"
+        "title": "编程智能体的调试记录",
+        "auxiliary": true
       },
       {
         "path": "agents/evaluation",
-        "title": "执行反馈与评测"
+        "title": "执行反馈与评测",
+        "auxiliary": true
+      },
+      {
+        "path": "agents/skills",
+        "title": "SayCan 机器人操作案例",
+        "auxiliary": true
       },
       {
         "path": "references",
-        "title": "参考资料"
+        "title": "参考资料",
+        "auxiliary": true
       },
       {
         "path": "appendix/media",
-        "title": "案例录像与图版"
+        "title": "案例录像与图版",
+        "auxiliary": true
       },
       {
         "path": "appendix/math",
         "title": "数学与编程补读索引",
-        "short": "数学与编程补读"
+        "short": "数学与编程补读",
+        "auxiliary": true
       },
       {
         "path": "appendix/symbols",
-        "title": "主要符号"
+        "title": "主要符号",
+        "auxiliary": true
       },
       {
         "path": "appendix/glossary",
-        "title": "中英文术语索引"
+        "title": "中英文术语索引",
+        "auxiliary": true
       }
     ]
   }

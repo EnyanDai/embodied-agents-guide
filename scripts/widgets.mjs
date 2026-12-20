@@ -1,4 +1,5 @@
-import {esc,icon,num,external} from './ui.mjs'
+import {citeLabel} from './citations.mjs'
+import {esc,icon,num,external,base} from './ui.mjs'
 const kindIcon=kind=>icon(kind.endsWith('录像')?'play':kind.endsWith('慕课')?'video':kind==='论文'?'page':'book',15)
 export const primaryVerb=kind=>kind.endsWith('录像')?'播放录像':kind.endsWith('慕课')?'前往慕课':kind==='论文'?'阅读论文':kind==='讲义'?'查看讲义':'打开原文'
 export function readRefs(s){
@@ -23,25 +24,27 @@ export function readRefs(s){
  return refs
 }
 function refRow(r,u,full){
- const inner=`<div class="refline"><span class="type">${kindIcon(r.kind)}${r.kind}</span> <span class="source">${esc(r.author)}</span></div>
- <a class="ref-title" href="${esc(r.url)}"${external}>${esc(r.title)}${icon('out',15)}</a>
- <div class="ref-place">${esc(r.place)}</div><p>${esc(r.focus).replace(/\[(\d+)\]\(#r(\d+)\)/g,(_,label,id)=>`<a href="${u}references/#r${id}">[${label}]</a>`)}</p>
+ const local=r.url.startsWith(base+'media/aiaa5032/')
+ const url=local?u+r.url.slice(base.length):r.url
+ const inner=`<div class="refline"><strong class="bib-author">${esc(citeLabel(r))}</strong> <span class="type">${kindIcon(r.kind)}${r.kind}</span> <span class="source">${esc(r.author)}</span></div>
+ <a class="ref-title" href="${esc(url)}"${external}>${esc(r.title)}${icon('out',14)}</a>${local?` <a class="ref-download" href="${esc(url)}" download>下载 PDF</a>`:''}
+ <div class="ref-place">${esc(r.place)}</div><p>${esc(r.focus).replace(/\[([^\]]+)\]\(#r(\d+)\)/g,(_,label,id)=>`<a href="${u}references/#r${id}">${label}</a>`)}</p>
  ${r.jumps.length?`<div class="timestamps">${r.jumps.map(j=>`<a href="${esc(j.href)}"${external}>${icon('play',12)}<time>${j.time}</time> ${esc(j.label)}</a>`).join('')}</div>`:''}`
  return `<div class="entry" id="r${num(r.n)}" data-type="${r.kind}">
- <span class="rno">[${r.n}]</span>
- <div class="ref-text">${inner}${full?`<div class="backlinks">阅读位置　${r.used.map(p=>`<a href="${u}${p.path}/#cite-${num(r.n)}">${esc(p.number?'§'+p.number:p.title)}</a>`).join(' ')}</div>`:`<a class="goto-ref" href="${u}references/#r${num(r.n)}">查看引用位置 ${icon('arrow',13)}</a>`}</div></div>`
+
+ <div class="ref-text">${inner}${full?`<div class="backlinks">阅读位置　${r.used.map(p=>`<a href="${u}${p.path}/#cite-${num(r.n)}">${esc(p.number?'§'+p.number:p.title)}</a>`).join(' ')}</div>`:`<a class="goto-ref" href="#cite-${num(r.n)}">↑ 返回正文</a>`}</div></div>`
 }
 export function references(rs,u,whole=false){
  if(!rs.length)return ''
  if(whole){
  const types=[...new Set(rs.map(r=>r.kind))]
- return `<div class="ref-filter"><label class="filterinput">${icon('search',17)}<input type="search" name="resource" placeholder="按编号、作者、课程或主题筛选" aria-label="查找参考资料"></label>
+ return `<div class="ref-filter"><label class="filterinput">${icon('search',17)}<input type="search" name="resource" placeholder="按作者、课程或主题筛选" aria-label="查找参考资料"></label>
  <div class="types" aria-label="资料类型">${['全部',...types].map((t,i)=>`<button data-filter="${t}" type="button" aria-pressed="${!i}">${t}</button>`).join('')}</div></div>
  <div class="results" role="status">共 ${rs.length} 项资料</div><div class="references allrefs">${rs.map(r=>refRow(r,u,true)).join('')}</div>`
  }
- return `<details id="sources" class="bibsection"><summary class="sources-heading">本节参考资料 <small>${rs.length} 项</small>${icon("down",16)}</summary>
- <a href="${u}references/">全部资料 ${icon('arrow',14)}</a>
- <div class="references compact-refs">${rs.map(r=>refRow(r,u,false)).join('')}</div></details>`
+ return `<section id="sources" class="bibsection" aria-label="本节参考文献">
+ <div class="reading-title"><h2 class="sources-heading">本节参考文献</h2><a href="${u}references/">总目 ${icon('arrow',14)}</a></div>
+ <div class="references compact-refs">${[...rs].sort((a,b)=>a.n-b.n).map(r=>refRow(r,u,false)).join('')}</div></section>`
 }
 export function leadLinks(rs){
  const top=rs.find(r=>r.kind.endsWith('录像'))||rs.find(r=>r.kind==='论文')||rs[0]
@@ -64,7 +67,7 @@ export function video(f,u){
 export function calendar(){
  return `<div class="calendar" id="calendar"><div class="calhead"><label for="start">第一周起始日</label><input id="start" type="date" aria-label="第一周起始日" min="2000-01-01" max="2100-12-31"><button type="button" class="small-button" id="calcopy">${icon('link',15)}复制计划链接</button><button type="button" id="calclear" hidden>清除日期</button></div>
  <p id="calhint">可任选起始日，生成每周日期。分享链接只携带日期，不含个人进度。</p>
- <div class="calbar"><span>第 1–2 周 · 智能体</span><span>第 3–7 周 · 两章并行</span><span>第 8–12 周 · 个人项目</span></div>
+ <div class="calbar"><span>第 1–3 周 · 智能体</span><span>第 4–7 周 · 两章并行</span><span>第 8–12 周 · 个人项目</span></div>
  <div class="weeknav">${Array.from({length:12},(_,i)=>`<a href="#week-${i+1}" aria-label="转到第 ${i+1} 周" data-goto="${i+1}">${num(i+1)}</a>`).join('')}</div>
  <div class="calfoot"><span id="calstatus">已完成 0 / 12 周</span><a id="weekjump" href="#week-1">查看第 1 周 →</a></div>
  </div>`
