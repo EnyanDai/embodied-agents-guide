@@ -61,7 +61,7 @@ export function deck(items,env){
  <div class="reading-title"><h2>${collection?'分节预览':'本节课件'}</h2>${heading}</div>
  <div class="deck" data-initial="${start.key}" data-dir="${folder}" data-catalog="${esc(JSON.stringify(catalog))}" data-ranges="${esc(JSON.stringify(places))}">
  <div class="deck-bar"><strong>${esc(ptitle)}</strong><span class="current-range">PDF 共 ${initial.count} 页，封面计为第 1 页</span></div>
- <a class="deck-img" aria-label="放大翻阅课件" aria-haspopup="dialog" href="${first}#page=${start.a}"${external}><img loading="lazy" width="1600" height="900" src="${thumb}" style="aspect-ratio:${initial.ratio||16/9}" alt="${esc(ptitle)} · 第 ${start.a} 页"></a>
+ <a class="deck-img" aria-label="放大翻阅课件、切换页码与打开 PDF" aria-haspopup="dialog" href="${first}#page=${start.a}"${external}><img loading="lazy" width="1600" height="900" src="${thumb}" style="aspect-ratio:${initial.ratio||16/9}" alt="${esc(ptitle)} · 第 ${start.a} 页"></a>
  <div class="section-scrubber">
  <div class="page-track"><div class="rail-sections" aria-hidden="true"></div><input class="page-slider" type="range" min="1" max="${initial.count}" step="1" value="${start.a}" aria-label="拖动选择课件页码"></div>
  <div class="page-marks" role="group" aria-label="按起始页跳到各节"></div>

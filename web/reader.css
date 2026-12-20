@@ -299,7 +299,14 @@ html[data-page="appendix/slides"] .prose>p:last-child{font:15px/1.9 var(--sans)}
 .page-stops small{font-size:13px;white-space:nowrap}
 .page-stops [aria-current=page]{color:var(--accent);font-weight:650}
 .section-line button:hover,.deck-directory button:hover{text-decoration:underline;text-underline-offset:3px}
-#viewer .section-map,#viewer .deck-book{display:none}
+/* In the text the rail goes straight to the relevant concepts.
+   The enlarged reader and the full catalogue keep the detailed controls. */
+#slides :is(.deck-nav,.deck-directory,.deck-book),#viewer .section-map{display:none}
+#slides .section-map{margin-top:10px}
+#viewer .deck-book{margin:6px 0 0}
+#viewer .deck:has(.deck-book):not(.zoomed) .deck-img img{max-height:calc(96dvh - 312px)}
+#slides .deck-img:is(:hover,:focus-visible)::after{content:"放大翻阅 · PDF";position:absolute;right:12px;bottom:12px;padding:4px 9px;border:1px solid #c4cfdd;background:rgba(255,255,255,.97);color:#1b395c;font:13px/1.45 var(--sans)}
+@media(max-width:650px){#viewer .deck:has(.deck-book):not(.zoomed) .deck-img img{max-height:none}}
 #viewer .deck-directory{margin:0 0 7px}
 @media(max-width:760px){
  .section-line{grid-template-columns:1fr;padding:5px 10px}
