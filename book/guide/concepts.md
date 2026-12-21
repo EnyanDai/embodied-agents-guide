@@ -4,7 +4,7 @@
 
 ## 第一章　智能体系统
 
-用 AutoGen 和 SayCan 理解智能体。接着看上下文、记忆与推理怎样影响决策，以及如何用工具和技能完成多步任务。
+用 AutoGen 和 SayCan 理解智能体。接着看上下文、记忆与推理怎样影响决策，以及如何用工具和技能完成多步任务。最后看智能体如何验证结果、改进自己的程序和查错方法。
 
 <!-- conceptlist agents -->
 [第一章概念、例子和课程定位](https://enyandai.github.io/embodied-agents-guide/guide/concepts/#part-1)

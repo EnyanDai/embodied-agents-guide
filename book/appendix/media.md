@@ -51,6 +51,6 @@
 
 | 章节 | 案例与图源 |
 | --- | --- |
-| 智能体系统 | [AutoGen 的两种分工](../agents/intro.md#concept-1-1)与[Inner Monologue 的反馈评测](../agents/evaluation.md#table-1-1) |
+| 智能体系统 | [AutoGen 的两种分工](../agents/intro.md#concept-1-1)、[Inner Monologue 的反馈评测](../agents/evaluation.md#table-1-1)与[PyRUA-REAL 的红环识别](../agents/coordination.md#concept-1-22) |
 | 强化学习 | [QT-Opt 的观测对照](../rl/mdp.md#concept-2-10)、[PPO 的截断曲线](../rl/ppo.md#concept-2-50)与[SuperMimic 的训练流程](../rl/models.md#concept-2-73) |
 | 大模型与生成式模型 | [图像描述中的注意力](../generative/attention.md#concept-3-1)、[OpenVLA 架构](../generative/vla.md#concept-3-34)与[Diffusion Policy 的实机实验](../generative/policy.md#concept-3-40) |

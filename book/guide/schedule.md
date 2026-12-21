@@ -23,11 +23,11 @@
 
 <a name="week-3"></a>
 
-## 第 3 周　怎样组织一次完整的执行？
+## 第 3 周　怎样执行计划，并从失败中改进？
 
-[ReAct](../agents/tools.md#concept-1-15)　·　[编程智能体与运行框架](../agents/tools.md#concept-1-16)　·　[任务规划与多智能体协作](../agents/coordination.md)
+[ReAct](../agents/tools.md#concept-1-15)　·　[编程智能体与运行框架](../agents/tools.md#concept-1-16)　·　[任务规划与多智能体协作](../agents/coordination.md)　·　[递归自我改进（RSI）](../agents/coordination.md#concept-1-22)
 
-请编程智能体为“水瓶中途移动”补一个测试。检查它读了哪些文件、执行了什么命令、用什么证据判断测试通过。再请同伴只看记录，找出可能漏检的情况。
+请编程智能体为“水瓶中途移动”补一个测试。检查它读了哪些文件、执行了什么命令、用什么证据判断测试通过。请同伴只看记录，找出可能漏检的情况。再读红环案例，想想如何让智能体根据漏检记录，自己设计下一轮测试。
 
 <a name="week-4"></a>
 

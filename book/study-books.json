@@ -152,6 +152,20 @@
           "url": "https://research.google/blog/towards-helpful-robots-grounding-language-in-robotic-affordances/",
           "note": "从厨房任务的演示开始，读到 Training Policies and Value Functions，弄清机器人如何学会判断技能的成功概率。"
         }
+      ],
+      "1.22": [
+        {
+          "type": "论文",
+          "title": "PyRUA-REAL · Wang et al., 2026",
+          "url": "https://arxiv.org/pdf/2611.06768#page=21",
+          "note": "先看第 21 页图 17。哪条证据让智能体决定先改视觉程序？再读第 4–5 页，找出谁决定下一轮实验要检验什么。"
+        },
+        {
+          "type": "选读",
+          "title": "HyperAgents · Zhang et al., 2026",
+          "url": "https://arxiv.org/pdf/2603.19461#page=53",
+          "note": "读附录 E.3.1（第 53–54 页）。加入评测分析步骤后，智能体多了哪些依据来决定改哪段代码？"
+        }
       ]
     }
   },

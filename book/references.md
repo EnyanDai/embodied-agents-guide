@@ -1541,3 +1541,21 @@ Pertsch 等 · RSS 2025\
 第 3 页图 3 与第 5 页图 4
 
 比较动作逐点离散化和整段压缩的区别，注意图 3 是插值算例。
+
+<a name="r167"></a>
+
+## 167 · 论文 · [PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World](https://arxiv.org/pdf/2611.06768#page=4)
+
+Wang 等 · arXiv 预印本 2026\
+第 4–5 页图 2 和系统说明，第 21 页附录 A.2 图 17
+
+对照红环照片和识别结果，再沿系统图追踪修正过的程序如何进入下一轮实验。
+
+<a name="r168"></a>
+
+## 168 · 论文 · [HyperAgents](https://arxiv.org/pdf/2603.19461#page=53)
+
+Zhang 等 · arXiv 预印本 2026\
+第 4 页图 1，第 53–54 页附录 E.3.1
+
+比较改进任务程序和改进负责修改程序的智能体。附录给出了智能体为自己增加评测分析步骤的例子。

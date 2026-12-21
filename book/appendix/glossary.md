@@ -101,6 +101,7 @@
 | Reasoning | 推理 | [概念 1.9](../agents/context.md#concept-1-9) |
 | Reasoning Model | 推理模型 | [概念 1.11](../agents/context.md#concept-1-11) |
 | Receding Horizon Control | 滚动时域控制 | [概念 3.41](../generative/policy.md#concept-3-41) |
+| Recursive Self-Improvement | 递归自我改进（RSI） | [概念 1.22](../agents/coordination.md#concept-1-22) |
 | Reference Policy | 参考策略 | [概念 2.67](../rl/grpo.md#concept-2-67) |
 | REINFORCE | REINFORCE | [概念 2.45](../rl/control.md#concept-2-45) |
 | Reinforcement Learning | 强化学习 | [概念 2.24](../rl/learning.md#concept-2-24) |
